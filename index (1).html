@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Destiny OS — Telegram Mini App</title>
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif']
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#05070c',
+                            card: 'rgba(13, 19, 33, 0.82)',
+                            border: 'rgba(0, 240, 255, 0.25)',
+                            cyan: '#00f0ff',
+                            gold: '#ffd700',
+                            magenta: '#ff007f',
+                            zen: '#00ff9d',
+                            accent: '#7000ff'
+                        }
+                    },
+                    boxShadow: {
+                        'glow-cyan': '0 0 20px rgba(0, 240, 255, 0.4)',
+                        'glow-gold': '0 0 20px rgba(255, 215, 0, 0.4)',
+                        'glow-magenta': '0 0 25px rgba(255, 0, 127, 0.5)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.6)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        input, textarea {
+            user-select: text;
+        }
+        body {
+            background-color: #05070c;
+            color: #e2e8f0;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 7, 12, 0.8);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 240, 255, 0.3);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 240, 255, 0.6);
+        }
+        .glass-panel {
+            background: rgba(10, 16, 28, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover, .glass-card.selected {
+            border-color: rgba(0, 240, 255, 0.6);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        .glass-card.selected {
+            background: rgba(0, 240, 255, 0.12);
+            border-color: #00f0ff;
+        }
+        .scanline {
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0, 240, 255, 0.03) 50%,
+                rgba(0, 240, 255, 0.03)
+            );
+            background-size: 100% 4px;
+        }
+        .screen-view {
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        .screen-view.hidden-screen {
+            opacity: 0;
+            pointer-events: none !important;
+            transform: scale(0.97);
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            visibility: hidden;
+        }
+        .screen-view.active-screen {
+            opacity: 1;
+            pointer-events: auto !important;
+            transform: scale(1);
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg text-gray-100 min-h-screen relative overflow-x-hidden scanline">
+
+    <!-- BACKGROUND 3D CANVAS -->
+    <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- FIXED TOP NAVBAR -->
+    <header class="fixed top-0 left-0 right-0 z-50 h-16 glass-panel border-b border-cyber-border/40 px-4 md:px-8 flex items-center justify-between pointer-events-auto">
+        <div class="flex items-center space-x-3">
+            <div class="w-3 h-3 rounded-full bg-cyber-cyan animate-ping"></div>
+            <h1 class="font-orbitron font-extrabold text-xl md:text-2xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-white to-cyber-magenta">
+                DESTINY OS
+            </h1>
+            <span class="text-xs px-2 py-0.5 rounded bg-cyber-cyan/10 text-cyber-cyan border border-cyber-cyan/30 font-orbitron hidden sm:inline-block">
+                v7.6 TG Mini App
+            </span>
+        </div>
+
+        <!-- LANGUAGE SELECTOR -->
+        <div class="flex items-center space-x-2 bg-cyber-bg/90 p-1 rounded-lg border border-white/10">
+            <button id="lang-ru" onclick="setLanguage('RU')" class="px-2.5 py-1 text-xs font-orbitron font-semibold rounded transition-all bg-cyber-cyan text-cyber-bg shadow-glow-cyan">
+                RU
+            </button>
+            <button id="lang-en" onclick="setLanguage('EN')" class="px-2.5 py-1 text-xs font-orbitron font-semibold rounded transition-all text-gray-400 hover:text-white">
+                EN
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER -->
+    <main class="relative z-10 pt-20 pb-12 px-4 max-w-5xl mx-auto min-h-screen flex flex-col justify-between pointer-events-none">
+
+        <!-- ==================== SCREEN 1: HERO CREATION (PRELUDE) ==================== -->
+        <section id="screen-1" class="screen-view active-screen w-full my-auto py-6 pointer-events-auto">
+            <div class="max-w-2xl mx-auto space-y-6">
+                <div class="text-center space-y-2">
+                    <span class="text-xs font-orbitron uppercase tracking-widest text-cyber-cyan bg-cyber-cyan/10 px-3 py-1 rounded-full border border-cyber-cyan/30">
+                        Прелюдия • Инициация Субъекта
+                    </span>
+                    <h2 id="s1-title" class="font-orbitron text-2xl md:text-4xl font-bold tracking-wide text-white">
+                        Создание Аватара Героя
+                    </h2>
+                    <p id="s1-subtitle" class="text-gray-400 text-sm">
+                        Задайте имя и выберите ведущий Архетип для прохождения квантового лабиринта.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-4 rounded-xl space-y-2 border border-cyber-border/40">
+                    <label id="s1-name-label" class="block font-orbitron text-xs text-cyber-cyan tracking-wider uppercase">
+                        Имя / Позывной Героя:
+                    </label>
+                    <input type="text" id="hero-name-input" placeholder="Например: Странник Седьмого Луча..."
+                           class="w-full bg-cyber-bg/90 border border-white/15 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-cyber-cyan transition-all">
+                </div>
+
+                <div class="space-y-2">
+                    <label id="s1-archetype-label" class="block font-orbitron text-xs text-gray-400 tracking-wider uppercase">
+                        Выберите Архетип:
+                    </label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div onclick="selectArchetype(0)" id="arch-card-0" class="glass-card p-3.5 rounded-xl cursor-pointer border border-white/10 text-center space-y-1 selected">
+                            <div class="text-2xl">🧭</div>
+                            <h4 id="arch-0-title" class="font-orbitron text-xs font-bold text-cyber-cyan">Искатель</h4>
+                        </div>
+                        <div onclick="selectArchetype(1)" id="arch-card-1" class="glass-card p-3.5 rounded-xl cursor-pointer border border-white/10 text-center space-y-1">
+                            <div class="text-2xl">🔮</div>
+                            <h4 id="arch-1-title" class="font-orbitron text-xs font-bold text-cyber-magenta">Маг</h4>
+                        </div>
+                        <div onclick="selectArchetype(2)" id="arch-card-2" class="glass-card p-3.5 rounded-xl cursor-pointer border border-white/10 text-center space-y-1">
+                            <div class="text-2xl">🛡️</div>
+                            <h4 id="arch-2-title" class="font-orbitron text-xs font-bold text-cyber-gold">Воин</h4>
+                        </div>
+                        <div onclick="selectArchetype(3)" id="arch-card-3" class="glass-card p-3.5 rounded-xl cursor-pointer border border-white/10 text-center space-y-1">
+                            <div class="text-2xl">⚡</div>
+                            <h4 id="arch-3-title" class="font-orbitron text-xs font-bold text-cyber-zen">Творец</h4>
+                        </div>
+                        <div onclick="selectArchetype(4)" id="arch-card-4" class="glass-card p-3.5 rounded-xl cursor-pointer border border-white/10 text-center space-y-1">
+                            <div class="text-2xl">📜</div>
+                            <h4 id="arch-4-title" class="font-orbitron text-xs font-bold text-purple-400">Мудрец</h4>
+                        </div>
+                        <div onclick="selectArchetype(5)" id="arch-card-5" class="glass-card p-3.5 rounded-xl cursor-pointer border border-white/10 text-center space-y-1">
+                            <div class="text-2xl">🌌</div>
+                            <h4 id="arch-5-title" class="font-orbitron text-xs font-bold text-blue-400">Странник</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="goToScreen2()" class="w-full py-4 px-6 bg-gradient-to-r from-cyber-cyan via-blue-600 to-cyber-magenta text-cyber-bg font-orbitron font-black tracking-widest text-sm md:text-base rounded-xl shadow-glow-cyan hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center space-x-3">
+                        <span id="s1-btn-text">ИНИЦИИРОВАТЬ ПУТЬ ГЕРОЯ</span>
+                        <span class="text-xl">➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: 12-STAGE HERO'S JOURNEY & INQUIRY ==================== -->
+        <section id="screen-2" class="screen-view hidden-screen w-full my-auto py-6 pointer-events-auto">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <div class="text-center space-y-1">
+                    <span class="text-xs font-orbitron uppercase tracking-widest text-cyber-gold bg-cyber-gold/10 px-3 py-1 rounded-full border border-cyber-gold/30">
+                        Карта Кэмпбелла • 12 Стадий
+                    </span>
+                    <h2 id="s2-title" class="font-orbitron text-2xl md:text-3xl font-bold tracking-wide text-white">
+                        Путь Героя & Выбор Запроса
+                    </h2>
+                    <p id="s2-subtitle" class="text-gray-400 text-xs md:text-sm">
+                        Определите точку входа в орбиту и сферу вашего текущего внимания.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-4 rounded-xl border border-cyber-border/40 space-y-3">
+                    <label id="s2-stage-label" class="block font-orbitron text-xs text-cyber-gold tracking-wider uppercase">
+                        Текущая активная стадия Пути Героя:
+                    </label>
+                    <div id="hero-stages-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-h-48 overflow-y-auto pr-1">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label id="s2-inquiry-label" class="block font-orbitron text-xs text-gray-400 tracking-wider uppercase">
+                        Сфера Запроса:
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                        <div onclick="selectSphere(0)" id="sphere-0" class="glass-card p-3 rounded-xl cursor-pointer border border-white/10 flex items-center space-x-3 selected">
+                            <span class="text-lg">⚡</span>
+                            <div>
+                                <h4 id="sp-0-title" class="font-orbitron text-xs font-bold text-cyber-cyan">Отношения & Связи</h4>
+                            </div>
+                        </div>
+                        <div onclick="selectSphere(1)" id="sphere-1" class="glass-card p-3 rounded-xl cursor-pointer border border-white/10 flex items-center space-x-3">
+                            <span class="text-lg">🔥</span>
+                            <div>
+                                <h4 id="sp-1-title" class="font-orbitron text-xs font-bold text-cyber-magenta">Кризис & Переход</h4>
+                            </div>
+                        </div>
+                        <div onclick="selectSphere(2)" id="sphere-2" class="glass-card p-3 rounded-xl cursor-pointer border border-white/10 flex items-center space-x-3">
+                            <span class="text-lg">👑</span>
+                            <div>
+                                <h4 id="sp-2-title" class="font-orbitron text-xs font-bold text-cyber-gold">Предназначение & Проект</h4>
+                            </div>
+                        </div>
+                        <div onclick="selectSphere(3)" id="sphere-3" class="glass-card p-3 rounded-xl cursor-pointer border border-white/10 flex items-center space-x-3">
+                            <span class="text-lg">🌊</span>
+                            <div>
+                                <h4 id="sp-3-title" class="font-orbitron text-xs font-bold text-cyber-zen">Поток & Ресурсы</h4>
+                            </div>
+                        </div>
+                        <div onclick="selectSphere(4)" id="sphere-4" class="glass-card p-3 rounded-xl cursor-pointer border border-white/10 flex items-center space-x-3">
+                            <span class="text-lg">⚖️</span>
+                            <div>
+                                <h4 id="sp-4-title" class="font-orbitron text-xs font-bold text-purple-400">Выбор & Дилемма</h4>
+                            </div>
+                        </div>
+                        <div onclick="selectSphere(5)" id="sphere-5" class="glass-card p-3 rounded-xl cursor-pointer border border-white/10 flex items-center space-x-3">
+                            <span class="text-lg">🕊️</span>
+                            <div>
+                                <h4 id="sp-5-title" class="font-orbitron text-xs font-bold text-blue-400">Покой & Синхроничность</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-3 rounded-xl space-y-1.5 border border-cyber-border/30">
+                    <input type="text" id="custom-prompt" placeholder="Или сформулируйте личный вопрос..."
+                           class="w-full bg-cyber-bg/90 border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-cyber-gold transition-all">
+                </div>
+
+                <div class="pt-1">
+                    <button onclick="goToScreen3()" class="w-full py-3.5 px-6 bg-gradient-to-r from-cyber-gold via-amber-500 to-cyber-cyan text-cyber-bg font-orbitron font-black tracking-widest text-sm rounded-xl shadow-glow-gold hover:brightness-110 transition-all flex items-center justify-center space-x-2">
+                        <span id="s2-btn-text">К РИТУАЛУ ЭНТРОПИИ</span>
+                        <span class="text-lg">➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: RANDOMIZED ENTROPY RITUAL ==================== -->
+        <section id="screen-3" class="screen-view hidden-screen w-full my-auto py-8 pointer-events-auto">
+            <div class="max-w-md mx-auto text-center space-y-6">
+                <div>
+                    <span id="ritual-type-badge" class="text-[10px] font-orbitron uppercase tracking-widest text-cyber-cyan bg-cyber-cyan/10 px-3 py-1 rounded-full border border-cyber-cyan/30">
+                        Механика: Удержание Импульса
+                    </span>
+                    <h2 id="s3-title" class="font-orbitron text-2xl md:text-3xl font-bold tracking-wide text-white mt-2">
+                        Сбор Квантовой Энтропии
+                    </h2>
+                    <p id="s3-subtitle" class="text-xs md:text-sm text-gray-400 mt-1">
+                        Выполните ритуал сбора данных для схлопывания суперпозиции.
+                    </p>
+                </div>
+
+                <div id="ritual-ui-container" class="glass-panel p-6 rounded-2xl border border-cyber-border/50 min-h-[260px] flex flex-col items-center justify-center relative overflow-hidden">
+                    <!-- Populated dynamically by JS -->
+                </div>
+
+                <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-orbitron text-gray-400">
+                        <span id="s3-prog-label">ЭНТРОПИЯ ЯДРА</span>
+                        <span id="ritual-progress-text" class="text-cyber-cyan">0%</span>
+                    </div>
+                    <div class="w-full bg-cyber-bg rounded-full h-2.5 border border-white/10 overflow-hidden">
+                        <div id="ritual-progress-bar" class="bg-gradient-to-r from-cyber-cyan to-cyber-magenta h-full w-0 transition-all duration-75"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 4: 3D QUANTUM COLLAPSE & I-CHING MUTATION ==================== -->
+        <section id="screen-4" class="screen-view hidden-screen w-full my-auto py-6 pointer-events-auto">
+            <div class="max-w-3xl mx-auto space-y-6 text-center">
+                <div class="space-y-1">
+                    <span class="text-xs font-orbitron uppercase tracking-widest text-cyber-magenta bg-cyber-magenta/10 px-3 py-1 rounded-full border border-cyber-magenta/30">
+                        1-Bit XOR Hypercube Mutation
+                    </span>
+                    <h2 id="s4-title" class="font-orbitron text-2xl md:text-3xl font-bold tracking-wide text-white">
+                        Квантовый Коллапс & И-Цзин Сдвиг
+                    </h2>
+                    <p id="s4-subtitle" class="text-xs md:text-sm text-gray-400">
+                        Лазер мутации перестроил узел гиперкуба. Фиксация позиции Героя на орбите.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl border border-cyber-magenta/40 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+                    <div class="space-y-2">
+                        <span id="s4-box1-hdr" class="text-[10px] font-orbitron text-cyber-cyan tracking-widest uppercase block">МУТАЦИЯ ГЕКСАГРАММЫ</span>
+                        <h4 id="s4-mutation-summary" class="font-orbitron text-sm font-bold text-white">Hex 24 (Фу) ➔ Hex 51 (Чжэнь)</h4>
+                        <div class="flex items-center space-x-4 my-2">
+                            <div class="text-center">
+                                <canvas id="hex-from-canvas" width="60" height="70" class="bg-cyber-bg p-1 rounded border border-cyber-cyan/30"></canvas>
+                                <span class="text-[10px] font-orbitron text-gray-400 block mt-1">ИСХОД</span>
+                            </div>
+                            <span class="text-cyber-magenta text-xl font-bold">➔</span>
+                            <div class="text-center">
+                                <canvas id="hex-to-canvas" width="60" height="70" class="bg-cyber-bg p-1 rounded border border-cyber-magenta/30"></canvas>
+                                <span class="text-[10px] font-orbitron text-gray-400 block mt-1">МУТАЦИЯ</span>
+                            </div>
+                        </div>
+                        <p id="s4-mutation-desc" class="text-xs text-gray-300 leading-relaxed">
+                            Инверсия 3-й черты (Инь ➔ Ян). Снятие глубинного блока и переход от стагнации к динамическому импульсу.
+                        </p>
+                    </div>
+                    <div class="space-y-2 border-t sm:border-t-0 sm:border-l border-white/10 pt-4 sm:pt-0 sm:pl-4">
+                        <span id="s4-box2-hdr" class="text-[10px] font-orbitron text-cyber-gold tracking-widest uppercase block">ПОЗИЦИЯ ГЕРОЯ НА ОРБИТЕ</span>
+                        <h4 id="s4-hero-pos-title" class="font-orbitron text-sm font-bold text-cyber-gold">Стадия #4: Встреча с Наставником</h4>
+                        <p id="s4-hero-pos-desc" class="text-xs text-gray-300 leading-relaxed">
+                            Аватар синхронизирован с точкой передачи мудрости. Внутренний ментор активирован.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="goToScreen5()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-cyber-magenta via-purple-600 to-cyber-cyan text-white font-orbitron font-extrabold text-sm rounded-xl shadow-glow-magenta hover:brightness-110 transition-all mx-auto flex items-center justify-center space-x-2">
+                        <span id="s4-btn-text">ПЕРЕЙТИ К ТРЕХСЛОЙНОМУ СИНТЕЗУ</span>
+                        <span class="text-lg">➔</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREEN 5: THREE-LAYER DEEP SYNTHESIS & TAROT ==================== -->
+        <section id="screen-5" class="screen-view hidden-screen w-full my-auto py-6 pointer-events-auto">
+            <div class="max-w-4xl mx-auto space-y-6">
+                
+                <div class="text-center space-y-1">
+                    <h2 id="s5-title" class="font-orbitron text-2xl md:text-3xl font-bold text-white">
+                        ТРЕХСЛОЙНЫЙ КВАНТОВЫЙ СИНТЕЗ
+                    </h2>
+                    <p id="s5-subtitle" class="text-xs text-gray-400"> Campbell Journey • I-Ching XOR • Dual Tarot Synthesis </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass-panel p-4 rounded-2xl border-l-4 border-cyber-gold space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span id="l1-tag" class="font-orbitron text-[10px] text-cyber-gold uppercase tracking-widest">СЛОЙ 1: ПУТЬ ГЕРОЯ</span>
+                            <h3 id="l1-title" class="font-orbitron text-sm font-bold text-white">Стадия #4</h3>
+                            <p id="l1-text" class="text-xs text-gray-300 leading-relaxed">...</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border-l-4 border-cyber-magenta space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span id="l2-tag" class="font-orbitron text-[10px] text-cyber-magenta uppercase tracking-widest">СЛОЙ 2: И-ЦЗИН 1-BIT XOR</span>
+                            <h3 id="l2-title" class="font-orbitron text-sm font-bold text-white">Мутация Черты</h3>
+                            <p id="l2-text" class="text-xs text-gray-300 leading-relaxed">...</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-2xl border-l-4 border-cyber-cyan space-y-2 flex flex-col justify-between">
+                        <div class="space-y-1.5">
+                            <span id="l3-tag" class="font-orbitron text-[10px] text-cyber-cyan uppercase tracking-widest">СЛОЙ 3: ДУАЛЬНОЕ ТАРО</span>
+                            <h3 id="l3-title" class="font-orbitron text-sm font-bold text-white">Классика + Ошо Дзен</h3>
+                            <p id="l3-text" class="text-xs text-gray-300 leading-relaxed">...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-5 rounded-2xl border border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                    <!-- Классическое Таро -->
+                    <div onclick="openCardModal('classic')" class="flex flex-col items-center space-y-2 cursor-pointer group">
+                        <span id="showcase-classic-hdr" class="font-orbitron text-[10px] text-cyber-gold uppercase tracking-widest">КЛАССИЧЕСКИЙ АРХЕТИП</span>
+                        <div class="relative w-44 h-72 rounded-xl overflow-hidden border-2 border-cyber-gold/50 shadow-glow-gold group-hover:scale-[1.03] transition-transform">
+                            <img id="showcase-classic-img" src="" alt="Classic Tarot" class="w-full h-full object-cover hidden">
+                            <canvas id="showcase-classic-canvas" width="200" height="320" class="w-full h-full block"></canvas>
+                            <div id="classic-tap-hint" class="absolute bottom-0 inset-x-0 bg-black/75 backdrop-blur-sm py-1 text-center text-[10px] font-orbitron text-cyber-gold/95">
+                                🔍 НАЖМИ ДЛЯ ОПИСАНИЯ
+                            </div>
+                        </div>
+                        <h4 id="showcase-classic-name" class="font-cinzel text-sm font-bold text-cyber-gold">THE FOOL</h4>
+                    </div>
+
+                    <!-- Ошо Дзен Таро -->
+                    <div onclick="openCardModal('zen')" class="flex flex-col items-center space-y-2 cursor-pointer group">
+                        <span id="showcase-zen-hdr" class="font-orbitron text-[10px] text-cyber-zen uppercase tracking-widest">ОШО ДЗЕН СОСТОЯНИЕ</span>
+                        <div class="relative w-44 h-72 rounded-xl overflow-hidden border-2 border-cyber-zen/50 shadow-glow-cyan group-hover:scale-[1.03] transition-transform">
+                            <img id="showcase-zen-img" src="" alt="Osho Zen Tarot" class="w-full h-full object-cover hidden">
+                            <canvas id="showcase-zen-canvas" width="200" height="320" class="w-full h-full block"></canvas>
+                            <div id="zen-tap-hint" class="absolute bottom-0 inset-x-0 bg-black/75 backdrop-blur-sm py-1 text-center text-[10px] font-orbitron text-cyber-zen/95">
+                                🔍 НАЖМИ ДЛЯ ОПИСАНИЯ
+                            </div>
+                        </div>
+                        <h4 id="showcase-zen-name" class="font-orbitron text-sm font-bold text-cyber-zen">INNOCENCE</h4>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                    <button id="send-bot-btn" onclick="sendSynthesisToBot()" class="w-full sm:w-auto px-6 py-4 bg-gradient-to-r from-cyber-cyan to-cyber-zen text-cyber-bg font-orbitron font-extrabold text-sm rounded-xl shadow-glow-cyan hover:brightness-110 transition-all active:scale-95 flex items-center justify-center space-x-2">
+                        <span>📡</span>
+                        <span id="s5-send-btn">ОТПРАВИТЬ В БОТА</span>
+                    </button>
+                    <button onclick="restartApp()" class="w-full sm:w-auto px-6 py-4 bg-cyber-bg border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg font-orbitron font-extrabold text-sm rounded-xl transition-all shadow-glow-cyan active:scale-95 flex items-center justify-center space-x-2">
+                        <span>🔄</span>
+                        <span id="s5-reset-btn">ПЕРЕЗАПУСТИТЬ РИТУАЛ (0 СТЕЙТ)</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CARD INTERPRETATION MODAL -->
+    <div id="card-modal" onclick="closeCardModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+        <div onclick="event.stopPropagation()" class="glass-panel max-w-md w-full rounded-2xl border border-cyber-cyan/40 p-5 space-y-4 relative shadow-glow-cyan max-h-[85vh] overflow-y-auto">
+            <button onclick="closeCardModal()" class="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white font-orbitron text-sm flex items-center justify-center cursor-pointer">
+                ✕
+            </button>
+            <div class="flex items-start space-x-4 pr-6">
+                <img id="modal-card-img" src="" alt="" class="w-24 h-40 object-cover rounded-xl border border-white/20 shrink-0 hidden">
+                <div class="space-y-1.5">
+                    <span id="modal-deck-badge" class="inline-block text-[10px] font-orbitron uppercase tracking-widest px-2 py-0.5 rounded bg-cyber-gold/15 text-cyber-gold border border-cyber-gold/30">
+                        КЛАССИЧЕСКОЕ ТАРО
+                    </span>
+                    <h3 id="modal-card-title" class="font-cinzel text-lg font-bold text-white">Шут (0)</h3>
+                    <p id="modal-card-keywords" class="text-xs font-orbitron text-cyber-cyan leading-snug"></p>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-3 space-y-3">
+                <p id="modal-card-meaning" class="text-sm text-gray-200 leading-relaxed whitespace-pre-line"></p>
+                <div class="bg-cyber-bg/85 rounded-xl p-3 border border-white/10 text-xs text-gray-300 space-y-1">
+                    <span id="modal-hex-hdr" class="text-cyber-magenta font-orbitron font-bold block uppercase text-[10px]">Резонанс с И-Цзин:</span>
+                    <span id="modal-hex-link" class="leading-relaxed block"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & ENGINE -->
+    <script>
+        const I18N = {
+            RU: {
+                s1Title: "Создание Аватара Героя",
+                s1Subtitle: "Задайте имя и выберите ведущий Архетип для прохождения квантового лабиринта.",
+                s1NameLabel: "Имя / Позывной Героя:",
+                s1ArchetypeLabel: "Выберите Архетип:",
+                s1BtnText: "ИНИЦИИРОВАТЬ ПУТЬ ГЕРОЯ",
+                archetypes: ["Искатель", "Маг", "Воин", "Творец", "Мудрец", "Странник"],
+
+                s2Title: "Путь Героя & Выбор Запроса",
+                s2Subtitle: "Определите точку входа в орбиту и сферу вашего текущего внимания.",
+                s2StageLabel: "Текущая активная стадия Пути Героя:",
+                s2InquiryLabel: "Сфера Запроса:",
+                s2BtnText: "К РИТУАЛУ ЭНТРОПИИ",
+                spheres: [
+                    { title: "Отношения & Связи", desc: "Резонанс партнерства, разрыв циклов." },
+                    { title: "Кризис & Переход", desc: "Разрушение старого, прохождение Хаоса." },
+                    { title: "Предназначение & Проект", desc: "Манифестация воли, вектор реализации." },
+                    { title: "Поток & Ресурсы", desc: "Энергетический баланс, изобилие." },
+                    { title: "Выбор & Дилемма", desc: "Развилка реальности, стратегия." },
+                    { title: "Покой & Синхроничность", desc: "Внутренний центр, тишина ума." }
+                ],
+                heroStages: [
+                    "1. Обыденный мир", "2. Зов к приключению", "3. Отказ от зова",
+                    "4. Встреча с наставником", "5. Переход порога", "6. Испытания и союзники",
+                    "7. Приближение к пещере", "8. Главное испытание", "9. Награда и сокровище",
+                    "10. Путь назад", "11. Возрождение", "12. Возвращение с эликсиром"
+                ],
+
+                s3Title: "Сбор Квантовой Энтропии",
+                s3Subtitle: "Выполните ритуал сбора данных для схлопывания суперпозиции.",
+                s3ProgLabel: "ЭНТРОПИЯ ЯДРА",
+                ritualTypes: [
+                    { name: "Механика: Удержание Импульса (Hold)", prompt: "Зажмите и удерживайте квантовую сферу до 100%" },
+                    { name: "Механика: Встряска Поля (Shake/Taps)", prompt: "Энергично тапайте по сфере для встряски энтропии" },
+                    { name: "Механика: Рисование Сигила (Draw)", prompt: "Проведите линию через матрицу для завершения контура" },
+                    { name: "Механика: Ритмичный Пульс (Cadence)", prompt: "Нажмите кнопку 5 раз в такт пульсации ядра" }
+                ],
+
+                s4Title: "Квантовый Коллапс & И-Цзин Сдвиг",
+                s4Subtitle: "Лазер мутации перестроил узел гиперкуба. Фиксация позиции Героя на орбите.",
+                s4Box1Hdr: "МУТАЦИЯ ГЕКСАГРАММЫ",
+                s4Box2Hdr: "ПОЗИЦИЯ ГЕРОЯ НА ОРБИТЕ",
+                s4BtnText: "ПЕРЕЙТИ К ТРЕХСЛОЙНОМУ СИНТЕЗУ",
+
+                s5Title: "ТРЕХСЛОЙНЫЙ КВАНТОВЫЙ СИНТЕЗ",
+                s5Subtitle: "Campbell Journey • I-Ching XOR • Dual Tarot Synthesis",
+                l1Tag: "СЛОЙ 1: ПУТЬ ГЕРОЯ",
+                l2Tag: "СЛОЙ 2: И-ЦЗИН 1-BIT XOR",
+                l3Tag: "СЛОЙ 3: ДУАЛЬНОЕ ТАРО",
+                showcaseClassicHdr: "КЛАССИЧЕСКИЙ АРХЕТИП",
+                showcaseZenHdr: "ОШО ДЗЕН СОСТОЯНИЕ",
+                tapHint: "🔍 НАЖМИ ДЛЯ ОПИСАНИЯ",
+                modalHexHdr: "Резонанс с И-Цзин:",
+                s5SendBtn: "ОТПРАВИТЬ В БОТА",
+                s5ResetBtn: "ПЕРЕЗАПУСТИТЬ РИТУАЛ (0 СТЕЙТ)"
+            },
+            EN: {
+                s1Title: "Hero Avatar Creation",
+                s1Subtitle: "Set your name and choose your guiding Archetype to enter the quantum labyrinth.",
+                s1NameLabel: "Hero Name / Call Sign:",
+                s1ArchetypeLabel: "Choose Archetype:",
+                s1BtnText: "INITIATE HERO JOURNEY",
+                archetypes: ["Seeker", "Mage", "Warrior", "Creator", "Sage", "Wanderer"],
+
+                s2Title: "Hero's Journey & Inquiry",
+                s2Subtitle: "Select your entry point on the orbit and your domain of attention.",
+                s2StageLabel: "Current Active Hero's Journey Stage:",
+                s2InquiryLabel: "Inquiry Sphere:",
+                s2BtnText: "TO ENTROPY RITUAL",
+                spheres: [
+                    { title: "Relationships & Bonds", desc: "Partnership resonance, breaking cycles." },
+                    { title: "Crisis & Transition", desc: "Dissolution of the old, chaos traversal." },
+                    { title: "Purpose & Project", desc: "Manifestation of will, execution vector." },
+                    { title: "Flow & Resources", desc: "Energy equilibrium, abundance." },
+                    { title: "Choice & Dilemma", desc: "Reality fork, strategic pivot." },
+                    { title: "Peace & Alignment", desc: "Inner stillness, mental lucidity." }
+                ],
+                heroStages: [
+                    "1. Ordinary World", "2. Call to Adventure", "3. Refusal of Call",
+                    "4. Meeting the Mentor", "5. Crossing Threshold", "6. Tests & Allies",
+                    "7. Approach Inmost Cave", "8. The Ordeal", "9. The Reward",
+                    "10. The Road Back", "11. Resurrection", "12. Return with Elixir"
+                ],
+
+                s3Title: "Quantum Entropy Gathering",
+                s3Subtitle: "Perform the data ritual to collapse the state superposition.",
+                s3ProgLabel: "CORE ENTROPY",
+                ritualTypes: [
+                    { name: "Mechanic: Hold Pulse", prompt: "Press and hold the quantum core until 100%" },
+                    { name: "Mechanic: Shake Simulation", prompt: "Repeatedly tap rapidly to agitate the field" },
+                    { name: "Mechanic: Draw Sigil", prompt: "Swipe across the canvas to close the circuit" },
+                    { name: "Mechanic: Rhythm Tap", prompt: "Tap 5 times in cadence with the core pulse" }
+                ],
+
+                s4Title: "Quantum Collapse & I-Ching Shift",
+                s4Subtitle: "Mutation laser reconfigured hypercube lattice. Hero position locked.",
+                s4Box1Hdr: "HEXAGRAM MUTATION",
+                s4Box2Hdr: "HERO ORBITAL POSITION",
+                s4BtnText: "PROCEED TO THREE-LAYER SYNTHESIS",
+
+                s5Title: "THREE-LAYER DEEP SYNTHESIS",
+                s5Subtitle: "Campbell Journey • I-Ching XOR • Dual Tarot Synthesis",
+                l1Tag: "LAYER 1: HERO'S JOURNEY",
+                l2Tag: "LAYER 2: I-CHING 1-BIT XOR",
+                l3Tag: "LAYER 3: DUAL TAROT",
+                showcaseClassicHdr: "CLASSIC ARCHETYPE",
+                showcaseZenHdr: "OSHO ZEN PRESENT",
+                tapHint: "🔍 TAP FOR INTERPRETATION",
+                modalHexHdr: "I-Ching Resonance:",
+                s5SendBtn: "SEND TO BOT",
+                s5ResetBtn: "RESTART RITUAL (ZERO STATE)"
+            }
+        };
+
+        const tg = window.Telegram?.WebApp || null;
+        let tgBackHandler = null;
+
+        let currentLang = 'RU';
+        let currentScreen = 1;
+        let heroData = {
+            name: "Странник",
+            archetypeIndex: 0,
+            stageIndex: 3,
+            sphereIndex: 0,
+            prompt: "",
+            ritualMethodIndex: 0
+        };
+        let entropyProgress = 0;
+        let ritualActive = false;
+        let holdInterval = null;
+        let tapCount = 0;
+
+        const RITUAL_OUTCOMES = [
+            {
+                hexMut: "Hex 24 (Фу) ➔ Hex 51 (Чжэнь)",
+                fromBits: [1,0,0,0,0,0],
+                toBits: [1,0,0,1,0,0],
+                hexDesc: {
+                    ru: "Инверсия 3-й черты (Инь ➔ Ян). Снятие глубинного блока и переход от стагнации к динамическому импульсу.",
+                    en: "Line 3 inversion (Yin to Yang). Breaking core inertia and shifting from stagnation to kinetic impulse."
+                },
+                classic: {
+                    title: "THE FOOL / 0",
+                    nameRu: "Шут (0)",
+                    nameEn: "The Fool (0)",
+                    img: "cards/classic/00_the_fool.webp",
+                    keywordsRu: "Обнуление • Шаг в неизвестность • Свобода от шаблонов",
+                    keywordsEn: "Zero State • Leap into Unknown • Freedom from Patterns",
+                    meaningRu: "Точка чистого старта. Старые сценарии больше не удерживают тебя, но шаг вперёд требует отказа от привычных гарантий. Действуй легко, без груза прошлых ожиданий.",
+                    meaningEn: "A point of pure beginning. Old scripts no longer bind you, yet stepping forward requires dropping familiar guarantees."
+                },
+                zen: {
+                    title: "INNOCENCE",
+                    nameRu: "Невинность",
+                    nameEn: "Innocence",
+                    img: "cards/zen/19_innocence.webp",
+                    keywordsRu: "Свежий взгляд • Присутствие • Доверие моменту",
+                    keywordsEn: "Fresh Eyes • Presence • Trusting the Moment",
+                    meaningRu: "Мудрость, прошедшая через опыт и отбросившая цинизм. Воспринимай происходящее так, будто видишь это впервые, без готовых ярлыков и жёстких оценок.",
+                    meaningEn: "Wisdom that has passed through experience and dropped cynicism. Perceive reality as if for the very first time."
+                }
+            },
+            {
+                hexMut: "Hex 29 (Кань) ➔ Hex 63 (Цзи-цзи)",
+                fromBits: [0,1,0,0,1,0],
+                toBits: [1,0,1,0,1,0],
+                hexDesc: {
+                    ru: "Инверсия 5-й черты. Преодоление пучины вод через доверие потоку и удержание внутреннего равновесия.",
+                    en: "Line 5 inversion. Navigating the abyss through trust in the current and inner poise."
+                },
+                classic: {
+                    title: "THE HERMIT / IX",
+                    nameRu: "Отшельник (IX)",
+                    nameEn: "The Hermit (IX)",
+                    img: "cards/classic/09_the_hermit.webp",
+                    keywordsRu: "Внутренний свет • Уединение • Глубокий анализ",
+                    keywordsEn: "Inner Light • Solitude • Deep Inquiry",
+                    meaningRu: "Время свернуть внешний шум и свериться со своим внутренним компасом. Ответ уже внутри; не ищи подтверждения снаружи, пока не прояснишь собственный фокус.",
+                    meaningEn: "Time to turn down external noise and check your inner compass. The answer is already within."
+                },
+                zen: {
+                    title: "SILENCE",
+                    nameRu: "Тишина",
+                    nameEn: "Silence",
+                    img: "cards/zen/17_silence.webp",
+                    keywordsRu: "Безмолвие ума • Ясность • Глубина восприятия",
+                    keywordsEn: "Stillness of Mind • Clarity • Depth of Perception",
+                    meaningRu: "Внутренняя тишина, в которой растворяются суета и тревожные каскады мыслей. Из этой точки покоя любое следующее действие становится точным.",
+                    meaningEn: "Inner stillness where restlessness and anxious thought cascades dissolve. From this quiet center, every next move becomes precise."
+                }
+            },
+            {
+                hexMut: "Hex 43 (Гуай) ➔ Hex 1 (Цянь)",
+                fromBits: [1,1,1,1,1,0],
+                toBits: [1,1,1,1,1,1],
+                hexDesc: {
+                    ru: "Инверсия верхней черты. Решительный прорыв и проявление чистой созидательной воли.",
+                    en: "Top line inversion. Decisive breakthrough and manifestation of pure creative will."
+                },
+                classic: {
+                    title: "THE TOWER / XVI",
+                    nameRu: "Башня (XVI)",
+                    nameEn: "The Tower (XVI)",
+                    img: "cards/classic/16_the_tower.webp",
+                    keywordsRu: "Разрушение иллюзий • Внезапный сдвиг • Освобождение",
+                    keywordsEn: "Collapse of Illusions • Sudden Shift • Liberation",
+                    meaningRu: "Рушится конструкция, державшаяся на устаревших опорах. Не удерживай то, что трещит по швам: очищение пространства открывает дорогу реальной силе.",
+                    meaningEn: "A structure built on outdated supports collapses. Do not cling to what is cracking: clearing space opens the way for real strength."
+                },
+                zen: {
+                    title: "THUNDERBOLT",
+                    nameRu: "Молния",
+                    nameEn: "Thunderbolt",
+                    img: "cards/zen/16_thunderbolt.webp",
+                    keywordsRu: "Пробуждение • Квантовый скачок • Снятие старого",
+                    keywordsEn: "Awakening • Quantum Leap • Shedding the Old",
+                    meaningRu: "Вспышка осознания, мгновенно меняющая масштаб картины. Наблюдай за переменами безоценочно: после грозы воздух становится кристально чистым.",
+                    meaningEn: "A flash of awareness that instantly shifts the scale of the picture. Observe the upheaval without judgment: after the storm, the air is crystal clear."
+                }
+            },
+            {
+                hexMut: "Hex 12 (Пи) ➔ Hex 11 (Тай)",
+                fromBits: [0,0,0,1,1,1],
+                toBits: [1,1,1,0,0,0],
+                hexDesc: {
+                    ru: "Полная инверсия полярности. Застой сменяется свободным энергообменом между небом и землёй.",
+                    en: "Full polarity inversion. Stagnation gives way to free energy flow between heaven and earth."
+                },
+                classic: {
+                    title: "THE MAGICIAN / I",
+                    nameRu: "Маг (I)",
+                    nameEn: "The Magician (I)",
+                    img: "cards/classic/01_the_magician.webp",
+                    keywordsRu: "Фокус воли • Инструменты в руках • Манифестация",
+                    keywordsEn: "Focused Will • Tools in Hand • Manifestation",
+                    meaningRu: "Все необходимые ресурсы и навыки уже на твоём столе. Соедини идею с конкретным действием — сейчас ты сам задаёшь архитектуру результата.",
+                    meaningEn: "All necessary resources and skills are already on your table. Connect intent with concrete action—you architect the outcome."
+                },
+                zen: {
+                    title: "CREATIVITY",
+                    nameRu: "Творчество",
+                    nameEn: "Creativity",
+                    img: "cards/zen/03_creativity.webp",
+                    keywordsRu: "Поток энергии • Алхимия • Воплощение",
+                    keywordsEn: "Energy Flow • Alchemy • Embodiment",
+                    meaningRu: "Творчество — это не ремесло, а состояние, когда через тебя свободно течёт энергия. Позволь замыслу обрести форму без перфекционистского зажима.",
+                    meaningEn: "Creativity is not a technique, but a state where energy flows freely through you. Let the design take shape without rigid perfectionism."
+                }
+            }
+        ];
+        let activeOutcome = RITUAL_OUTCOMES[0];
+
+        function hapticImpact(style = 'light') {
+            try {
+                if (style === 'selection') {
+                    tg?.HapticFeedback?.selectionChanged();
+                } else {
+                    tg?.HapticFeedback?.impactOccurred(style);
+                }
+            } catch (_) {}
+        }
+
+        function hapticNotify(type = 'success') {
+            try {
+                tg?.HapticFeedback?.notificationOccurred(type);
+            } catch (_) {}
+        }
+
+        function isCardModalOpen() {
+            const modal = document.getElementById('card-modal');
+            return modal && !modal.classList.contains('hidden');
+        }
+
+        function syncTelegramBackButton(screenNum) {
+            if (!tg?.BackButton) return;
+
+            if (tgBackHandler) {
+                tg.BackButton.offClick(tgBackHandler);
+                tgBackHandler = null;
+            }
+
+            if (screenNum <= 1 && !isCardModalOpen()) {
+                tg.BackButton.hide();
+                return;
+            }
+
+            tgBackHandler = () => {
+                hapticImpact('light');
+                if (isCardModalOpen()) {
+                    closeCardModal();
+                    return;
+                }
+                if (screenNum === 2) {
+                    showScreen(1);
+                } else if (screenNum === 3) {
+                    if (ritualActive) {
+                        ritualActive = false;
+                        if (holdInterval) clearInterval(holdInterval);
+                    }
+                    showScreen(2);
+                } else if (screenNum === 4) {
+                    showScreen(2);
+                } else if (screenNum === 5) {
+                    showScreen(4);
+                }
+            };
+
+            tg.BackButton.onClick(tgBackHandler);
+            tg.BackButton.show();
+        }
+
+        function initTelegramWebApp() {
+            if (!tg) return;
+
+            tg.ready();
+            tg.expand();
+
+            if (typeof tg.disableVerticalSwipes === 'function') {
+                tg.disableVerticalSwipes();
+            }
+
+            try {
+                tg.setHeaderColor('#05070c');
+                tg.setBackgroundColor('#05070c');
+            } catch (_) {}
+
+            const tgUser = tg.initDataUnsafe?.user;
+            const nameInput = document.getElementById('hero-name-input');
+            if (tgUser?.first_name) {
+                heroData.name = tgUser.first_name;
+                if (nameInput && !nameInput.value.trim()) {
+                    nameInput.placeholder = tgUser.first_name;
+                }
+            }
+
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function sendSynthesisToBot() {
+            const dict = I18N[currentLang];
+            const zenTitle = currentLang === 'RU' ? activeOutcome.zen.nameRu : activeOutcome.zen.nameEn;
+            const classicTitle = currentLang === 'RU' ? activeOutcome.classic.nameRu : activeOutcome.classic.nameEn;
+            const summaryText = [
+                `⚛️ DESTINY OS — Квантовый Синтез`,
+                `Герой: ${heroData.name} (${dict.archetypes[heroData.archetypeIndex]})`,
+                `Стадия: ${dict.heroStages[heroData.stageIndex]}`,
+                `Сфера: ${dict.spheres[heroData.sphereIndex].title}`,
+                `И-Цзин: ${activeOutcome.hexMut}`,
+                `Классика: ${classicTitle}`,
+                `Состояние (Ошо Дзен): ${zenTitle}`,
+                `👉 https://t.me/DestinyOS_bot/app`
+            ].join('\n');
+
+            const payload = {
+                event: "destiny_synthesis",
+                lang: currentLang,
+                hero_name: heroData.name,
+                archetype: dict.archetypes[heroData.archetypeIndex],
+                stage: dict.heroStages[heroData.stageIndex],
+                sphere: dict.spheres[heroData.sphereIndex].title,
+                prompt: heroData.prompt,
+                hexagram: activeOutcome.hexMut,
+                classic_tarot: activeOutcome.classic.title,
+                zen_tarot: activeOutcome.zen.title
+            };
+
+            hapticNotify('success');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(summaryText).catch(() => {});
+            }
+
+            if (tg) {
+                try {
+                    tg.sendData(JSON.stringify(payload));
+                } catch (_) {}
+                const shareUrl = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/DestinyOS_bot/app')}&text=${encodeURIComponent(summaryText)}`;
+                if (typeof tg.openTelegramLink === 'function') {
+                    tg.openTelegramLink(shareUrl);
+                }
+            } else {
+                alert("Синтез скопирован в буфер обмена:\n\n" + summaryText);
+            }
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            hapticImpact('selection');
+            document.getElementById('lang-ru').className = lang === 'RU' ? 
+                'px-2.5 py-1 text-xs font-orbitron font-semibold rounded transition-all bg-cyber-cyan text-cyber-bg shadow-glow-cyan' :
+                'px-2.5 py-1 text-xs font-orbitron font-semibold rounded transition-all text-gray-400 hover:text-white';
+            
+            document.getElementById('lang-en').className = lang === 'EN' ? 
+                'px-2.5 py-1 text-xs font-orbitron font-semibold rounded transition-all bg-cyber-cyan text-cyber-bg shadow-glow-cyan' :
+                'px-2.5 py-1 text-xs font-orbitron font-semibold rounded transition-all text-gray-400 hover:text-white';
+
+            updateStaticUI();
+        }
+
+        function updateStaticUI() {
+            const dict = I18N[currentLang];
+            document.getElementById('s1-title').innerText = dict.s1Title;
+            document.getElementById('s1-subtitle').innerText = dict.s1Subtitle;
+            document.getElementById('s1-name-label').innerText = dict.s1NameLabel;
+            document.getElementById('s1-archetype-label').innerText = dict.s1ArchetypeLabel;
+            document.getElementById('s1-btn-text').innerText = dict.s1BtnText;
+
+            dict.archetypes.forEach((arch, idx) => {
+                const el = document.getElementById(`arch-${idx}-title`);
+                if (el) el.innerText = arch;
+            });
+
+            document.getElementById('s2-title').innerText = dict.s2Title;
+            document.getElementById('s2-subtitle').innerText = dict.s2Subtitle;
+            document.getElementById('s2-stage-label').innerText = dict.s2StageLabel;
+            document.getElementById('s2-inquiry-label').innerText = dict.s2InquiryLabel;
+            document.getElementById('s2-btn-text').innerText = dict.s2BtnText;
+
+            dict.spheres.forEach((sp, idx) => {
+                const titleEl = document.getElementById(`sp-${idx}-title`);
+                if (titleEl) titleEl.innerText = sp.title;
+            });
+
+            renderHeroStagesList();
+
+            document.getElementById('s3-title').innerText = dict.s3Title;
+            document.getElementById('s3-subtitle').innerText = dict.s3Subtitle;
+            document.getElementById('s3-prog-label').innerText = dict.s3ProgLabel;
+
+            document.getElementById('s4-title').innerText = dict.s4Title;
+            document.getElementById('s4-subtitle').innerText = dict.s4Subtitle;
+            document.getElementById('s4-box1-hdr').innerText = dict.s4Box1Hdr;
+            document.getElementById('s4-box2-hdr').innerText = dict.s4Box2Hdr;
+            document.getElementById('s4-btn-text').innerText = dict.s4BtnText;
+
+            document.getElementById('s5-title').innerText = dict.s5Title;
+            document.getElementById('s5-subtitle').innerText = dict.s5Subtitle;
+            document.getElementById('l1-tag').innerText = dict.l1Tag;
+            document.getElementById('l2-tag').innerText = dict.l2Tag;
+            document.getElementById('l3-tag').innerText = dict.l3Tag;
+            document.getElementById('showcase-classic-hdr').innerText = dict.showcaseClassicHdr;
+            document.getElementById('showcase-zen-hdr').innerText = dict.showcaseZenHdr;
+            document.getElementById('classic-tap-hint').innerText = dict.tapHint;
+            document.getElementById('zen-tap-hint').innerText = dict.tapHint;
+            document.getElementById('modal-hex-hdr').innerText = dict.modalHexHdr;
+            document.getElementById('s5-send-btn').innerText = dict.s5SendBtn;
+            document.getElementById('s5-reset-btn').innerText = dict.s5ResetBtn;
+
+            if (currentScreen === 4) renderScreen4Mutation();
+            if (currentScreen === 5) renderSynthesisData();
+        }
+
+        function showScreen(screenNum) {
+            currentScreen = screenNum;
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById(`screen-${i}`);
+                if (i === screenNum) {
+                    el.classList.remove('hidden-screen');
+                    el.classList.add('active-screen');
+                } else {
+                    el.classList.remove('active-screen');
+                    el.classList.add('hidden-screen');
+                }
+            }
+            syncTelegramBackButton(screenNum);
+        }
+
+        function selectArchetype(idx) {
+            hapticImpact('selection');
+            heroData.archetypeIndex = idx;
+            for (let i = 0; i < 6; i++) {
+                const card = document.getElementById(`arch-card-${i}`);
+                if (i === idx) card.classList.add('selected');
+                else card.classList.remove('selected');
+            }
+        }
+
+        function goToScreen2() {
+            hapticImpact('medium');
+            const nameInput = document.getElementById('hero-name-input').value.trim();
+            if (nameInput) heroData.name = nameInput;
+            renderHeroStagesList();
+            showScreen(2);
+        }
+
+        function renderHeroStagesList() {
+            const container = document.getElementById('hero-stages-container');
+            container.innerHTML = '';
+            const stages = I18N[currentLang].heroStages;
+
+            stages.forEach((stg, idx) => {
+                const div = document.createElement('div');
+                div.className = `p-2 rounded-lg text-xs font-orbitron cursor-pointer border transition-all ${idx === heroData.stageIndex ? 'bg-cyber-gold/20 border-cyber-gold text-cyber-gold font-bold shadow-glow-gold' : 'bg-cyber-bg/60 border-white/10 text-gray-400 hover:text-white'}`;
+                div.innerText = stg;
+                div.onclick = () => {
+                    hapticImpact('selection');
+                    heroData.stageIndex = idx;
+                    renderHeroStagesList();
+                };
+                container.appendChild(div);
+            });
+        }
+
+        function selectSphere(idx) {
+            hapticImpact('selection');
+            heroData.sphereIndex = idx;
+            for (let i = 0; i < 6; i++) {
+                const card = document.getElementById(`sphere-${i}`);
+                if (i === idx) card.classList.add('selected');
+                else card.classList.remove('selected');
+            }
+        }
+
+        function goToScreen3() {
+            hapticImpact('medium');
+            const custom = document.getElementById('custom-prompt').value.trim();
+            if (custom) heroData.prompt = custom;
+            heroData.ritualMethodIndex = Math.floor(Math.random() * 4);
+            setupEntropyRitualUI(heroData.ritualMethodIndex);
+            entropyProgress = 0;
+            updateEntropyBar(0);
+            showScreen(3);
+        }
+
+        function setupEntropyRitualUI(methodIdx) {
+            const dict = I18N[currentLang];
+            const badge = document.getElementById('ritual-type-badge');
+            badge.innerText = dict.ritualTypes[methodIdx].name;
+
+            const container = document.getElementById('ritual-ui-container');
+            container.innerHTML = '';
+
+            if (methodIdx === 0) {
+                container.innerHTML = `
+                    <p class="text-xs text-gray-300 mb-4">${dict.ritualTypes[0].prompt}</p>
+                    <button id="hold-entropy-btn" 
+                            onmousedown="startHoldEntropy()" onmouseup="stopHoldEntropy()" onmouseleave="stopHoldEntropy()"
+                            ontouchstart="startHoldEntropy(event)" ontouchend="stopHoldEntropy(event)"
+                            class="w-32 h-32 rounded-full glass-panel border-2 border-cyber-cyan flex flex-col items-center justify-center shadow-glow-cyan active:scale-95 transition-transform cursor-pointer">
+                        <span class="text-2xl mb-1">⚡</span>
+                        <span class="font-orbitron text-xs text-cyber-cyan font-bold uppercase">УДЕРЖИВАЙ</span>
+                    </button>
+                `;
+            } else if (methodIdx === 1) {
+                tapCount = 0;
+                container.innerHTML = `
+                    <p class="text-xs text-gray-300 mb-4">${dict.ritualTypes[1].prompt}</p>
+                    <button onclick="registerTapEntropy()" 
+                            class="w-32 h-32 rounded-full glass-panel border-2 border-cyber-magenta flex flex-col items-center justify-center shadow-glow-magenta active:scale-95 transition-transform cursor-pointer">
+                        <span class="text-2xl mb-1">🔥</span>
+                        <span id="tap-counter-lbl" class="font-orbitron text-sm text-cyber-magenta font-bold">0 / 15</span>
+                    </button>
+                `;
+            } else if (methodIdx === 2) {
+                container.innerHTML = `
+                    <p class="text-xs text-gray-300 mb-2">${dict.ritualTypes[2].prompt}</p>
+                    <canvas id="sigil-canvas" width="220" height="120" class="bg-cyber-bg/90 rounded-lg border border-cyber-zen/40 cursor-crosshair touch-none"></canvas>
+                `;
+                initSigilCanvas();
+            } else {
+                tapCount = 0;
+                container.innerHTML = `
+                    <p class="text-xs text-gray-300 mb-4">${dict.ritualTypes[3].prompt}</p>
+                    <button onclick="registerCadenceTap()" 
+                            class="w-32 h-32 rounded-full glass-panel border-2 border-cyber-gold flex flex-col items-center justify-center shadow-glow-gold active:scale-95 transition-transform cursor-pointer">
+                        <span class="text-2xl mb-1">⚛️</span>
+                        <span id="cadence-lbl" class="font-orbitron text-sm text-cyber-gold font-bold">ПУЛЬС 0/5</span>
+                    </button>
+                `;
+            }
+        }
+
+        function startHoldEntropy(e) {
+            if (e) e.preventDefault();
+            if (ritualActive) return;
+            ritualActive = true;
+            hapticImpact('light');
+            let tick = 0;
+            holdInterval = setInterval(() => {
+                tick++;
+                if (tick % 6 === 0) hapticImpact('light');
+                entropyProgress += 2.5;
+                if (entropyProgress >= 100) {
+                    entropyProgress = 100;
+                    clearInterval(holdInterval);
+                    ritualActive = false;
+                    onEntropyComplete();
+                }
+                updateEntropyBar(entropyProgress);
+            }, 40);
+        }
+
+        function stopHoldEntropy(e) {
+            if (e) e.preventDefault();
+            if (!ritualActive) return;
+            ritualActive = false;
+            if (holdInterval) clearInterval(holdInterval);
+            if (entropyProgress < 100) {
+                entropyProgress = 0;
+                updateEntropyBar(0);
+            }
+        }
+
+        function registerTapEntropy() {
+            tapCount++;
+            hapticImpact('light');
+            entropyProgress = (tapCount / 15) * 100;
+            if (entropyProgress >= 100) entropyProgress = 100;
+            updateEntropyBar(entropyProgress);
+            const lbl = document.getElementById('tap-counter-lbl');
+            if (lbl) lbl.innerText = `${Math.min(tapCount, 15)} / 15`;
+            if (entropyProgress === 100) onEntropyComplete();
+        }
+
+        function registerCadenceTap() {
+            tapCount++;
+            hapticImpact('medium');
+            entropyProgress = (tapCount / 5) * 100;
+            if (entropyProgress >= 100) entropyProgress = 100;
+            updateEntropyBar(entropyProgress);
+            const lbl = document.getElementById('cadence-lbl');
+            if (lbl) lbl.innerText = `ПУЛЬС ${Math.min(tapCount, 5)}/5`;
+            if (entropyProgress === 100) onEntropyComplete();
+        }
+
+        function initSigilCanvas() {
+            const cvs = document.getElementById('sigil-canvas');
+            if (!cvs) return;
+            const ctx = cvs.getContext('2d');
+            let drawing = false;
+            let drawnPixels = 0;
+            ctx.strokeStyle = '#00ff9d';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+
+            const startDraw = (x, y) => { drawing = true; hapticImpact('light'); ctx.beginPath(); ctx.moveTo(x, y); };
+            const moveDraw = (x, y) => {
+                if (!drawing) return;
+                ctx.lineTo(x, y);
+                ctx.stroke();
+                drawnPixels += 5;
+                entropyProgress = Math.min((drawnPixels / 120) * 100, 100);
+                updateEntropyBar(entropyProgress);
+                if (entropyProgress === 100 && drawing) {
+                    drawing = false;
+                    onEntropyComplete();
+                }
+            };
+            const endDraw = () => { drawing = false; };
+
+            cvs.addEventListener('mousedown', e => startDraw(e.offsetX, e.offsetY));
+            cvs.addEventListener('mousemove', e => moveDraw(e.offsetX, e.offsetY));
+            window.addEventListener('mouseup', endDraw);
+            cvs.addEventListener('touchstart', e => {
+                const rect = cvs.getBoundingClientRect();
+                const t = e.touches[0];
+                startDraw(t.clientX - rect.left, t.clientY - rect.top);
+                e.preventDefault();
+            });
+            cvs.addEventListener('touchmove', e => {
+                const rect = cvs.getBoundingClientRect();
+                const t = e.touches[0];
+                moveDraw(t.clientX - rect.left, t.clientY - rect.top);
+                e.preventDefault();
+            });
+        }
+
+        function updateEntropyBar(pct) {
+            document.getElementById('ritual-progress-text').innerText = `${Math.floor(pct)}%`;
+            document.getElementById('ritual-progress-bar').style.width = `${pct}%`;
+        }
+
+        function onEntropyComplete() {
+            hapticNotify('success');
+            const timeSalt = Math.floor(performance.now() % 79);
+            const seed = heroData.stageIndex * 3 + heroData.sphereIndex * 5 + heroData.archetypeIndex * 7 + heroData.prompt.length + timeSalt;
+            const baseOutcome = RITUAL_OUTCOMES[seed % RITUAL_OUTCOMES.length];
+
+            if (Array.isArray(window.OSHO_ZEN_DECK) && window.OSHO_ZEN_DECK.length > 0) {
+                const zenCard = window.OSHO_ZEN_DECK[seed % window.OSHO_ZEN_DECK.length];
+                activeOutcome = {
+                    ...baseOutcome,
+                    zen: {
+                        id: zenCard.id || "00",
+                        suit: zenCard.suit || "major",
+                        title: zenCard.title || zenCard.nameEn.toUpperCase(),
+                        nameRu: zenCard.nameRu,
+                        nameEn: zenCard.nameEn,
+                        img: zenCard.img || "",
+                        keywordsRu: zenCard.keywordsRu || "Ошо Дзен Таро • Состояние момента",
+                        keywordsEn: zenCard.keywordsEn || "Osho Zen Tarot • Present State",
+                        meaningRu: zenCard.meaningRu,
+                        meaningEn: zenCard.meaningEn
+                    }
+                };
+            } else {
+                activeOutcome = baseOutcome;
+            }
+
+            setTimeout(() => {
+                showScreen(4);
+                renderScreen4Mutation();
+                trigger3DCameraZoomAndLaser();
+            }, 300);
+        }
+
+        function renderScreen4Mutation() {
+            const lang = currentLang.toLowerCase();
+            document.getElementById('s4-mutation-summary').innerText = activeOutcome.hexMut;
+            document.getElementById('s4-mutation-desc').innerText = activeOutcome.hexDesc[lang];
+            document.getElementById('s4-hero-pos-title').innerText = I18N[currentLang].heroStages[heroData.stageIndex];
+            
+            drawHexagram('hex-from-canvas', activeOutcome.fromBits, '#00f0ff');
+            drawHexagram('hex-to-canvas', activeOutcome.toBits, '#ff007f');
+        }
+
+        function drawHexagram(canvasId, bits, color) {
+            const cvs = document.getElementById(canvasId);
+            if (!cvs) return;
+            const ctx = cvs.getContext('2d');
+            const w = cvs.width; const h = cvs.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const gap = h / 7;
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = color;
+
+            for (let i = 0; i < 6; i++) {
+                const y = h - (i + 1) * gap;
+                const isYang = bits[i] === 1;
+                if (isYang) {
+                    ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(w - 8, y); ctx.stroke();
+                } else {
+                    ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(w / 2 - 4, y); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(w / 2 + 4, y); ctx.lineTo(w - 8, y); ctx.stroke();
+                }
+            }
+        }
+
+        function bindCardImage(imgId, canvasId, src, fallbackFn, code) {
+            const img = document.getElementById(imgId);
+            const cvs = document.getElementById(canvasId);
+            if (!src) {
+                img.classList.add('hidden');
+                cvs.classList.remove('hidden');
+                fallbackFn(canvasId, code);
+                return;
+            }
+            img.onload = () => {
+                img.classList.remove('hidden');
+                cvs.classList.add('hidden');
+            };
+            img.onerror = () => {
+                img.classList.add('hidden');
+                cvs.classList.remove('hidden');
+                fallbackFn(canvasId, code);
+            };
+            img.src = src;
+        }
+
+        function openCardModal(deckType) {
+            hapticImpact('medium');
+            const lang = currentLang.toLowerCase();
+            const isClassic = deckType === 'classic';
+            const card = isClassic ? activeOutcome.classic : activeOutcome.zen;
+
+            const badge = document.getElementById('modal-deck-badge');
+            badge.innerText = isClassic
+                ? (lang === 'ru' ? 'КЛАССИЧЕСКИЙ АРХЕТИП' : 'CLASSIC ARCHETYPE')
+                : (lang === 'ru' ? 'ОШО ДЗЕН ТАРО' : 'OSHO ZEN TAROT');
+            badge.className = isClassic
+                ? 'inline-block text-[10px] font-orbitron uppercase tracking-widest px-2 py-0.5 rounded bg-cyber-gold/15 text-cyber-gold border border-cyber-gold/30'
+                : 'inline-block text-[10px] font-orbitron uppercase tracking-widest px-2 py-0.5 rounded bg-cyber-zen/15 text-cyber-zen border border-cyber-zen/30';
+
+            document.getElementById('modal-card-title').innerText = lang === 'ru' ? card.nameRu : card.nameEn;
+            document.getElementById('modal-card-keywords').innerText = lang === 'ru' ? card.keywordsRu : card.keywordsEn;
+            document.getElementById('modal-card-meaning').innerText = lang === 'ru' ? card.meaningRu : card.meaningEn;
+            document.getElementById('modal-hex-link').innerText = `${activeOutcome.hexMut} — ${activeOutcome.hexDesc[lang]}`;
+
+            const modalImg = document.getElementById('modal-card-img');
+            if (card.img) {
+                modalImg.onload = () => modalImg.classList.remove('hidden');
+                modalImg.onerror = () => modalImg.classList.add('hidden');
+                modalImg.src = card.img;
+            } else {
+                modalImg.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('card-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closeCardModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('card-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function goToScreen5() {
+            hapticImpact('medium');
+            renderSynthesisData();
+            showScreen(5);
+        }
+
+        function renderSynthesisData() {
+            const lang = currentLang.toLowerCase();
+            const dict = I18N[currentLang];
+
+            document.getElementById('l1-title').innerText = dict.heroStages[heroData.stageIndex];
+            document.getElementById('l1-text').innerText = lang === 'ru' ? 
+                `Аватар «${heroData.name}» (${dict.archetypes[heroData.archetypeIndex]}) находится на этапе интеграции опыта.` :
+                `Avatar "${heroData.name}" (${dict.archetypes[heroData.archetypeIndex]}) is integrating experiential wisdom.`;
+
+            document.getElementById('l2-title').innerText = activeOutcome.hexMut;
+            document.getElementById('l2-text').innerText = activeOutcome.hexDesc[lang];
+
+            document.getElementById('l3-title').innerText = `${activeOutcome.classic[lang === 'ru' ? 'nameRu' : 'nameEn']} + ${activeOutcome.zen[lang === 'ru' ? 'nameRu' : 'nameEn']}`;
+            document.getElementById('l3-text').innerText = lang === 'ru' ?
+                activeOutcome.classic.keywordsRu :
+                activeOutcome.classic.keywordsEn;
+
+            document.getElementById('showcase-classic-name').innerText = activeOutcome.classic.title;
+            document.getElementById('showcase-zen-name').innerText = activeOutcome.zen.title.toUpperCase();
+
+            bindCardImage('showcase-classic-img', 'showcase-classic-canvas', activeOutcome.classic.img, drawClassicTarot, activeOutcome.classic.title);
+            bindCardImage('showcase-zen-img', 'showcase-zen-canvas', activeOutcome.zen.img, (cId, code) => drawZenTarot(cId, code, activeOutcome.zen), activeOutcome.zen.title);
+        }
+
+        function drawClassicTarot(canvasId, code) {
+            const cvs = document.getElementById(canvasId);
+            if (!cvs) return;
+            const ctx = cvs.getContext('2d');
+            const w = cvs.width; const h = cvs.height;
+            const grad = ctx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#1a1400'); grad.addColorStop(0.5, '#3a2800'); grad.addColorStop(1, '#0a0800');
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#ffd700'; ctx.lineWidth = 5; ctx.strokeRect(6, 6, w - 12, h - 12);
+            ctx.lineWidth = 1.5; ctx.strokeRect(10, 10, w - 20, h - 20);
+
+            ctx.save(); ctx.translate(w / 2, h / 2 - 14);
+            ctx.strokeStyle = 'rgba(255, 215, 0, 0.4)';
+            ctx.beginPath(); ctx.arc(0, 0, 50, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = '#ffd700'; ctx.beginPath(); ctx.arc(0, 0, 24, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.85)';
+            ctx.fillRect(12, h - 58, w - 24, 26);
+            ctx.strokeStyle = '#ffd700'; ctx.strokeRect(12, h - 58, w - 24, 26);
+            ctx.fillStyle = '#ffd700'; ctx.font = '600 10px Cinzel, serif'; ctx.textAlign = 'center';
+            ctx.fillText(code, w / 2, h - 41);
+        }
+
+        function drawZenTarot(canvasId, code, cardObj = {}) {
+            const cvs = document.getElementById(canvasId);
+            if (!cvs) return;
+            const ctx = cvs.getContext('2d');
+            const w = cvs.width; const h = cvs.height;
+            const suit = cardObj.suit || 'major';
+            const palettes = {
+                major:    { c1: '#ffd700', c2: '#5a189a', border: '#00ff9d', label: 'MAJOR' },
+                fire:     { c1: '#ff6b00', c2: '#7f0000', border: '#ff9e00', label: 'FIRE' },
+                water:    { c1: '#00f0ff', c2: '#003566', border: '#00f0ff', label: 'WATER' },
+                clouds:   { c1: '#b5179e', c2: '#1d1e2c', border: '#e0aaff', label: 'CLOUDS' },
+                rainbows: { c1: '#00ff9d', c2: '#1b4332', border: '#ffd700', label: 'RAINBOWS' }
+            };
+            const pal = palettes[suit] || palettes.major;
+
+            const grad = ctx.createRadialGradient(w/2, h/2 - 10, 8, w/2, h/2, w * 0.95);
+            grad.addColorStop(0, pal.c1);
+            grad.addColorStop(0.45, pal.c2);
+            grad.addColorStop(1, '#05070c');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = pal.border;
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(6, 6, w - 12, h - 12);
+
+            // Top suit & card ID tag
+            ctx.fillStyle = 'rgba(5, 7, 12, 0.72)';
+            ctx.fillRect(14, 14, w - 28, 20);
+            ctx.fillStyle = pal.border;
+            ctx.font = '700 9px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`#${cardObj.id || '00'} • ${pal.label}`, w / 2, 27);
+
+            // Sacred geometry emblem
+            ctx.save();
+            ctx.translate(w / 2, h / 2 - 12);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 1.65); ctx.stroke();
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            ctx.fillStyle = 'rgba(5, 7, 12, 0.85)';
+            ctx.fillRect(12, h - 60, w - 24, 28);
+            ctx.strokeStyle = pal.border;
+            ctx.strokeRect(12, h - 60, w - 24, 28);
+            ctx.fillStyle = pal.border;
+            ctx.font = '700 9.5px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(code.slice(0, 20), w / 2, h - 42);
+        }
+
+        let scene, camera, renderer;
+        let hypercubeGroup, heroOrbitalRing, laserBeam, heroMarkerNode;
+
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 0, 18);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+            const cyanPoint = new THREE.PointLight(0x00f0ff, 2, 50);
+            cyanPoint.position.set(10, 10, 10);
+            scene.add(cyanPoint);
+
+            hypercubeGroup = new THREE.Group();
+            const outerGeo = new THREE.BoxGeometry(5.5, 5.5, 5.5);
+            const outerEdges = new THREE.EdgesGeometry(outerGeo);
+            const outerMat = new THREE.LineBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.65 });
+            hypercubeGroup.add(new THREE.LineSegments(outerEdges, outerMat));
+
+            const innerGeo = new THREE.BoxGeometry(2.5, 2.5, 2.5);
+            const innerEdges = new THREE.EdgesGeometry(innerGeo);
+            const innerMat = new THREE.LineBasicMaterial({ color: 0xff007f, transparent: true, opacity: 0.75 });
+            hypercubeGroup.add(new THREE.LineSegments(innerEdges, innerMat));
+            scene.add(hypercubeGroup);
+
+            heroOrbitalRing = new THREE.Group();
+            const ringGeo = new THREE.RingGeometry(9.2, 9.4, 64);
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, side: THREE.DoubleSide, transparent: true, opacity: 0.2 });
+            heroOrbitalRing.add(new THREE.Mesh(ringGeo, ringMat));
+
+            for (let i = 0; i < 12; i++) {
+                const angle = (i / 12) * Math.PI * 2;
+                const x = Math.cos(angle) * 9.3;
+                const y = Math.sin(angle) * 9.3;
+
+                const nodeGeo = new THREE.SphereGeometry(0.22, 16, 16);
+                const nodeMat = new THREE.MeshBasicMaterial({ color: i === 3 ? 0xffd700 : 0x00f0ff });
+                const node = new THREE.Mesh(nodeGeo, nodeMat);
+                node.position.set(x, y, 0);
+                if (i === 3) heroMarkerNode = node;
+                heroOrbitalRing.add(node);
+            }
+            scene.add(heroOrbitalRing);
+
+            const laserGeo = new THREE.CylinderGeometry(0.04, 0.04, 10, 8);
+            const laserMat = new THREE.MeshBasicMaterial({ color: 0xff007f, transparent: true, opacity: 0 });
+            laserBeam = new THREE.Mesh(laserGeo, laserMat);
+            laserBeam.rotation.z = Math.PI / 3;
+            scene.add(laserBeam);
+
+            window.addEventListener('resize', onWindowResize);
+            animate3D();
+        }
+
+        function trigger3DCameraZoomAndLaser() {
+            if (!laserBeam) return;
+            laserBeam.material.opacity = 1;
+            let op = 1;
+            const flash = setInterval(() => {
+                op -= 0.05;
+                laserBeam.material.opacity = op;
+                if (op <= 0) {
+                    laserBeam.material.opacity = 0;
+                    clearInterval(flash);
+                }
+            }, 30);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (document.hidden) return;
+            if (hypercubeGroup) {
+                hypercubeGroup.rotation.x += 0.004;
+                hypercubeGroup.rotation.y += 0.007;
+            }
+            if (heroOrbitalRing) {
+                heroOrbitalRing.rotation.z -= 0.0015;
+            }
+            renderer.render(scene, camera);
+        }
+
+        function restartApp() {
+            hapticImpact('medium');
+            closeCardModal();
+            entropyProgress = 0;
+            ritualActive = false;
+            if (holdInterval) clearInterval(holdInterval);
+            const tgFirstName = tg?.initDataUnsafe?.user?.first_name;
+            heroData = {
+                name: tgFirstName || "Странник",
+                archetypeIndex: 0,
+                stageIndex: 3,
+                sphereIndex: 0,
+                prompt: "",
+                ritualMethodIndex: 0
+            };
+            const nameInput = document.getElementById('hero-name-input');
+            nameInput.value = "";
+            if (tgFirstName) nameInput.placeholder = tgFirstName;
+            document.getElementById('custom-prompt').value = "";
+            selectArchetype(0);
+            selectSphere(0);
+            showScreen(1);
+        }
+
+        window.onload = function() {
+            init3D();
+            selectArchetype(0);
+            selectSphere(0);
+            updateStaticUI();
+            initTelegramWebApp();
+        };
+    </script>
+</body>
+</html>
