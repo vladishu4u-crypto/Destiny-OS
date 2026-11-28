@@ -198,7 +198,7 @@
                         </span>
                     </h2>
                     <p id="s0-mission" class="text-gray-300 text-sm md:text-base leading-relaxed px-1">
-                        Реальность и твоя жизнь устроены как <strong class="text-white">64-кодовая матрица состояний</strong> (2⁶ — от кодонов ДНК до гексаграмм перемен), а каждый отрезок судьбы складывается в <strong class="text-sky-300">личную историю (12-часовой Цикл Героя)</strong>.
+                        Реальность и твоя жизнь устроены как <strong class="text-white">64-кодовая матрица состояний</strong> (2⁶ — от кодонов ДНК до гексаграмм перемен), а каждый отрезок судьбы складывается в <strong class="text-sky-300">личную историю (12-фазный Цикл Героя)</strong>.
                     </p>
                 </div>
 
@@ -225,11 +225,11 @@
                     </div>
 
                     <div class="glass-panel p-3.5 rounded-xl border-l-4 border-violet-400 flex items-start space-x-3">
-                        <span class="text-xl mt-0.5 shrink-0">🕰️</span>
+                        <span class="text-xl mt-0.5 shrink-0">🧭</span>
                         <div>
-                            <h3 id="s0-p3-title" class="font-orbitron text-xs sm:text-sm font-bold text-white">3. 12-часовой круг Пути Героя</h3>
+                            <h3 id="s0-p3-title" class="font-orbitron text-xs sm:text-sm font-bold text-white">3. 12-фазный круг Пути Героя</h3>
                             <p id="s0-p3-desc" class="text-xs text-gray-300 leading-relaxed mt-0.5">
-                                Наглядно виден весь циферблат цикла (от 12:00 Обыденного мира до 06:00 Главного испытания и возвращения с опытом).
+                                Наглядно виден весь циферблат 12 этапов (от Фазы 1 Обыденного мира до Фазы 7–8 Главного испытания и возвращения с опытом).
                             </p>
                         </div>
                     </div>
@@ -401,7 +401,7 @@
             </div>
         </section>
 
-        <!-- ==================== SCREEN 4: I-CHING SWITCH + ATTENTION BEACON + 12-HOUR HERO CLOCK ==================== -->
+        <!-- ==================== SCREEN 4: I-CHING SWITCH + ATTENTION BEACON + 12-PHASE HERO DIAL ==================== -->
         <section id="screen-4" class="screen-view hidden-screen w-full my-auto py-3 pointer-events-auto">
             <div class="max-w-2xl mx-auto space-y-4">
                 
@@ -413,7 +413,7 @@
                         Вектор Сдвига Зафиксирован
                     </h2>
                     <p id="s4-subtitle" class="text-xs md:text-sm text-gray-300">
-                        Нажми на любую гексаграмму, чтобы открыть её полную расшифровку.
+                        Нажимай на гексаграммы или фазы круга, чтобы провалиться в детальный разбор.
                     </p>
                 </div>
 
@@ -438,7 +438,7 @@
                             <span class="text-[10px] font-orbitron text-sky-300 uppercase tracking-wider">БЫЛО</span>
                             <canvas id="hex-from-canvas" width="68" height="78" class="bg-cyber-bg/90 p-1.5 rounded-lg border border-sky-400/30 group-hover:scale-105 transition-transform"></canvas>
                             <span id="hex-from-label" class="font-orbitron text-xs font-bold text-white text-center leading-tight">#24 Фу</span>
-                            <span class="text-[10px] text-sky-300/80 font-orbitron">🔍 Открыть</span>
+                            <span class="text-[10px] text-sky-300/80 font-orbitron">📖 Канон</span>
                         </button>
 
                         <div class="col-span-1 flex flex-col items-center justify-center">
@@ -449,7 +449,7 @@
                             <span class="text-[10px] font-orbitron text-violet-300 uppercase tracking-wider">СДВИГ</span>
                             <canvas id="hex-to-canvas" width="68" height="78" class="bg-cyber-bg/90 p-1.5 rounded-lg border border-violet-400/35 group-hover:scale-105 transition-transform"></canvas>
                             <span id="hex-to-label" class="font-orbitron text-xs font-bold text-white text-center leading-tight">#51 Чжэнь</span>
-                            <span class="text-[10px] text-violet-300/80 font-orbitron">🔍 Открыть</span>
+                            <span class="text-[10px] text-violet-300/80 font-orbitron">📖 Канон</span>
                         </button>
                     </div>
 
@@ -467,39 +467,46 @@
                         </span>
                     </div>
                     <div id="s4-attention-bullets" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <!-- Populated dynamically with 3 concrete focus anchors -->
                     </div>
                 </div>
 
-                <!-- 3. 12-HOUR HERO CLOCK + EXTENDED HERO JOURNEY NARRATIVE -->
+                <!-- 3. 12-PHASE HERO DIAL + EXTENDED HERO JOURNEY NARRATIVE -->
                 <div class="glass-panel p-4 sm:p-5 rounded-2xl border border-violet-400/45 space-y-3.5 relative overflow-hidden">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <span id="s4-box2-hdr" class="text-[11px] font-orbitron text-violet-300 tracking-widest uppercase">
-                            🕰️ 12-ЧАСОВОЙ КРУГ ПУТИ ГЕРОЯ
+                            🧭 12-ФАЗНЫЙ ЦИФЕРБЛАТ ПУТИ ГЕРОЯ
                         </span>
                         <span id="s4-depth-badge" class="text-[10px] font-orbitron px-2 py-0.5 rounded bg-violet-500/20 text-violet-200 border border-violet-400/35">
                             ✦ ГЛУБИНА: 5/5 БЕСПЛАТНО
                         </span>
                     </div>
 
-                    <!-- VISUAL 12-HOUR HERO CYCLE WHEEL -->
+                    <!-- VISUAL 12-PHASE HERO DIAL (INTERACTIVE DRILL-DOWN) -->
                     <div class="bg-cyber-bg/90 p-3 sm:p-4 rounded-2xl border border-indigo-400/30 flex flex-col sm:flex-row items-center gap-4">
                         <div id="s4-hero-clock-container" class="w-56 h-56 sm:w-60 sm:h-60 shrink-0 flex items-center justify-center">
-                            <!-- SVG 12-Hour Hero Wheel injected by JS -->
+                            <!-- SVG 12-Phase Hero Wheel injected by JS -->
                         </div>
                         <div class="flex-1 space-y-2 text-center sm:text-left">
                             <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-sky-400/15 border border-sky-400/35 text-[10px] font-orbitron text-sky-300">
-                                <span id="s4-clock-hour-badge">ЧАС 05:00 • ПОРОГ</span>
+                                <span id="s4-clock-hour-badge">ФАЗА 05 • ПОРОГ</span>
                             </div>
-                            <h4 id="s4-hero-stage-now" class="font-orbitron text-sm sm:text-base font-bold text-white">
-                                5. Переход порога
-                            </h4>
-                            <p id="s4-hero-phase-desc" class="text-xs text-gray-300 leading-relaxed">
+
+                            <!-- CLICKABLE CURRENT PHASE TITLE -> OPENS POPOVER -->
+                            <div onclick="openPhaseDetailModal(heroData.stageIndex)" class="cursor-pointer group inline-flex items-center space-x-1.5 hover:text-sky-300 transition-colors">
+                                <h4 id="s4-hero-stage-now" class="font-orbitron text-sm sm:text-base font-bold text-white group-hover:text-sky-300 underline decoration-sky-400/45 underline-offset-4">
+                                    5. Переход порога
+                                </h4>
+                                <span class="text-xs text-sky-300">ⓘ</span>
+                            </div>
+
+                            <p id="s4-hero-phase-desc" onclick="openPhaseDetailModal(heroData.stageIndex)" class="text-xs text-gray-300 leading-relaxed cursor-pointer hover:text-white transition-colors">
                                 Момент, когда ты покидаешь привычную зону и делаешь шаг в неизвестное.
                             </p>
-                            <div class="pt-1 border-t border-indigo-400/20 flex items-center justify-center sm:justify-start space-x-2 text-[11px] font-orbitron">
-                                <span class="text-gray-400">Следующий час:</span>
-                                <span id="s4-hero-stage-next" class="text-violet-300 font-bold">6. Испытания и союзники</span>
+
+                            <!-- CLICKABLE NEXT PHASE -> OPENS POPOVER -->
+                            <div onclick="openPhaseDetailModal((heroData.stageIndex + 1) % 12)" class="pt-1.5 border-t border-indigo-400/20 flex items-center justify-center sm:justify-start space-x-2 text-[11px] font-orbitron cursor-pointer group">
+                                <span id="s4-next-phase-lbl" class="text-gray-400">Следующая фаза:</span>
+                                <span id="s4-hero-stage-next" class="text-violet-300 font-bold group-hover:text-sky-300 underline decoration-violet-400/45 underline-offset-2">6. Испытания и союзники</span>
                             </div>
                         </div>
                     </div>
@@ -522,7 +529,7 @@
                                 Разблокировать полную навигацию Пути Героя
                             </h4>
                             <p class="text-xs text-gray-300 leading-relaxed">
-                                Символическая поддержка проекта открывает безлимитные 4x-разборы переходов, карту внимания и сборку всех твоих глав в единый 12-часовой Цикл Героя.
+                                Символическая поддержка проекта открывает безлимитные 4x-разборы переходов, карту внимания и сборку всех твоих глав в единый 12-фазный Цикл Героя.
                             </p>
                             <button onclick="openPremiumModal()" class="w-full py-2.5 px-4 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black text-xs rounded-xl shadow-glow-magenta hover:brightness-110 transition-all">
                                 ⭐ ПОДДЕРЖАТЬ АВТОРА И ОТКРЫТЬ НАВСЕГДА
@@ -547,23 +554,23 @@
                 
                 <div class="text-center space-y-1">
                     <span class="text-[10px] font-orbitron uppercase tracking-widest text-sky-300 bg-indigo-500/15 px-3 py-0.5 rounded-full border border-indigo-400/30">
-                        Глава вписана в 12-часовой Цикл Героя
+                        Глава вписана в 12-фазный Цикл Героя
                     </span>
                     <h2 id="s5-title" class="font-orbitron text-xl md:text-2xl font-bold text-white">
                         ТВОЙ СИНТЕЗ МОМЕНТА
                     </h2>
-                    <p id="s5-subtitle" class="text-xs text-gray-400">Нажми на любую карту, чтобы прочитать разбор состояния</p>
+                    <p id="s5-subtitle" class="text-xs text-gray-400">Нажми на любую карту или блок, чтобы углубиться в разбор</p>
                 </div>
 
-                <!-- 3 COMPACT SYNTHESIS LAYERS -->
+                <!-- 3 COMPACT SYNTHESIS LAYERS (CLICKABLE TO DRILL DOWN) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div class="glass-panel p-3.5 rounded-xl border-l-4 border-sky-400 space-y-1">
-                        <span id="l1-tag" class="font-orbitron text-[10px] text-sky-300 uppercase tracking-widest">ЧАС ЦИКЛА ГЕРОЯ</span>
+                    <div onclick="openPhaseDetailModal(heroData.stageIndex)" class="glass-panel p-3.5 rounded-xl border-l-4 border-sky-400 space-y-1 cursor-pointer hover:border-sky-300 transition-all">
+                        <span id="l1-tag" class="font-orbitron text-[10px] text-sky-300 uppercase tracking-widest">ФАЗА ЦИКЛА ГЕРОЯ ⓘ</span>
                         <h3 id="l1-title" class="font-orbitron text-xs font-bold text-white"></h3>
                         <p id="l1-text" class="text-xs text-gray-300 leading-relaxed"></p>
                     </div>
-                    <div class="glass-panel p-3.5 rounded-xl border-l-4 border-indigo-400 space-y-1">
-                        <span id="l2-tag" class="font-orbitron text-[10px] text-indigo-300 uppercase tracking-widest">КОД ПЕРЕХОДА (64)</span>
+                    <div onclick="openHexagramModal('to')" class="glass-panel p-3.5 rounded-xl border-l-4 border-indigo-400 space-y-1 cursor-pointer hover:border-indigo-300 transition-all">
+                        <span id="l2-tag" class="font-orbitron text-[10px] text-indigo-300 uppercase tracking-widest">КОД ПЕРЕХОДА (64) ⓘ</span>
                         <h3 id="l2-title" class="font-orbitron text-xs font-bold text-white"></h3>
                         <p id="l2-text" class="text-xs text-gray-300 leading-relaxed"></p>
                     </div>
@@ -604,7 +611,7 @@
                 <!-- ACTION BUTTONS -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
                     <button onclick="openJournalModal()" class="py-3.5 px-4 bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 hover:bg-indigo-500/30 font-orbitron font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2">
-                        <span>🕰️</span>
+                        <span>🧭</span>
                         <span id="s5-log-btn">КРУГ ГЕРОЯ (ИСТОРИЯ)</span>
                     </button>
                     <button id="send-bot-btn" onclick="sendSynthesisToBot()" class="py-3.5 px-4 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black text-xs rounded-xl shadow-glow-cyan hover:brightness-110 transition-all flex items-center justify-center space-x-2">
@@ -621,6 +628,42 @@
         </section>
 
     </main>
+
+    <!-- SMALL POPOVER MODAL FOR DEEP 12-PHASE HERO'S JOURNEY DESCRIPTION -->
+    <div id="phase-detail-modal" onclick="closePhaseDetailModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
+        <div onclick="event.stopPropagation()" class="glass-panel max-w-md w-full rounded-2xl border border-sky-400/50 p-5 space-y-4 relative shadow-glow-cyan max-h-[88dvh] overflow-y-auto">
+            <button onclick="closePhaseDetailModal()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-white font-orbitron text-sm flex items-center justify-center cursor-pointer">
+                ✕
+            </button>
+
+            <div class="space-y-1.5 pr-7">
+                <span id="phase-modal-badge" class="inline-block text-[10px] font-orbitron uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/35">
+                    ФАЗА 01 / 12 • ВЕРХНИЙ МИР
+                </span>
+                <h3 id="phase-modal-title" class="font-orbitron text-lg sm:text-xl font-black text-white">
+                    1. Обыденный мир
+                </h3>
+                <p id="phase-modal-archetype" class="text-xs font-orbitron text-violet-300">
+                    Архетип порога: Исходная точка маршрута
+                </p>
+            </div>
+
+            <div class="space-y-2.5 border-t border-indigo-400/20 pt-3 text-xs sm:text-sm text-gray-200 leading-relaxed">
+                <div class="bg-cyber-bg/85 p-3 rounded-xl border border-indigo-400/20 space-y-1">
+                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-sky-300 block">Глубинный смысл фазы</span>
+                    <p id="phase-modal-deep"></p>
+                </div>
+                <div class="bg-cyber-bg/85 p-3 rounded-xl border border-violet-400/25 space-y-1">
+                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-violet-300 block">Главный вызов и ловушка</span>
+                    <p id="phase-modal-shadow"></p>
+                </div>
+                <div class="bg-cyber-bg/85 p-3 rounded-xl border border-indigo-400/30 space-y-1">
+                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-indigo-300 block">Ключ перехода в следующую фазу</span>
+                    <p id="phase-modal-key"></p>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- SYMBOLIC PREMIUM / TELEGRAM STARS MODAL -->
     <div id="premium-modal" onclick="closePremiumModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/92 backdrop-blur-lg p-3 sm:p-5">
@@ -657,10 +700,10 @@
                     </div>
                 </div>
                 <div class="bg-cyber-bg/85 p-3 rounded-xl border border-indigo-400/25 flex items-start space-x-2.5">
-                    <span class="text-base">🕰️</span>
+                    <span class="text-base">🧭</span>
                     <div>
-                        <strong class="text-white font-orbitron block text-[11px]">12-часовой Цикл Героя (Хроника)</strong>
-                        Автоматическая сборка всех твоих записей на визуальном циферблате 12 стадий мифа.
+                        <strong class="text-white font-orbitron block text-[11px]">12-фазный Цикл Героя (Хроника)</strong>
+                        Автоматическая сборка всех твоих записей на визуальном циферблате 12 фаз мифа.
                     </div>
                 </div>
             </div>
@@ -676,20 +719,20 @@
         </div>
     </div>
 
-    <!-- FULL-SCREEN / LARGE HEXAGRAM DETAIL MODAL -->
+    <!-- FULL-SCREEN / LARGE HEXAGRAM DETAIL MODAL (TEXTBOOK CANONICAL EDITION) -->
     <div id="hex-modal" onclick="closeHexagramModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/92 backdrop-blur-lg p-3 sm:p-5">
-        <div onclick="event.stopPropagation()" class="glass-panel max-w-lg w-full rounded-2xl border border-indigo-400/50 p-5 sm:p-6 space-y-5 relative shadow-glow-magenta max-h-[92dvh] overflow-y-auto">
+        <div onclick="event.stopPropagation()" class="glass-panel max-w-lg w-full rounded-2xl border border-indigo-400/50 p-5 sm:p-6 space-y-4 relative shadow-glow-magenta max-h-[92dvh] overflow-y-auto">
             <button onclick="closeHexagramModal()" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 text-white font-orbitron text-sm flex items-center justify-center cursor-pointer">
                 ✕
             </button>
 
-            <div class="flex flex-col items-center text-center space-y-3 pt-1">
+            <div class="flex flex-col items-center text-center space-y-2.5 pt-1">
                 <span id="hex-modal-role" class="text-[10px] font-orbitron uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-500/20 text-sky-300 border border-indigo-400/35">
                     КОД 64-МАТРИЦЫ #24
                 </span>
 
-                <div class="p-4 rounded-2xl bg-cyber-bg/95 border border-indigo-400/40 shadow-glow-cyan">
-                    <canvas id="hex-modal-canvas" width="120" height="136" class="block"></canvas>
+                <div class="p-3.5 rounded-2xl bg-cyber-bg/95 border border-indigo-400/40 shadow-glow-cyan">
+                    <canvas id="hex-modal-canvas" width="110" height="124" class="block"></canvas>
                 </div>
 
                 <div class="space-y-1">
@@ -702,15 +745,23 @@
                 </div>
             </div>
 
-            <div class="space-y-3 border-t border-indigo-400/20 pt-4 text-left">
-                <div class="bg-cyber-bg/85 p-3.5 rounded-xl border border-indigo-400/20 space-y-1">
-                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-sky-300 block">Суть состояния</span>
-                    <p id="hex-modal-essence" class="text-sm text-gray-100 leading-relaxed"></p>
+            <div class="space-y-2.5 border-t border-indigo-400/20 pt-3.5 text-left">
+                <!-- CANONICAL TEXTBOOK APHORISM / JUDGMENT -->
+                <div class="bg-indigo-950/55 p-3.5 rounded-xl border border-sky-400/35 space-y-1">
+                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-sky-300 block">📜 Канон Книги Перемен (Гуа-цы / Афоризм)</span>
+                    <p id="hex-modal-canon" class="text-xs sm:text-sm text-sky-100 italic leading-relaxed"></p>
                 </div>
 
+                <!-- GREAT IMAGE (СЯН-ЧЖУАНЬ) -->
+                <div class="bg-cyber-bg/85 p-3.5 rounded-xl border border-indigo-400/25 space-y-1">
+                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-indigo-300 block">☯️ Великий Образ (Сян-чжуань)</span>
+                    <p id="hex-modal-image" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
+                </div>
+
+                <!-- PRACTICAL VECTOR -->
                 <div class="bg-cyber-bg/85 p-3.5 rounded-xl border border-violet-400/25 space-y-1">
-                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-violet-300 block">Вектор действия</span>
-                    <p id="hex-modal-advice" class="text-sm text-gray-200 leading-relaxed"></p>
+                    <span class="text-[10px] font-orbitron uppercase tracking-wider text-violet-300 block">🧭 Прикладная стратегия в моменте</span>
+                    <p id="hex-modal-advice" class="text-xs sm:text-sm text-gray-200 leading-relaxed"></p>
                 </div>
             </div>
 
@@ -752,8 +803,8 @@
                     <p>Каждая гексаграмма состоит из 6 черт: сплошной (Ян — импульс, ясность, действие) и прерывистой (Инь — восприятие, пауза, глубина). Нижние 3 черты отражают твоё <strong>внутреннее состояние</strong>, верхние 3 — <strong>контекст мира вокруг</strong>.</p>
                 </div>
                 <div class="bg-cyber-bg/85 p-3.5 rounded-xl border border-violet-400/25 space-y-1.5">
-                    <h4 class="font-orbitron text-xs font-bold text-violet-300 uppercase">3. Личный Миф и 12-часовой Цикл Героя</h4>
-                    <p>Человек живёт историями — внутренними мифами, которые связывают отдельные события в смысл. В <strong>Destiny OS</strong> каждый переход «Было ➔ Сдвиг» встраивается в 12-часовой <strong>Цикл Героя</strong>, превращая разрозненные дни в понятную траекторию роста.</p>
+                    <h4 class="font-orbitron text-xs font-bold text-violet-300 uppercase">3. Личный Миф и 12-фазный Цикл Героя</h4>
+                    <p>Человек живёт историями — внутренними мифами, которые связывают отдельные события в смысл. В <strong>Destiny OS</strong> каждый переход «Было ➔ Сдвиг» встраивается в 12-фазный <strong>Цикл Героя</strong>, превращая разрозненные дни в понятную траекторию роста.</p>
                 </div>
             </div>
 
@@ -793,12 +844,12 @@
         </div>
     </div>
 
-    <!-- PERSONAL HERO CHRONICLE / 12-HOUR CLOCK MODAL -->
+    <!-- PERSONAL HERO CHRONICLE / 12-PHASE WHEEL MODAL -->
     <div id="journal-modal" onclick="closeJournalModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
         <div onclick="event.stopPropagation()" class="glass-panel max-w-lg w-full rounded-2xl border border-indigo-400/45 p-4 sm:p-5 space-y-3.5 relative shadow-glow-gold max-h-[92dvh] flex flex-col">
             <div class="flex items-center justify-between border-b border-indigo-400/20 pb-2.5 shrink-0">
                 <div>
-                    <span class="text-[10px] font-orbitron uppercase tracking-widest text-sky-300 block">Личный Миф • 12-Часовой Цикл Героя</span>
+                    <span class="text-[10px] font-orbitron uppercase tracking-widest text-sky-300 block">Личный Миф • 12-Фазный Цикл Героя</span>
                     <h3 id="journal-modal-title" class="font-orbitron text-base sm:text-lg font-bold text-white">Хроника Пути</h3>
                 </div>
                 <button onclick="closeJournalModal()" class="w-8 h-8 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-white font-orbitron text-sm flex items-center justify-center cursor-pointer">
@@ -806,7 +857,7 @@
                 </button>
             </div>
 
-            <!-- INTERACTIVE 12-HOUR HERO WHEEL + SYNTHESIZED STORY -->
+            <!-- INTERACTIVE 12-PHASE HERO WHEEL + SYNTHESIZED STORY -->
             <div id="journal-analytics-box" class="bg-cyber-bg/90 rounded-xl p-3 border border-indigo-400/25 space-y-2.5 shrink-0 max-h-[54dvh] overflow-y-auto">
             </div>
 
@@ -830,100 +881,244 @@
         const PRO_STORAGE_KEY = 'destiny_os_pro_state_v1';
         const FREE_DEEP_LIMIT = 5;
 
-        // ==================== FULL 64 HEXAGRAMS DATABASE (KING WEN SEQUENCE) ====================
+        // ==================== FULL 64 HEXAGRAMS DATABASE (KING WEN + CANONICAL TEXTBOOK) ====================
         const TRIGRAMS_INFO = [
-            { nameRu: "Земля (Кунь)", nameEn: "Earth (Kun)", themeRu: "принятие, глубина и восприимчивость", themeEn: "receptivity, depth, and grounding" },
-            { nameRu: "Гром (Чжэнь)", nameEn: "Thunder (Zhen)", themeRu: "внезапный импульс и пробуждение", themeEn: "sudden impulse and awakening" },
-            { nameRu: "Вода (Кань)", nameEn: "Water (Kan)", themeRu: "поток, риск и прохождение глубины", themeEn: "flow, depth, and navigating risk" },
-            { nameRu: "Озеро (Дуй)", nameEn: "Lake (Dui)", themeRu: "открытость, диалог и радость обмена", themeEn: "openness, dialogue, and joyful exchange" },
-            { nameRu: "Гора (Гэнь)", nameEn: "Mountain (Gen)", themeRu: "тишина, остановка и внутренний стержень", themeEn: "stillness, pause, and inner anchor" },
-            { nameRu: "Огонь (Ли)", nameEn: "Fire (Li)", themeRu: "ясность взгляда, фокус и осознанность", themeEn: "clarity of vision, focus, and awareness" },
-            { nameRu: "Ветер (Сунь)", nameEn: "Wind (Xun)", themeRu: "мягкое проникновение и гибкость", themeEn: "gentle penetration and adaptability" },
-            { nameRu: "Небо (Цянь)", nameEn: "Heaven (Qian)", themeRu: "чистая воля, созидание и инициатива", themeEn: "pure will, creation, and initiative" }
+            { nameRu: "Земля (Кунь)", nameEn: "Earth (Kun)", themeRu: "принятие, глубина и восприимчивость", themeEn: "receptivity, depth, and grounding", natureRu: "земля", natureEn: "earth" },
+            { nameRu: "Гром (Чжэнь)", nameEn: "Thunder (Zhen)", themeRu: "внезапный импульс и пробуждение", themeEn: "sudden impulse and awakening", natureRu: "гром", natureEn: "thunder" },
+            { nameRu: "Вода (Кань)", nameEn: "Water (Kan)", themeRu: "поток, риск и прохождение глубины", themeEn: "flow, depth, and navigating risk", natureRu: "вода", natureEn: "water" },
+            { nameRu: "Озеро (Дуй)", nameEn: "Lake (Dui)", themeRu: "открытость, диалог и радость обмена", themeEn: "openness, dialogue, and joyful exchange", natureRu: "озеро", natureEn: "lake" },
+            { nameRu: "Гора (Гэнь)", nameEn: "Mountain (Gen)", themeRu: "тишина, остановка и внутренний стержень", themeEn: "stillness, pause, and inner anchor", natureRu: "гора", natureEn: "mountain" },
+            { nameRu: "Огонь (Ли)", nameEn: "Fire (Li)", themeRu: "ясность взгляда, фокус и осознанность", themeEn: "clarity of vision, focus, and awareness", natureRu: "огонь", natureEn: "fire" },
+            { nameRu: "Ветер (Сунь)", nameEn: "Wind (Xun)", themeRu: "мягкое проникновение и гибкость", themeEn: "gentle penetration and adaptability", natureRu: "ветер", natureEn: "wind" },
+            { nameRu: "Небо (Цянь)", nameEn: "Heaven (Qian)", themeRu: "чистая воля, созидание и инициатива", themeEn: "pure will, creation, and initiative", natureRu: "небо", natureEn: "heaven" }
         ];
 
         const HEXAGRAM_META = [
             null,
-            { ru: "Творчество (Цянь)", en: "The Creative (Qian)", bits: [1,1,1,1,1,1], keyRu: "Чистая созидательная сила и инициатива.", keyEn: "Pure creative force and bold initiative." },
-            { ru: "Исполнение (Кунь)", en: "The Receptive (Kun)", bits: [0,0,0,0,0,0], keyRu: "Мудрое принятие, опора и вынашивание формы.", keyEn: "Wise receptivity, support, and nurturing form." },
-            { ru: "Начальная трудность (Чжунь)", en: "Difficulty at Beginning (Zhun)", bits: [1,0,0,0,1,0], keyRu: "Рождение нового сквозь сопротивление среды.", keyEn: "Birth of the new through initial friction." },
-            { ru: "Незрелость (Мэн)", en: "Youthful Folly (Meng)", bits: [0,1,0,0,0,1], keyRu: "Поиск ориентиров, ученичество и свежий взгляд.", keyEn: "Seeking orientation, learning, and fresh eyes." },
-            { ru: "Ожидание (Сюй)", en: "Waiting (Xu)", bits: [1,1,1,0,1,0], keyRu: "Осознанная пауза перед созреванием момента.", keyEn: "Conscious pause while timing ripens." },
-            { ru: "Конфликт (Сун)", en: "Conflict (Song)", bits: [0,1,0,1,1,1], keyRu: "Столкновение позиций; важно не увязнуть в споре.", keyEn: "Clash of wills; avoid getting trapped in friction." },
-            { ru: "Войско (Ши)", en: "The Army (Shi)", bits: [0,1,0,0,0,0], keyRu: "Дисциплина, сбор ресурсов и единый фокус.", keyEn: "Discipline, gathering resources, unified focus." },
-            { ru: "Сближение (Би)", en: "Holding Together (Bi)", bits: [0,0,0,0,1,0], keyRu: "Союз, единство вокруг общего центра.", keyEn: "Alliance and unity around a shared center." },
-            { ru: "Воспитание малым (Сяо-чу)", en: "Small Taming (Xiao Chu)", bits: [1,1,1,0,1,1], keyRu: "Мягкая настройка деталей без резкого давления.", keyEn: "Gentle fine-tuning without forceful push." },
-            { ru: "Наступление (Люй)", en: "Treading (Lu)", bits: [1,1,0,1,1,1], keyRu: "Осторожный, выверенный шаг по тонкой грани.", keyEn: "Careful, deliberate step along a fine edge." },
-            { ru: "Расцвет (Тай)", en: "Peace (Tai)", bits: [1,1,1,0,0,0], keyRu: "Гармония замысла и реализации, свободный поток.", keyEn: "Harmony of intent and execution, free flow." },
-            { ru: "Упадок (Пи)", en: "Standstill (Pi)", bits: [0,0,0,1,1,1], keyRu: "Временная блокировка связей; время пересборки.", keyEn: "Temporary blockage; time to reassemble inside." },
-            { ru: "Единомышленники (Тун-жэнь)", en: "Fellowship (Tong Ren)", bits: [1,0,1,1,1,1], keyRu: "Резонанс с людьми общих ценностей.", keyEn: "Resonance with people of shared values." },
-            { ru: "Обладание великим (Да-ю)", en: "Great Possession (Da You)", bits: [1,1,1,1,0,1], keyRu: "Ясность, щедрость и зрелое управление ресурсом.", keyEn: "Clarity, generosity, and mature stewardship." },
-            { ru: "Смирение (Цянь)", en: "Modesty (Qian)", bits: [0,0,1,0,0,0], keyRu: "Тихая сила без показного шума и гордыни.", keyEn: "Quiet strength without showmanship or pride." },
-            { ru: "Вольность (Юй)", en: "Enthusiasm (Yu)", bits: [0,0,0,1,0,0], keyRu: "Вдохновение, ритм и энергия живого отклика.", keyEn: "Inspiration, rhythm, and energetic resonance." },
-            { ru: "Последование (Суй)", en: "Following (Sui)", bits: [1,0,0,1,1,0], keyRu: "Гибкость: умение идти за живым течением момента.", keyEn: "Flexibility: aligning with the living current." },
-            { ru: "Исправление (Гу)", en: "Work on the Decayed (Gu)", bits: [0,1,1,0,0,1], keyRu: "Расчистка старых завалов и накопленных ошибок.", keyEn: "Clearing old stagnation and inherited patterns." },
-            { ru: "Посещение (Линь)", en: "Approach (Lin)", bits: [1,1,0,0,0,0], keyRu: "Приближение волны роста и новых возможностей.", keyEn: "Approaching wave of growth and opportunity." },
-            { ru: "Созерцание (Гуань)", en: "Contemplation (Guan)", bits: [0,0,0,0,1,1], keyRu: "Взгляд с высоты наблюдателя без спешки.", keyEn: "Observer's bird's-eye view without haste." },
-            { ru: "Стиснутые зубы (Ши-хо)", en: "Biting Through (Shi He)", bits: [1,0,0,1,0,1], keyRu: "Решительное устранение препятствия посередине.", keyEn: "Decisive removal of a core obstacle." },
-            { ru: "Убранство (Би)", en: "Grace (Bi)", bits: [1,0,1,0,0,1], keyRu: "Эстетика, форма и гармония внешнего проявления.", keyEn: "Aesthetics, form, and refined expression." },
-            { ru: "Разрушение (Бо)", en: "Splitting Apart (Bo)", bits: [0,0,0,0,0,1], keyRu: "Отслаивание отжившего; не держись за старую форму.", keyEn: "Shedding the obsolete; release outdated forms." },
-            { ru: "Возврат (Фу)", en: "Return (Fu)", bits: [1,0,0,0,0,0], keyRu: "Поворотная точка: зарождение нового импульса.", keyEn: "Turning point: birth of a fresh inner spark." },
-            { ru: "Беспорочность (У-ван)", en: "Innocence (Wu Wang)", bits: [1,0,0,1,1,1], keyRu: "Естественность и действие без корыстного расчёта.", keyEn: "Naturalness and action free of manipulation." },
-            { ru: "Воспитание великим (Да-чу)", en: "Great Taming (Da Chu)", bits: [1,1,1,0,0,1], keyRu: "Накопление мощного потенциала перед рывком.", keyEn: "Accumulating strong potential before a leap." },
-            { ru: "Питание (И)", en: "Corners of Mouth (Yi)", bits: [1,0,0,0,0,1], keyRu: "Внимание к тому, чем ты питаешь ум и тело.", keyEn: "Mindfulness of what nourishes mind and body." },
-            { ru: "Переразвитие великого (Да-го)", en: "Great Excess (Da Guo)", bits: [0,1,1,1,1,0], keyRu: "Предельная нагрузка; пора перераспределить вес.", keyEn: "Peak load; time to redistribute pressure." },
-            { ru: "Повторная опасность (Кань)", en: "The Abysmal (Kan)", bits: [0,1,0,0,1,0], keyRu: "Глубокая вода; сохраняй спокойное сердце в потоке.", keyEn: "Deep water; keep a steady heart in the current." },
-            { ru: "Сияние (Ли)", en: "The Clinging Fire (Li)", bits: [1,0,1,1,0,1], keyRu: "Ясность осознания, высвечивающая суть вещей.", keyEn: "Clarity of awareness illuminating essence." },
-            { ru: "Взаимодействие (Сянь)", en: "Influence (Xian)", bits: [0,0,1,1,1,0], keyRu: "Тонкое притяжение и открытый отклик.", keyEn: "Subtle attraction and open receptivity." },
-            { ru: "Постоянство (Хэн)", en: "Duration (Heng)", bits: [0,1,1,1,0,0], keyRu: "Устойчивый ритм и верность своему курсу.", keyEn: "Steady rhythm and loyalty to your course." },
-            { ru: "Бегство (Дунь)", en: "Retreat (Dun)", bits: [0,0,1,1,1,1], keyRu: "Стратегический отход для сохранения силы.", keyEn: "Strategic withdrawal to preserve strength." },
-            { ru: "Мощь великого (Да-чжуан)", en: "Great Power (Da Zhuang)", bits: [1,1,1,1,0,0], keyRu: "Подъём силы; направляй её точно и бережно.", keyEn: "Surge of power; channel it with precision." },
-            { ru: "Восход (Цзинь)", en: "Progress (Jin)", bits: [0,0,0,1,0,1], keyRu: "Ясный подъём, расширение горизонта и признание.", keyEn: "Clear ascent, expanding horizon, recognition." },
-            { ru: "Поражение света (Мин-и)", en: "Darkening of Light (Ming Yi)", bits: [1,0,1,0,0,0], keyRu: "Сбереги внутренний огонь в непростой среде.", keyEn: "Guard your inner light in dense surroundings." },
-            { ru: "Домашние (Цзя-жэнь)", en: "The Family (Jia Ren)", bits: [1,0,1,0,1,1], keyRu: "Порядок в ближнем круге и внутренняя опора.", keyEn: "Order in the inner circle and grounded roots." },
-            { ru: "Разлад (Куй)", en: "Opposition (Kui)", bits: [1,1,0,1,0,1], keyRu: "Разные углы зрения; ищи точку согласия в малом.", keyEn: "Divergent angles; seek harmony in small steps." },
-            { ru: "Препятствие (Цзянь)", en: "Obstruction (Jian)", bits: [0,0,1,0,1,0], keyRu: "Поворот внутрь: обойди барьер через самоанализ.", keyEn: "Turn inward: bypass the barrier via reflection." },
-            { ru: "Разрешение (Цзе)", en: "Deliverance (Xie)", bits: [0,1,0,1,0,0], keyRu: "Сброс напряжения, гроза прошла — действуй свободно.", keyEn: "Tension released, storm passed—act freely." },
-            { ru: "Убыль (Сунь)", en: "Decrease (Sun)", bits: [1,1,0,0,0,1], keyRu: "Упрощение лишнего ради главного.", keyEn: "Simplifying excess for the sake of the essential." },
-            { ru: "Приумножение (И)", en: "Increase (Yi)", bits: [1,0,0,0,1,1], keyRu: "Попутный ветер: вкладывайся в рост сейчас.", keyEn: "Tailwind: invest your energy into growth now." },
-            { ru: "Выход / Прорыв (Гуай)", en: "Breakthrough (Guai)", bits: [1,1,1,1,1,0], keyRu: "Решительное заявление правды и прорыв затора.", keyEn: "Decisive truth and breaking through stagnation." },
-            { ru: "Перечение (Гоу)", en: "Coming to Meet (Gou)", bits: [0,1,1,1,1,1], keyRu: "Неожиданная встреча или импульс; держи баланс.", keyEn: "Unexpected encounter or impulse; stay centered." },
-            { ru: "Воссоединение (Цуй)", en: "Gathering Together (Cui)", bits: [0,0,0,1,1,0], keyRu: "Концентрация энергии и людей вокруг идеи.", keyEn: "Concentrating energy and people around a vision." },
-            { ru: "Подъём (Шэн)", en: "Pushing Upward (Sheng)", bits: [0,1,1,0,0,0], keyRu: "Последовательный рост шаг за шагом.", keyEn: "Steady upward growth step by step." },
-            { ru: "Истощение (Кунь)", en: "Oppression (Kun)", bits: [0,1,0,1,1,0], keyRu: "Проверка на верность себе при нехватке ресурса.", keyEn: "Testing inner fidelity when resources feel tight." },
-            { ru: "Колодец (Цзин)", en: "The Well (Jing)", bits: [0,1,1,0,1,0], keyRu: "Неиссякаемый внутренний источник смыслов.", keyEn: "Inexhaustible inner wellspring of meaning." },
-            { ru: "Смена (Гэ)", en: "Revolution (Ge)", bits: [1,0,1,1,1,0], keyRu: "Коренное обновление устаревших правил.", keyEn: "Radical renewal of outdated patterns." },
-            { ru: "Жертвенник (Дин)", en: "The Cauldron (Ding)", bits: [0,1,1,1,0,1], keyRu: "Алхимия опыта: трансформация сырого в ценное.", keyEn: "Alchemy of experience: refining raw into gold." },
-            { ru: "Молния (Чжэнь)", en: "The Arousing (Zhen)", bits: [1,0,0,1,0,0], keyRu: "Встряска, пробуждающая ясность и смелость.", keyEn: "Electric jolt awakening clarity and courage." },
-            { ru: "Сосредоточение (Гэнь)", en: "Keeping Still (Gen)", bits: [0,0,1,0,0,1], keyRu: "Остановка суеты ума и устойчивость горы.", keyEn: "Quieting mental noise with mountain stillness." },
-            { ru: "Течение (Цзянь)", en: "Development (Jian)", bits: [0,0,1,0,1,1], keyRu: "Плавное, органичное созревание процесса.", keyEn: "Gradual, organic maturation of the process." },
-            { ru: "Невеста (Гуй-мэй)", en: "Marrying Maiden (Gui Mei)", bits: [1,1,0,1,0,0], keyRu: "Адаптация к новой роли и долгосрочный взгляд.", keyEn: "Adapting to a new role with long-term vision." },
-            { ru: "Изобилие (Фэн)", en: "Abundance (Feng)", bits: [1,0,1,1,0,0], keyRu: "Пик ясности и полноты; используй свет дня.", keyEn: "Peak clarity and fullness; act in full daylight." },
-            { ru: "Странствие (Люй)", en: "The Wanderer (Lu)", bits: [0,0,1,1,0,1], keyRu: "Лёгкость путника, не привязанного к месту.", keyEn: "Lightness of a traveler unattached to permanence." },
-            { ru: "Проникновение (Сунь)", en: "The Gentle (Xun)", bits: [0,1,1,0,1,1], keyRu: "Настойчивая мягкость ветра меняет контуры.", keyEn: "Persistent gentleness reshaping contours." },
-            { ru: "Радость (Дуй)", en: "The Joyous (Dui)", bits: [1,1,0,1,1,0], keyRu: "Живой отклик, лёгкость общения и вдохновение.", keyEn: "Lively resonance, open dialogue, inspiration." },
-            { ru: "Раздробление (Хуань)", en: "Dispersion (Huan)", bits: [0,1,0,0,1,1], keyRu: "Растворение жёстких границ и зажимов эго.", keyEn: "Dissolving rigid walls and ego tension." },
-            { ru: "Ограничение (Цзе)", en: "Limitation (Jie)", bits: [1,1,0,0,1,0], keyRu: "Здоровые рамки, придающие энергии форму.", keyEn: "Healthy boundaries giving structure to energy." },
-            { ru: "Внутренняя правда (Чжун-фу)", en: "Inner Truth (Zhong Fu)", bits: [1,1,0,0,1,1], keyRu: "Искренность сердца, рождающая доверие.", keyEn: "Sincerity of heart generating deep trust." },
-            { ru: "Переразвитие малого (Сяо-го)", en: "Small Excess (Xiao Guo)", bits: [0,0,1,1,0,0], keyRu: "Внимание к малым шагам и скромности.", keyEn: "Attention to small steps and grounded humility." },
-            { ru: "Уже конец (Цзи-цзи)", en: "After Completion (Ji Ji)", bits: [1,0,1,0,1,0], keyRu: "Баланс достигнут; поддерживай порядок.", keyEn: "Equilibrium reached; maintain mindful order." },
-            { ru: "Ещё не конец (Вэй-цзи)", en: "Before Completion (Wei Ji)", bits: [0,1,0,1,0,1], keyRu: "Финальный переход перед новым циклом; будь бдителен.", keyEn: "Final threshold before a new cycle; stay alert." }
+            { ru: "Творчество (Цянь)", en: "The Creative (Qian)", bits: [1,1,1,1,1,1], canonRu: "«Изначальное свершение; благоприятна стойкость». Небо движется неутомимо — благородный муж непрестанно укрепляет свой дух.", canonEn: "'Sublime success, furthering through perseverance.' Heaven moves with tireless strength; the noble person strengthens self-mastery.", keyRu: "Чистая созидательная сила и инициатива.", keyEn: "Pure creative force and bold initiative." },
+            { ru: "Исполнение (Кунь)", en: "The Receptive (Kun)", bits: [0,0,0,0,0,0], canonRu: "«Изначальное свершение; благоприятна стойкость кобылицы». Земля несёт на себе всё сущее — победа приходит через мягкую устойчивость, а не через напор.", canonEn: "'Sublime success, furthering through the perseverance of a mare.' Earth carries all things; strength lies in receptive endurance.", keyRu: "Мудрое принятие, опора и вынашивание формы.", keyEn: "Wise receptivity, support, and nurturing form." },
+            { ru: "Начальная трудность (Чжунь)", en: "Difficulty at Beginning (Zhun)", bits: [1,0,0,0,1,0], canonRu: "«Облака и гром — образ начальной трудности». Не бросайся в путь вслепую: сначала распутай нити и поставь опоры.", canonEn: "'Clouds and thunder: the image of Difficulty at the Beginning.' Do not rush blindly; first bring order out of initial chaos.", keyRu: "Рождение нового сквозь сопротивление среды.", keyEn: "Birth of the new through initial friction." },
+            { ru: "Незрелость (Мэн)", en: "Youthful Folly (Meng)", bits: [0,1,0,0,0,1], canonRu: "«У подножия горы бьёт родник». Не я ищу неопытного, а неопытный ищет меня — искренний вопрос открывает ясность.", canonEn: "'A spring wells up at the foot of the mountain.' Sincere inquiry invites clarity; repeated guessing clouds the mind.", keyRu: "Поиск ориентиров, ученичество и свежий взгляд.", keyEn: "Seeking orientation, learning, and fresh eyes." },
+            { ru: "Ожидание (Сюй)", en: "Waiting (Xu)", bits: [1,1,1,0,1,0], canonRu: "«Облака поднимаются в небо — образ ожидания». Обладая искренностью, сияй и набирайся сил перед переправой через великую реку.", canonEn: "'Clouds rise up to heaven: the image of Waiting.' With sincerity and inner light, nourish strength before crossing the great water.", keyRu: "Осознанная пауза перед созреванием момента.", keyEn: "Conscious pause while timing ripens." },
+            { ru: "Конфликт (Сун)", en: "Conflict (Song)", bits: [0,1,0,1,1,1], canonRu: "«Небо и вода расходятся в разные стороны». Даже будучи правым, не доводи тяжбу до крайности — ищи трезвого посредника.", canonEn: "'Heaven and water go their opposite ways.' Even when right, do not push conflict to the bitter end; seek wise counsel.", keyRu: "Столкновение позиций; важно не увязнуть в споре.", keyEn: "Clash of wills; avoid getting trapped in friction." },
+            { ru: "Войско (Ши)", en: "The Army (Shi)", bits: [0,1,0,0,0,0], canonRu: "«Посреди земли — вода». Собери рассеянную энергию в единый порядок и действуй только при ясной дисциплине.", canonEn: "'In the middle of the earth is water.' Gather scattered energy into unified order and act only with clear discipline.", keyRu: "Дисциплина, сбор ресурсов и единый фокус.", keyEn: "Discipline, gathering resources, unified focus." },
+            { ru: "Сближение (Би)", en: "Holding Together (Bi)", bits: [0,0,0,0,1,0], canonRu: "«Над землёй — вода — образ сближения». Ищи союз с теми, кто разделяет общий центр; опоздавшему грозит суета.", canonEn: "'On the earth is water: the image of Holding Together.' Unite around a genuine center; late hesitation breeds confusion.", keyRu: "Союз, единство вокруг общего центра.", keyEn: "Alliance and unity around a shared center." },
+            { ru: "Воспитание малым (Сяо-чу)", en: "Small Taming (Xiao Chu)", bits: [1,1,1,0,1,1], canonRu: "«Густые облака, но дождя ещё нет с наших западных окраин». Мягкое накопление деталей готовит почву для большого шага.", canonEn: "'Dense clouds, no rain from our western region.' Gentle refinement of small details prepares the ground for larger movement.", keyRu: "Мягкая настройка деталей без резкого давления.", keyEn: "Gentle fine-tuning without forceful push." },
+            { ru: "Наступление (Люй)", en: "Treading (Lu)", bits: [1,1,0,1,1,1], canonRu: "«Наступая на хвост тигра, он не кусает человека — свершение». Иди с достоинством, осознанностью и уважением к силе среды.", canonEn: "'Treading upon the tail of the tiger. It does not bite the person. Success.' Walk with dignity, awareness, and respect.", keyRu: "Осторожный, выверенный шаг по тонкой грани.", keyEn: "Careful, deliberate step along a fine edge." },
+            { ru: "Расцвет (Тай)", en: "Peace (Tai)", bits: [1,1,1,0,0,0], canonRu: "«Малое уходит, великое приходит — счастье и свершение». Небо и земля соединяются в обмене, открывая свободное течение дел.", canonEn: "'The small departs, the great approaches. Good fortune and success.' Heaven and earth unite in harmonious exchange.", keyRu: "Гармония замысла и реализации, свободный поток.", keyEn: "Harmony of intent and execution, free flow." },
+            { ru: "Упадок (Пи)", en: "Standstill (Pi)", bits: [0,0,0,1,1,1], canonRu: "«Небо и земля не общаются друг с другом». Внешнее продвижение закрыто — сверни амбиции и сбереги внутреннюю цельность.", canonEn: "'Heaven and earth do not unite.' Outer advancement is blocked; withdraw into inner integrity and wait out the freeze.", keyRu: "Временная блокировка связей; время пересборки.", keyEn: "Temporary blockage; time to reassemble inside." },
+            { ru: "Единомышленники (Тун-жэнь)", en: "Fellowship (Tong Ren)", bits: [1,0,1,1,1,1], canonRu: "«Единомыслие в открытом поле — свершение». Настоящее партнёрство строится на ясности и общих принципах, а не на узком сговоре.", canonEn: "'Fellowship in the open: success.' True alliance rests on transparent principles rather than closed cliques.", keyRu: "Резонанс с людьми общих ценностей.", keyEn: "Resonance with people of shared values." },
+            { ru: "Обладание великим (Да-ю)", en: "Great Possession (Da You)", bits: [1,1,1,1,0,1], canonRu: "«Огонь высоко в небе — образ обладания великим». Ясный ум пресекает зло и поддерживает добро, преумножая общий свет.", canonEn: "'Fire in heaven above: the image of Possession in Great Measure.' Clarity curbs excess and amplifies constructive value.", keyRu: "Ясность, щедрость и зрелое управление ресурсом.", keyEn: "Clarity, generosity, and mature stewardship." },
+            { ru: "Смирение (Цянь)", en: "Modesty (Qian)", bits: [0,0,1,0,0,0], canonRu: "«Посреди земли — гора — образ смирения». Убавь избыток, восполни недостаток — скромность открывает путь без зависти и трения.", canonEn: "'Within the earth, a mountain: the image of Modesty.' Reduce excess and replenish lack; humility dissolves friction.", keyRu: "Тихая сила без показного шума и гордыни.", keyEn: "Quiet strength without showmanship or pride." },
+            { ru: "Вольность (Юй)", en: "Enthusiasm (Yu)", bits: [0,0,0,1,0,0], canonRu: "«Гром выходит из земли с грохотом». Пробуди живой ритм и вдохновение, но не теряй трезвой опоры.", canonEn: "'Thunder comes resounding out of the earth.' Awaken lively rhythm and enthusiasm while keeping grounded poise.", keyRu: "Вдохновение, ритм и энергия живого отклика.", keyEn: "Inspiration, rhythm, and energetic resonance." },
+            { ru: "Последование (Суй)", en: "Following (Sui)", bits: [1,0,0,1,1,0], canonRu: "«Посреди озера — гром — образ последования». Умей уступить живому течению времени; с наступлением вечера уходи в покой.", canonEn: "'Thunder in the middle of the lake: the image of Following.' Adapt to the living current; rest when evening falls.", keyRu: "Гибкость: умение идти за живым течением момента.", keyEn: "Flexibility: aligning with the living current." },
+            { ru: "Исправление (Гу)", en: "Work on the Decayed (Gu)", bits: [0,1,1,0,0,1], canonRu: "«У подножия горы дует ветер — исправление порчи». Обдумай три дня до начала и три дня после — исцели корень застоя.", canonEn: "'The wind blows low on the mountain: Work on what has been spoiled.' Reflect three days before and after to heal the root.", keyRu: "Расчистка старых завалов и накопленных ошибок.", keyEn: "Clearing old stagnation and inherited patterns." },
+            { ru: "Посещение (Линь)", en: "Approach (Lin)", bits: [1,1,0,0,0,0], canonRu: "«Над озером — земля». Сила роста приближается сама; учи и поддерживай пространство с открытым сердцем.", canonEn: "'The earth above the lake.' Rising momentum approaches naturally; guide and support with open generosity.", keyRu: "Приближение волны роста и новых возможностей.", keyEn: "Approaching wave of growth and opportunity." },
+            { ru: "Созерцание (Гуань)", en: "Contemplation (Guan)", bits: [0,0,0,0,1,1], canonRu: "«Ветер веет над землёй — образ созерцания». Омовение совершено, но жертва ещё не принесена — наблюдай глубину сути без спешки.", canonEn: "'The wind blows over the earth: the image of Contemplation.' Observe the deeper pattern clearly before acting.", keyRu: "Взгляд с высоты наблюдателя без спешки.", keyEn: "Observer's bird's-eye view without haste." },
+            { ru: "Стиснутые зубы (Ши-хо)", en: "Biting Through (Shi He)", bits: [1,0,0,1,0,1], canonRu: "«Гром и молния — образ стиснутых зубов». Между челюстями застряло препятствие — нужно ясное, справедливое решение, чтобы восстановить контакт.", canonEn: "'Thunder and lightning: the image of Biting Through.' An obstacle blocks union; clear, decisive action restores connection.", keyRu: "Решительное устранение препятствия посередине.", keyEn: "Decisive removal of a core obstacle." },
+            { ru: "Убранство (Би)", en: "Grace (Bi)", bits: [1,0,1,0,0,1], canonRu: "«У подножия горы — огонь». Форма украшает суть, но в главных решениях опирайся на содержание, а не на внешнюю оболочку.", canonEn: "'Fire at the foot of the mountain.' Form graces essence, yet in weighty decisions rely on substance over ornament.", keyRu: "Эстетика, форма и гармония внешнего проявления.", keyEn: "Aesthetics, form, and refined expression." },
+            { ru: "Разрушение (Бо)", en: "Splitting Apart (Bo)", bits: [0,0,0,0,0,1], canonRu: "«Гора покоится на земле — образ распада». Неблагоприятно куда-либо выступать: позволь отжившему осыпаться и укрепи фундамент.", canonEn: "'The mountain rests on the earth: the image of Splitting Apart.' Do not force outward moves; let the obsolete shed and reinforce your base.", keyRu: "Отслаивание отжившего; не держись за старую форму.", keyEn: "Shedding the obsolete; release outdated forms." },
+            { ru: "Возврат (Фу)", en: "Return (Fu)", bits: [1,0,0,0,0,0], canonRu: "«Гром внутри земли — образ возврата». После семи дней приходит поворот: одна черта света рождается снизу — береги этот молодой росток.", canonEn: "'Thunder within the earth: the image of Return.' After seven days comes the turning point; nurture the newborn spark of light.", keyRu: "Поворотная точка: зарождение нового импульса.", keyEn: "Turning point: birth of a fresh inner spark." },
+            { ru: "Беспорочность (У-ван)", en: "Innocence (Wu Wang)", bits: [1,0,0,1,1,1], canonRu: "«Под небом гремит гром — всё обретает естественность». Действуй из чистой природы момента, без хитроумных расчётов.", canonEn: "'Under heaven thunder rolls: all things attain naturalness.' Act from pure sincerity without manipulative schemes.", keyRu: "Естественность и действие без корыстного расчёта.", keyEn: "Naturalness and action free of manipulation." },
+            { ru: "Воспитание великим (Да-чу)", en: "Great Taming (Da Chu)", bits: [1,1,1,0,0,1], canonRu: "«Небо внутри горы — образ великого накопления». Изучай слова мудрых и дела прошлого, чтобы укрепить характер перед выходом в мир.", canonEn: "'Heaven within the mountain: the image of Great Taming.' Accumulate wisdom and inner strength before stepping out.", keyRu: "Накопление мощного потенциала перед рывком.", keyEn: "Accumulating strong potential before a leap." },
+            { ru: "Питание (И)", en: "Corners of Mouth (Yi)", bits: [1,0,0,0,0,1], canonRu: "«У подножия горы — гром — образ питания». Наблюдай, чем ты питаешь свой разум и речь, и кого питаешь своим вниманием.", canonEn: "'At the foot of the mountain, thunder: the image of Nourishment.' Watch what feeds your mind and words.", keyRu: "Внимание к тому, чем ты питаешь ум и тело.", keyEn: "Mindfulness of what nourishes mind and body." },
+            { ru: "Переразвитие великого (Да-го)", en: "Great Excess (Da Guo)", bits: [0,1,1,1,1,0], canonRu: "«Озеро затапливает деревья — бревно прогибается». Нагрузка на пределе: действуй смело, но без суеты, перераспределяя тяжесть.", canonEn: "'The lake rises above the trees: the ridgepole sags.' Peak load reached; move decisively without panic to relieve strain.", keyRu: "Предельная нагрузка; пора перераспределить вес.", keyEn: "Peak load; time to redistribute pressure." },
+            { ru: "Повторная опасность (Кань)", en: "The Abysmal (Kan)", bits: [0,1,0,0,1,0], canonRu: "«Вода течёт непрерывно и достигает цели». В потоке испытаний сохраняй искренность сердца — тогда пройдёшь любую глубину.", canonEn: "'Water flows on uninterruptedly and reaches its goal.' Keep a sincere, steady heart through deep waters to emerge whole.", keyRu: "Глубокая вода; сохраняй спокойное сердце в потоке.", keyEn: "Deep water; keep a steady heart in the current." },
+            { ru: "Сияние (Ли)", en: "The Clinging Fire (Li)", bits: [1,0,1,1,0,1], canonRu: "«Двойной огонь сияет — образ ясности». Опирайся на то, что достойно опоры; осознанность освещает четыре стороны света.", canonEn: "'Brightness rises twice: the image of Fire.' Cling to what is true and luminous; clarity illuminates all directions.", keyRu: "Ясность осознания, высвечивающая суть вещей.", keyEn: "Clarity of awareness illuminating essence." },
+            { ru: "Взаимодействие (Сянь)", en: "Influence (Xian)", bits: [0,0,1,1,1,0], canonRu: "«Над горой — озеро — образ взаимовлияния». Освободи ум от предвзятости, чтобы тонко слышать отклик другого.", canonEn: "'A lake on the mountain: the image of Influence.' Keep the mind open and unburdened to receive subtle resonance.", keyRu: "Тонкое притяжение и открытый отклик.", keyEn: "Subtle attraction and open receptivity." },
+            { ru: "Постоянство (Хэн)", en: "Duration (Heng)", bits: [0,1,1,1,0,0], canonRu: "«Гром и ветер — образ постоянства». Стой твёрдо на выбранном направлении, не меняя курс при каждом порыве ветра.", canonEn: "'Thunder and wind: the image of Duration.' Stand firm in your true direction without shifting at every gust.", keyRu: "Устойчивый ритм и верность своему курсу.", keyEn: "Steady rhythm and loyalty to your course." },
+            { ru: "Бегство (Дунь)", en: "Retreat (Dun)", bits: [0,0,1,1,1,1], canonRu: "«Под небом — гора — образ отступления». Отойди вовремя не из слабости, а из ясности — сохраняя достоинство и дистанцию.", canonEn: "'Mountain under heaven: the image of Retreat.' Withdraw timely not from weakness, but from clarity and self-command.", keyRu: "Стратегический отход для сохранения силы.", keyEn: "Strategic withdrawal to preserve strength." },
+            { ru: "Мощь великого (Да-чжуан)", en: "Great Power (Da Zhuang)", bits: [1,1,1,1,0,0], canonRu: "«Гром гремит высоко в небе — мощь великого». Не ступай туда, что противоречит порядку — истинная сила не нуждается в грубости.", canonEn: "'Thunder in heaven above: Great Power.' Do not tread where order is violated; true power needs no brute force.", keyRu: "Подъём силы; направляй её точно и бережно.", keyEn: "Surge of power; channel it with precision." },
+            { ru: "Восход (Цзинь)", en: "Progress (Jin)", bits: [0,0,0,1,0,1], canonRu: "«Солнце восходит над землёй — образ прогресса». Светлая ясность открывает двери; используй подъём для созидания.", canonEn: "'The sun rises over the earth: the image of Progress.' Bright clarity opens doors; use the ascent wisely.", keyRu: "Ясный подъём, расширение горизонта и признание.", keyEn: "Clear ascent, expanding horizon, recognition." },
+            { ru: "Поражение света (Мин-и)", en: "Darkening of Light (Ming Yi)", bits: [1,0,1,0,0,0], canonRu: "«Свет ушёл под землю — затмение». Внешне будь сдержан и скромён, но внутри храни ясность огня нетронутой.", canonEn: "'The light has sunk into the earth.' Stay reserved outwardly while guarding your inner flame intact.", keyRu: "Сбереги внутренний огонь в непростой среде.", keyEn: "Guard your inner light in dense surroundings." },
+            { ru: "Домашние (Цзя-жэнь)", en: "The Family (Jia Ren)", bits: [1,0,1,0,1,1], canonRu: "«Ветер выходит из огня — образ семьи». Слова должны опираться на дело, а поведение — на постоянство.", canonEn: "'Wind comes forth from fire: the image of the Family.' Let words have substance and conduct have consistency.", keyRu: "Порядок в ближнем круге и внутренняя опора.", keyEn: "Order in the inner circle and grounded roots." },
+            { ru: "Разлад (Куй)", en: "Opposition (Kui)", bits: [1,1,0,1,0,1], canonRu: "«Вверху огонь, внизу озеро — противоположности». В больших делах сохраняй свою самобытность, в малых — ищи согласие.", canonEn: "'Above, fire; below, the lake: Opposition.' Retain individuality in great matters while finding harmony in small ones.", keyRu: "Разные углы зрения; ищи точку согласия в малом.", keyEn: "Divergent angles; seek harmony in small steps." },
+            { ru: "Препятствие (Цзянь)", en: "Obstruction (Jian)", bits: [0,0,1,0,1,0], canonRu: "«Над горой — вода — образ препятствия». Остановись перед преградой, обернись на себя и исправь внутренний настрой.", canonEn: "'Water on the mountain: the image of Obstruction.' Halt before the barrier, turn inward, and refine your own alignment.", keyRu: "Поворот внутрь: обойди барьер через самоанализ.", keyEn: "Turn inward: bypass the barrier via reflection." },
+            { ru: "Разрешение (Цзе)", en: "Deliverance (Xie)", bits: [0,1,0,1,0,0], canonRu: "«Гром и дождь приносят освобождение». Когда узел развязался, не возвращайся к старым обидам — действуй легко и сразу.", canonEn: "'Thunder and rain set in: Deliverance.' Once tension clears, release old grievances and move lightly without delay.", keyRu: "Сброс напряжения, гроза прошла — действуй свободно.", keyEn: "Tension released, storm passed—act freely." },
+            { ru: "Убыль (Сунь)", en: "Decrease (Sun)", bits: [1,1,0,0,0,1], canonRu: "«У подножия горы — озеро — образ убыли». Укроти гнев и лишние желания — упрощение освобождает энергию для главного.", canonEn: "'At the foot of the mountain, the lake: Decrease.' Curb anger and excess desires; simplification frees vital energy.", keyRu: "Упрощение лишнего ради главного.", keyEn: "Simplifying excess for the sake of the essential." },
+            { ru: "Приумножение (И)", en: "Increase (Yi)", bits: [1,0,0,0,1,1], canonRu: "«Ветер и гром усиливают друг друга». Увидев доброе — следуй за ним; заметив ошибку — исправь её немедленно.", canonEn: "'Wind and thunder: the image of Increase.' When you see good, move toward it; when you spot a flaw, correct it swiftly.", keyRu: "Попутный ветер: вкладывайся в рост сейчас.", keyEn: "Tailwind: invest your energy into growth now." },
+            { ru: "Выход / Прорыв (Гуай)", en: "Breakthrough (Guai)", bits: [1,1,1,1,1,0], canonRu: "«Озеро поднялось на небо — прорыв». Открыто назови истину без ожесточения; не полагайся на грубую силу.", canonEn: "'The lake has risen up to heaven: Breakthrough.' Speak truth openly without bitterness; avoid brute force.", keyRu: "Решительное заявление правды и прорыв затора.", keyEn: "Decisive truth and breaking through stagnation." },
+            { ru: "Перечение (Гоу)", en: "Coming to Meet (Gou)", bits: [0,1,1,1,1,1], canonRu: "«Под небом дует ветер — неожиданная встреча». Не позволяй случайному импульсу увлечь тебя в сторону от своего стержня.", canonEn: "'Under heaven, wind: Coming to Meet.' Do not let a sudden external impulse pull you off your center.", keyRu: "Неожиданная встреча или импульс; держи баланс.", keyEn: "Unexpected encounter or impulse; stay centered." },
+            { ru: "Воссоединение (Цуй)", en: "Gathering Together (Cui)", bits: [0,0,0,1,1,0], canonRu: "«Озеро над землёй — собирание». Объедини усилия вокруг высокой цели, но держи инструменты наготове к неожиданностям.", canonEn: "'Over the earth, the lake: Gathering Together.' Unite energy around a clear purpose while staying prepared for the unexpected.", keyRu: "Концентрация энергии и людей вокруг идеи.", keyEn: "Concentrating energy and people around a vision." },
+            { ru: "Подъём (Шэн)", en: "Pushing Upward (Sheng)", bits: [0,1,1,0,0,0], canonRu: "«Внутри земли растёт дерево — образ подъёма». Накапливай малые шаги с настойчивостью ростка, пробивающего почву.", canonEn: "'Within the earth, wood grows: Pushing Upward.' Accumulate steady small steps like a sprout rising through soil.", keyRu: "Последовательный рост шаг за шагом.", keyEn: "Steady upward growth step by step." },
+            { ru: "Истощение (Кунь)", en: "Oppression (Kun)", bits: [0,1,0,1,1,0], canonRu: "«В озере нет воды — стеснение». Словам сейчас не верят — говори делом и сохраняй спокойную радость внутри.", canonEn: "'There is no water in the lake: Exhaustion.' Words carry little weight now; speak through quiet endurance and poise.", keyRu: "Проверка на верность себе при нехватке ресурса.", keyEn: "Testing inner fidelity when resources feel tight." },
+            { ru: "Колодец (Цзин)", en: "The Well (Jing)", bits: [0,1,1,0,1,0], canonRu: "«Над деревом — вода — образ колодца». Города меняют место, но колодец остаётся — возвращайся к чистому источнику внутри.", canonEn: "'Water over wood: the image of the Well.' Towns may move, yet the well remains—draw from your enduring inner source.", keyRu: "Неиссякаемый внутренний источник смыслов.", keyEn: "Inexhaustible inner wellspring of meaning." },
+            { ru: "Смена (Гэ)", en: "Revolution (Ge)", bits: [1,0,1,1,1,0], canonRu: "«В озере — огонь — образ переворота». Старая кожа сбрасывается только тогда, когда время полностью созрело.", canonEn: "'Fire in the lake: the image of Revolution.' The old skin is shed only when timing has fully ripened.", keyRu: "Коренное обновление устаревших правил.", keyEn: "Radical renewal of outdated patterns." },
+            { ru: "Жертвенник (Дин)", en: "The Cauldron (Ding)", bits: [0,1,1,1,0,1], canonRu: "«Над деревом — огонь — образ треножника». Выправь положение сосуда и вывари сырой опыт в ясную мудрость.", canonEn: "'Fire over wood: the image of the Cauldron.' Align your vessel and refine raw experience into distilled wisdom.", keyRu: "Алхимия опыта: трансформация сырого в ценное.", keyEn: "Alchemy of experience: refining raw into gold." },
+            { ru: "Молния (Чжэнь)", en: "The Arousing (Zhen)", bits: [1,0,0,1,0,0], canonRu: "«Гром раздаётся снова и снова — потрясение». Испуг сменяется смехом: сохраняй присутствие, не выпуская из рук чашу.", canonEn: "'Thunder repeated: the image of Shock.' Startle turns to laughter; stay present without dropping what matters.", keyRu: "Встряска, пробуждающая ясность и смелость.", keyEn: "Electric jolt awakening clarity and courage." },
+            { ru: "Сосредоточение (Гэнь)", en: "Keeping Still (Gen)", bits: [0,0,1,0,0,1], canonRu: "«Гора стоит на горе — покой». Остановись там, где положено остановиться; когда мысли не блуждают, уходит суета.", canonEn: "'Mountains standing close together: Keeping Still.' Stop where stopping belongs; when thoughts cease wandering, clarity settles.", keyRu: "Остановка суеты ума и устойчивость горы.", keyEn: "Quieting mental noise with mountain stillness." },
+            { ru: "Течение (Цзянь)", en: "Development (Jian)", bits: [0,0,1,0,1,1], canonRu: "«На горе растёт дерево — постепенность». Не перескакивай ступени: органичное развитие даёт прочные корни.", canonEn: "'On the mountain, a tree: Gradual Progress.' Do not skip stages; organic development builds deep roots.", keyRu: "Плавное, органичное созревание процесса.", keyEn: "Gradual, organic maturation of the process." },
+            { ru: "Невеста (Гуй-мэй)", en: "Marrying Maiden (Gui Mei)", bits: [1,1,0,1,0,0], canonRu: "«Над озером — гром». Различай преходящее увлечение и долгосрочный вектор — смотри в конец пути.", canonEn: "'Thunder over the lake.' Distinguish passing impulse from long-term alignment; look toward the end of the path.", keyRu: "Адаптация к новой роли и долгосрочный взгляд.", keyEn: "Adapting to a new role with long-term vision." },
+            { ru: "Изобилие (Фэн)", en: "Abundance (Feng)", bits: [1,0,1,1,0,0], canonRu: "«Гром и молния приходят вместе — полнота». Будь как солнце в полдень: не печалься о закате, а действуй в полном свете.", canonEn: "'Both thunder and lightning come: Abundance.' Be like the sun at midday; act fully while the light is at its zenith.", keyRu: "Пик ясности и полноты; используй свет дня.", keyEn: "Peak clarity and fullness; act in full daylight." },
+            { ru: "Странствие (Люй)", en: "The Wanderer (Lu)", bits: [0,0,1,1,0,1], canonRu: "«На горе — огонь — образ странника». Будь ясен, осторожен и не задерживайся на чужом постоялом дворе дольше нужного.", canonEn: "'Fire on the mountain: the image of the Wanderer.' Stay clear-headed, light-footed, and unattached to temporary shelter.", keyRu: "Лёгкость путника, не привязанного к месту.", keyEn: "Lightness of a traveler unattached to permanence." },
+            { ru: "Проникновение (Сунь)", en: "The Gentle (Xun)", bits: [0,1,1,0,1,1], canonRu: "«Ветер следует за ветром — мягкая настойчивость». Повторяй ясное намерение мягко и последовательно, пока форма не поддастся.", canonEn: "'Winds following one upon the other: the Gentle.' Repeat clear intent softly and consistently until form yields.", keyRu: "Настойчивая мягкость ветра меняет контуры.", keyEn: "Persistent gentleness reshaping contours." },
+            { ru: "Радость (Дуй)", en: "The Joyous (Dui)", bits: [1,1,0,1,1,0], canonRu: "«Два озера соединяются — радость». Искренний обмен с друзьями и открытость рождают лёгкость и живую силу.", canonEn: "'Lakes resting one on the other: the Joyous.' Sincere exchange with kindred minds generates lightness and vitality.", keyRu: "Живой отклик, лёгкость общения и вдохновение.", keyEn: "Lively resonance, open dialogue, inspiration." },
+            { ru: "Раздробление (Хуань)", en: "Dispersion (Huan)", bits: [0,1,0,0,1,1], canonRu: "«Ветер веет над водой — растворение льда». Растопи жёсткие границы эго и отчуждения, собрав внимание вокруг общего смысла.", canonEn: "'The wind drives over the water: Dispersion.' Dissolve rigid ego walls and gather attention around shared meaning.", keyRu: "Растворение жёстких границ и зажимов эго.", keyEn: "Dissolving rigid walls and ego tension." },
+            { ru: "Ограничение (Цзе)", en: "Limitation (Jie)", bits: [1,1,0,0,1,0], canonRu: "«Над озером — вода — мера». Установи разумные рамки и ритм, но не превращай дисциплину в горькую клетку.", canonEn: "'Water over lake: Limitation.' Set healthy rhythm and measure without turning discipline into a bitter cage.", keyRu: "Здоровые рамки, придающие энергии форму.", keyEn: "Healthy boundaries giving structure to energy." },
+            { ru: "Внутренняя правда (Чжун-фу)", en: "Inner Truth (Zhong Fu)", bits: [1,1,0,0,1,1], canonRu: "«Над озером — ветер — внутренняя искренность». Когда внутри нет фальши, откликается даже самое закрытое пространство.", canonEn: "'Wind over lake: Inner Truth.' When the center is free of pretense, even the most guarded space responds.", keyRu: "Искренность сердца, рождающая доверие.", keyEn: "Sincerity of heart generating deep trust." },
+            { ru: "Переразвитие малого (Сяо-го)", en: "Small Excess (Xiao Guo)", bits: [0,0,1,1,0,0], canonRu: "«Над горой — гром — малый перевес». Летящая птица оставляет голос, а не след: благоприятны малые дела, скромность и точность.", canonEn: "'Thunder on the mountain: Small Excess.' Favor small, precise steps and grounded humility over grand leaps.", keyRu: "Внимание к малым шагам и скромности.", keyEn: "Attention to small steps and grounded humility." },
+            { ru: "Уже конец (Цзи-цзи)", en: "After Completion (Ji Ji)", bits: [1,0,1,0,1,0], canonRu: "«Вода над огнём — свершение». Порядок достигнут, но помни: за пиком всегда следует новый виток — не расслабляй бдительность.", canonEn: "'Water over fire: After Completion.' Equilibrium is achieved; stay mindful so order does not slip into complacency.", keyRu: "Баланс достигнут; поддерживай порядок.", keyEn: "Equilibrium reached; maintain mindful order." },
+            { ru: "Ещё не конец (Вэй-цзи)", en: "Before Completion (Wei Ji)", bits: [0,1,0,1,0,1], canonRu: "«Огонь над водой — канун завершения». Молодой лис почти перешёл реку — осторожно распределяй силы на финальном шаге.", canonEn: "'Fire over water: Before Completion.' The young fox has nearly crossed the stream; place every final step with care.", keyRu: "Финальный переход перед новым циклом; будь бдителен.", keyEn: "Final threshold before a new cycle; stay alert." }
         ];
 
-        // 12-HOUR MONOMYTH WHEEL DATA (12:00 at top = Stage 1 Ordinary World, 06:00 at bottom = Stage 7/8 Ordeal)
+        // 12-PHASE HERO DIAL DATA (WITH DEEP DRILL-DOWN DESCRIPTIONS)
         const HERO_CLOCK_PHASES = [
-            { hour: "12:00", shortRu: "Обыденный мир", shortEn: "Ordinary World", zoneRu: "Верхний мир • Старт", zoneEn: "Upper World • Start", descRu: "Привычная колея и исходная точка, где зреет внутренний запрос на обновление.", descEn: "Familiar ground and baseline where an inner need for renewal begins to stir." },
-            { hour: "01:00", shortRu: "Зов к пути", shortEn: "Call to Adventure", zoneRu: "Верхний мир • Импульс", zoneEn: "Upper World • Spark", descRu: "Появляется сигнал, идея или событие, приглашающее выйти за рамки прежнего сценария.", descEn: "A signal, idea, or event invites you beyond your previous script." },
-            { hour: "02:00", shortRu: "Сомнение / Отказ", shortEn: "Refusal of Call", zoneRu: "Верхний мир • Трепет", zoneEn: "Upper World • Hesitation", descRu: "Естественная пауза перед неизвестностью: ум взвешивает риски и привычный комфорт.", descEn: "Natural pause before the unknown as the mind weighs risk against comfort." },
-            { hour: "03:00", shortRu: "Наставник / Ключ", shortEn: "Meeting Mentor", zoneRu: "Граница миров • Опора", zoneEn: "Threshold • Guidance", descRu: "Приходит подсказка, принцип или внутренний компас, дающий смелость сделать шаг.", descEn: "An insight, principle, or inner compass arrives to steady your step." },
-            { hour: "04:00", shortRu: "Переход порога", shortEn: "Crossing Threshold", zoneRu: "Вход в глубину • Выбор", zoneEn: "Entering Depth • Choice", descRu: "Точка невозврата: намерение превращается в реальное действие на новой территории.", descEn: "Point of commitment where intention becomes concrete action in new territory." },
-            { hour: "05:00", shortRu: "Испытания и связи", shortEn: "Tests & Allies", zoneRu: "Нижний мир • Проверка", zoneEn: "Underworld • Testing", descRu: "Первые проверки на гибкость: становится ясно, кто и что резонирует с твоим курсом.", descEn: "Early tests of adaptability reveal which allies and habits align with your course." },
-            { hour: "06:00", shortRu: "Глубина пещеры", shortEn: "Inmost Cave", zoneRu: "Нижняя точка • Фокус", zoneEn: "Nadir • Deep Focus", descRu: "Подготовка к главному узлу перемен: концентрация внимания перед решающим разворотом.", descEn: "Preparing for the central node of change: gathering focus before the core turn." },
-            { hour: "07:00", shortRu: "Главное испытание", shortEn: "The Ordeal", zoneRu: "Нижний мир • Кризис", zoneEn: "Underworld • Ordeal", descRu: "Кульминация напряжения, где отбрасывается старая маска и рождается новая ясность.", descEn: "Peak tension where outdated patterns fall away and real clarity is forged." },
-            { hour: "08:00", shortRu: "Награда / Инсайт", shortEn: "The Reward", zoneRu: "Нижний мир • Дар", zoneEn: "Underworld • Insight", descRu: "Кризис пройден: в руках оказывается новый смысл, навык или внутренний ресурс.", descEn: "Having passed the test, you claim a new insight, skill, or inner resource." },
-            { hour: "09:00", shortRu: "Путь назад", shortEn: "The Road Back", zoneRu: "Подъём • Интеграция", zoneEn: "Ascent • Integration", descRu: "Возвращение в повседневность с новым пониманием и проверка, как оно работает в деле.", descEn: "Returning toward daily life while testing how your new clarity holds in practice." },
-            { hour: "10:00", shortRu: "Возрождение", shortEn: "Resurrection", zoneRu: "Верхний мир • Сборка", zoneEn: "Upper World • Renewal", descRu: "Финальная калибровка: новое состояние становится естественной частью тебя.", descEn: "Final calibration where the shifted state becomes your natural baseline." },
-            { hour: "11:00", shortRu: "Эликсир опыта", shortEn: "Return with Elixir", zoneRu: "Завершение витка • Дар", zoneEn: "Cycle Complete • Elixir", descRu: "Виток завершён: твой прожитый опыт приносит ясность и пользу тебе и миру вокруг.", descEn: "The spiral completes: lived experience brings clarity and value to you and others." }
+            {
+                num: "01",
+                zoneRu: "Верхний мир • Старт", zoneEn: "Upper World • Start",
+                archRu: "Исходная точка • Привычный порядок", archEn: "Baseline • Familiar Order",
+                descRu: "Привычная колея и исходная точка, где зреет внутренний запрос на обновление.",
+                descEn: "Familiar ground and baseline where an inner need for renewal begins to stir.",
+                deepRu: "Ты находишься в знакомой системе координат: правила понятны, роли распределены, но внутри уже накапливается тихое ощущение, что старая форма стала тесной.",
+                deepEn: "You stand inside a familiar coordinate system: rules are clear, yet a quiet sense grows that the old container has become too tight.",
+                shadowRu: "Инерция «дня сурка» и попытка заглушить внутренний дискомфорт привычной занятостью.",
+                shadowEn: "Groundhog-day inertia and numbing inner restlessness with routine busywork.",
+                keyRu: "Честно признать, что прежний сценарий исчерпал себя, и разрешить себе заметить новый сигнал.",
+                keyEn: "Honestly admit the old script has run its course and allow yourself to notice a new signal."
+            },
+            {
+                num: "02",
+                zoneRu: "Верхний мир • Импульс", zoneEn: "Upper World • Spark",
+                archRu: "Вестник • Вспышка нового вектора", archEn: "The Herald • Spark of New Vector",
+                descRu: "Появляется сигнал, идея или событие, приглашающее выйти за рамки прежнего сценария.",
+                descEn: "A signal, idea, or event invites you beyond your previous script.",
+                deepRu: "В твоё поле входит новый импульс — идея проекта, разговор, кризис или внезапное прозрение. Мир показывает, что за пределами привычного круга есть живое пространство.",
+                deepEn: "A fresh pulse enters your field—an idea, conversation, or sudden insight showing live territory beyond your current circle.",
+                shadowRu: "Списать важный сигнал на «случайность» или отложить его на мифическое «потом».",
+                shadowEn: "Dismissing a key signal as mere coincidence or postponing it to a mythical 'later'.",
+                keyRu: "Зафиксировать суть зова: сформулировать, что именно тебя зовёт и зачем тебе это.",
+                keyEn: "Capture the essence of the call: name clearly what is calling you and why it matters."
+            },
+            {
+                num: "03",
+                zoneRu: "Верхний мир • Трепет", zoneEn: "Upper World • Hesitation",
+                archRu: "Страж Порога • Внутренний торг", archEn: "Threshold Guardian • Inner Debate",
+                descRu: "Естественная пауза перед неизвестностью: ум взвешивает риски и привычный комфорт.",
+                descEn: "Natural pause before the unknown as the mind weighs risk against comfort.",
+                deepRu: "Когда вектор намечен, поднимаются сомнения и страх потери стабильности. Это не слабость, а защитный механизм психики, проверяющий серьёзность твоего намерения.",
+                deepEn: "Once a vector appears, doubt and fear of losing comfort arise—a protective check testing the sincerity of your intent.",
+                shadowRu: "Застрять в бесконечном анализе «за и против», так и не сделав ни одного реального теста.",
+                shadowEn: "Getting trapped in endless pros-and-cons analysis without running a single real-world test.",
+                keyRu: "Отделить реальные риски от надуманных страхов и снизить цену первого шага.",
+                keyEn: "Separate real risks from imagined fears and lower the stakes of your very first step."
+            },
+            {
+                num: "04",
+                zoneRu: "Граница миров • Опора", zoneEn: "Threshold • Guidance",
+                archRu: "Наставник • Внутренний Компас", archEn: "The Mentor • Inner Compass",
+                descRu: "Приходит подсказка, принцип или внутренний компас, дающий смелость сделать шаг.",
+                descEn: "An insight, principle, or inner compass arrives to steady your step.",
+                deepRu: "Перед прыжком в неизвестное появляется инструмент или опора — знание, наставник, принцип или тихая внутренняя уверенность, с которой уже не так страшно пересекать границу.",
+                deepEn: "Before stepping into the unknown, a tool, principle, or quiet inner certainty appears to steady your crossing.",
+                shadowRu: "Перекладывать ответственность на внешнего гуру вместо того, чтобы взять принцип в свои руки.",
+                shadowEn: "Handing authorship over to an external authority instead of owning the principle yourself.",
+                keyRu: "Взять одну ясную опору (правило или фокус) и опереться на неё при входе в новый этап.",
+                keyEn: "Pick one clear anchor—a principle or single focus—to carry across the threshold."
+            },
+            {
+                num: "05",
+                zoneRu: "Вход в глубину • Выбор", zoneEn: "Entering Depth • Choice",
+                archRu: "Первый Порог • Точка невозврата", archEn: "First Threshold • Commitment",
+                descRu: "Точка невозврата: намерение превращается в реальное действие на новой территории.",
+                descEn: "Point of commitment where intention becomes concrete action in new territory.",
+                deepRu: "Момент реального действия. Ты перестаёшь просто думать о переменах и делаешь конкретный шаг, после которого вернуться в прежнюю точку уже невозможно.",
+                deepEn: "The moment of concrete action. You stop merely thinking about change and take a step that shifts your baseline.",
+                shadowRu: "Попытка перешагнуть порог одной ногой, оставляя другую в старых гарантиях.",
+                shadowEn: "Trying to cross the threshold with one foot while keeping the other anchored in old guarantees.",
+                keyRu: "Принять решение тотально и сфокусироваться на освоении новых правил игры.",
+                keyEn: "Commit cleanly and focus on learning the rules of the new terrain."
+            },
+            {
+                num: "06",
+                zoneRu: "Нижний мир • Проверка", zoneEn: "Underworld • Testing",
+                archRu: "Союзники и Тени • Калибровка", archEn: "Allies & Shadows • Calibration",
+                descRu: "Первые проверки на гибкость: становится ясно, кто и что резонирует с твоим курсом.",
+                descEn: "Early tests of adaptability reveal which allies and habits align with your course.",
+                deepRu: "Новая среда проверяет тебя на прочность и гибкость. Становится очевидно, какие привычки и люди усиливают твой вектор, а какие тянут назад.",
+                deepEn: "The new environment tests your adaptability, revealing which habits and allies amplify your path and which drain it.",
+                shadowRu: "Обижаться на сопротивление среды или ввязываться в мелкие конфликты вместо калибровки курса.",
+                shadowEn: "Taking friction personally or getting pulled into petty skirmishes instead of calibrating.",
+                keyRu: "Собирать союзников по резонансу и воспринимать каждую проверку как обратную связь.",
+                keyEn: "Build alliances through resonance and read every test as neutral feedback."
+            },
+            {
+                num: "07",
+                zoneRu: "Нижняя точка • Фокус", zoneEn: "Nadir • Deep Focus",
+                archRu: "Приближение к Пещере • Сбор сил", archEn: "Approach to Cave • Gathering",
+                descRu: "Подготовка к главному узлу перемен: концентрация внимания перед решающим разворотом.",
+                descEn: "Preparing for the central node of change: gathering focus before the core turn.",
+                deepRu: "Ты подходишь к самому ядру ситуации. Внешняя суета стихает, требуя максимальной честности с самим собой и концентрации всех накопленных ресурсов.",
+                deepEn: "You approach the core node of the situation. Outer noise quiets down, demanding total self-honesty and focus.",
+                shadowRu: "Суета в последний момент или попытка обойти главный вопрос стороной.",
+                shadowEn: "Last-minute frantic busywork or trying to sidestep the central question.",
+                keyRu: "Сбавить лишний шум, выровнять дыхание и собрать внимание в одну точку.",
+                keyEn: "Turn down excess noise, steady your breath, and gather attention into a single point."
+            },
+            {
+                num: "08",
+                zoneRu: "Нижний мир • Кризис", zoneEn: "Underworld • Ordeal",
+                archRu: "Главное Испытание • Переплавка", archEn: "The Ordeal • Alchemical Fire",
+                descRu: "Кульминация напряжения, где отбрасывается старая маска и рождается новая ясность.",
+                descEn: "Peak tension where outdated patterns fall away and real clarity is forged.",
+                deepRu: "Точка максимальной трансформации. Старый способ реагировать больше не работает — чтобы пройти дальше, приходится отпустить устаревший контроль или иллюзию.",
+                deepEn: "Point of maximum transformation. Old ways of reacting cease working; moving forward requires releasing outdated control.",
+                shadowRu: "Держаться за умирающую конструкцию из страха пустоты.",
+                shadowEn: "Clinging to a collapsing structure out of fear of the void.",
+                keyRu: "Прожить момент честно, без борьбы с реальностью — за кризисом сразу открывается освобождение.",
+                keyEn: "Meet the moment honestly without fighting reality—release follows right behind."
+            },
+            {
+                num: "09",
+                zoneRu: "Нижний мир • Дар", zoneEn: "Underworld • Insight",
+                archRu: "Награда • Обретение Меча", archEn: "The Reward • Claiming the Key",
+                descRu: "Кризис пройден: в руках оказывается новый смысл, навык или внутренний ресурс.",
+                descEn: "Having passed the test, you claim a new insight, skill, or inner resource.",
+                deepRu: "Напряжение спадает, и ты видишь плод пройденного пути — новую ясность, освободившуюся энергию, навык или точное решение, которого не было на старте.",
+                deepEn: "Tension subsides and you hold the fruit of the journey—new clarity, freed energy, or a decisive insight.",
+                shadowRu: "Обесценить пройденный путь или сразу броситься в новую гонку, не присвоив опыт.",
+                shadowEn: "Devaluing what you just navigated or jumping into a new race without integrating the gain.",
+                keyRu: "Зафиксировать инсайт и поблагодарить себя за пройденный узел.",
+                keyEn: "Anchor the insight and acknowledge the threshold you just crossed."
+            },
+            {
+                num: "10",
+                zoneRu: "Подъём • Интеграция", zoneEn: "Ascent • Integration",
+                archRu: "Путь Назад • Проверка практикой", archEn: "The Road Back • Grounding",
+                descRu: "Возвращение в повседневность с новым пониманием и проверка, как оно работает в деле.",
+                descEn: "Returning toward daily life while testing how your new clarity holds in practice.",
+                deepRu: "Инсайт, полученный в глубине, нужно встроить в живую реальность: в работу, диалоги, привычки и конкретные решения.",
+                deepEn: "Clarity gained in the depths now needs grounding in everyday reality: work, dialogue, habits, and choices.",
+                shadowRu: "Оставить озарение красивой теорией и скатиться в старые автоматизмы.",
+                shadowEn: "Leaving insight as abstract theory and sliding back into old automatisms.",
+                keyRu: "Внедрить одно конкретное новое действие в ближайшие 24 часа.",
+                keyEn: "Anchor one concrete new behavior within the next 24 hours."
+            },
+            {
+                num: "11",
+                zoneRu: "Верхний мир • Сборка", zoneEn: "Upper World • Renewal",
+                archRu: "Возрождение • Новая сборка", archEn: "Resurrection • New Baseline",
+                descRu: "Финальная калибровка: новое состояние становится естественной частью тебя.",
+                descEn: "Final calibration where the shifted state becomes your natural baseline.",
+                deepRu: "Последняя проверка, показывающая, что ты действительно изменился: в похожей ситуации ты теперь реагируешь спокойно, точно и без прежнего зажима.",
+                deepEn: "A final echo shows you have genuinely shifted: in a familiar trigger, you now respond calmly and accurately.",
+                shadowRu: "Испугаться собственного масштаба и вернуться в привычную скромную роль.",
+                shadowEn: "Shying away from your expanded capacity and shrinking back into an old role.",
+                keyRu: "Удерживать новую частоту спокойно и естественно, без доказательств миру.",
+                keyEn: "Hold your upgraded baseline naturally without needing to prove it."
+            },
+            {
+                num: "12",
+                zoneRu: "Завершение витка • Дар", zoneEn: "Cycle Complete • Elixir",
+                archRu: "Эликсир Опыта • Завершение круга", archEn: "Return with Elixir • Full Circle",
+                descRu: "Виток завершён: твой прожитый опыт приносит ясность и пользу тебе и миру вокруг.",
+                descEn: "The spiral completes: lived experience brings clarity and value to you and others.",
+                deepRu: "Цикл замыкается на новом витке спирали. Прожитая история становится твоим личным мифом и ресурсом, которым ты можешь делиться с другими.",
+                deepEn: "The cycle closes at a higher turn of the spiral. Your lived chapter becomes personal wisdom you can share.",
+                shadowRu: "Закрыться в гордыне «я всё понял» вместо готовности к следующему витку.",
+                shadowEn: "Locking into 'I know it all' pride instead of staying open to the next spiral.",
+                keyRu: "Поделиться эликсиром опыта и поблагодарить завершённый цикл.",
+                keyEn: "Share the elixir of your experience and close the chapter with gratitude."
+            }
         ];
 
         function getHexagramDetails(num) {
@@ -941,6 +1136,10 @@
                 titleEn: `#${safeNum} ${item.en}`,
                 trigramsRu: `Верх: ${upperT.nameRu} • Низ: ${lowerT.nameRu}`,
                 trigramsEn: `Upper: ${upperT.nameEn} • Lower: ${lowerT.nameEn}`,
+                canonRu: item.canonRu,
+                canonEn: item.canonEn,
+                imageRu: `${item.keyRu} Сочетание нижней триграммы (${lowerT.natureRu}: ${lowerT.themeRu}) и верхней триграммы (${upperT.natureRu}: ${upperT.themeRu}) задаёт структуру текущего узла перемен.`,
+                imageEn: `${item.keyEn} Combining lower trigram (${lowerT.natureEn}: ${lowerT.themeEn}) and upper trigram (${upperT.natureEn}: ${upperT.themeEn}) defines this node of change.`,
                 essenceRu: `${item.keyRu} Внутри сочетаются ${lowerT.themeRu}, а вовне проявляются ${upperT.themeRu}.`,
                 essenceEn: `${item.keyEn} Inner foundation reflects ${lowerT.themeEn}, while outer expression channels ${upperT.themeEn}.`,
                 adviceRu: `Опирайся на ${lowerT.themeRu}, чтобы гармонично провести ${upperT.themeRu} без суеты.`,
@@ -948,7 +1147,7 @@
             };
         }
 
-        // ==================== SVG 12-HOUR HERO WHEEL RENDERER ====================
+        // ==================== SVG 12-PHASE HERO DIAL RENDERER ====================
         function buildHeroClockSVG(activeIdx, visitedSet = new Set(), interactive = false) {
             const isRu = currentLang === 'RU';
             const size = 240;
@@ -976,14 +1175,13 @@
                 </defs>
             `;
 
-            // Outer & inner decorative rings
             svg += `<circle cx="${cx}" cy="${cy}" r="${rOuter + 5}" fill="none" stroke="rgba(129,140,248,0.22)" stroke-width="1" stroke-dasharray="3 3"/>`;
             svg += `<circle cx="${cx}" cy="${cy}" r="${rInner}" fill="rgba(6,7,17,0.94)" stroke="rgba(99,102,241,0.45)" stroke-width="1.5"/>`;
 
-            // Draw 12 clock sectors (index 0 at 12 o'clock: -105deg to -75deg)
+            // Draw 12 phase sectors (Phase 1 at top, progressing clockwise to Phase 12)
             for (let i = 0; i < 12; i++) {
                 const startDeg = -105 + i * 30;
-                const endDeg = startDeg + 28.2; // slight gap between sectors
+                const endDeg = startDeg + 28.2;
                 const startRad = (startDeg * Math.PI) / 180;
                 const endRad = (endDeg * Math.PI) / 180;
 
@@ -1020,34 +1218,31 @@
 
                 const d = `M ${x1o.toFixed(2)} ${y1o.toFixed(2)} A ${rOuter} ${rOuter} 0 0 1 ${x2o.toFixed(2)} ${y2o.toFixed(2)} L ${x2i.toFixed(2)} ${y2i.toFixed(2)} A ${rInner} ${rInner} 0 0 0 ${x1i.toFixed(2)} ${y1i.toFixed(2)} Z`;
 
-                const clickAttr = interactive ? `onclick="selectChronicleClockPhase(${i})" style="cursor:pointer;"` : '';
-                svg += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" ${isCurrent ? 'filter="url(#wheelGlow)"' : ''} ${clickAttr}/>`;
+                const clickFn = interactive ? `selectChronicleClockPhase(${i})` : `openPhaseDetailModal(${i})`;
+                svg += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" ${isCurrent ? 'filter="url(#wheelGlow)"' : ''} onclick="${clickFn}" style="cursor:pointer;"/>`;
 
-                // Hour number label inside sector
                 const midRad = (((startDeg + endDeg) / 2) * Math.PI) / 180;
                 const lx = cx + rLabel * Math.cos(midRad);
                 const ly = cy + rLabel * Math.sin(midRad);
-                const hourNum = i === 0 ? 12 : i;
+                const phaseNum = i + 1; // 1..12 phases
                 const textFill = isCurrent ? '#060711' : (isNext ? '#e9d5ff' : (isVisited ? '#7dd3fc' : '#94a3b8'));
                 const fontWeight = (isCurrent || isNext) ? '900' : '700';
 
-                svg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="${textFill}" font-family="Orbitron, sans-serif" font-size="11" font-weight="${fontWeight}" pointer-events="none">${hourNum}</text>`;
+                svg += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" fill="${textFill}" font-family="Orbitron, sans-serif" font-size="11" font-weight="${fontWeight}" pointer-events="none">${phaseNum}</text>`;
             }
 
-            // Clock hand pointing to active phase
+            // Dial hand pointing to active phase
             const handRad = ((-90 + activeIdx * 30) * Math.PI) / 180;
             const hx = cx + (rInner - 6) * Math.cos(handRad);
             const hy = cy + (rInner - 6) * Math.sin(handRad);
             svg += `<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>`;
             svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="#c084fc" stroke="#060711" stroke-width="1.5"/>`;
 
-            // Center label
             const phaseObj = HERO_CLOCK_PHASES[activeIdx];
-            svg += `<text x="${cx}" y="${cy - 14}" text-anchor="middle" fill="#7dd3fc" font-family="Orbitron, sans-serif" font-size="8.5" font-weight="700">${phaseObj.hour}</text>`;
-            svg += `<text x="${cx}" y="${cy + 22}" text-anchor="middle" fill="#a78bfa" font-family="Orbitron, sans-serif" font-size="7.5" font-weight="700">${isRu ? 'ЦИКЛ 12Ч' : '12H CYCLE'}</text>`;
+            svg += `<text x="${cx}" y="${cy - 14}" text-anchor="middle" fill="#7dd3fc" font-family="Orbitron, sans-serif" font-size="8.5" font-weight="700">${isRu ? 'ФАЗА' : 'PHASE'} ${phaseObj.num}</text>`;
+            svg += `<text x="${cx}" y="${cy + 22}" text-anchor="middle" fill="#a78bfa" font-family="Orbitron, sans-serif" font-size="7.5" font-weight="700">${isRu ? '12 ФАЗ' : '12 PHASES'}</text>`;
 
-            // Top / Bottom axis markers
-            svg += `<text x="${cx}" y="8" text-anchor="middle" fill="rgba(148,163,184,0.65)" font-family="Orbitron, sans-serif" font-size="7">${isRu ? 'ЗОВ / СТАРТ' : 'CALL / START'}</text>`;
+            svg += `<text x="${cx}" y="8" text-anchor="middle" fill="rgba(148,163,184,0.65)" font-family="Orbitron, sans-serif" font-size="7">${isRu ? 'СТАРТ / ЗОВ' : 'START / CALL'}</text>`;
             svg += `<text x="${cx}" y="${size - 2}" text-anchor="middle" fill="rgba(167,139,250,0.75)" font-family="Orbitron, sans-serif" font-size="7">${isRu ? 'ГЛУБИНА / ИСПЫТАНИЕ' : 'DEPTH / ORDEAL'}</text>`;
 
             svg += `</svg>`;
@@ -1059,13 +1254,13 @@
                 navLog: "ИСТОРИЯ",
                 s0Badge: "64-Кодовая Вселенная • Личный Миф",
                 s0TitleHtml: 'Не предсказание.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400">Осознание момента.</span>',
-                s0MissionHtml: 'Реальность и твоя жизнь устроены как <strong class="text-white">64-кодовая матрица состояний</strong> (2⁶ — от кодонов ДНК до гексаграмм перемен), а каждый отрезок судьбы складывается в <strong class="text-sky-300">личную историю (12-часовой Цикл Героя)</strong>.',
+                s0MissionHtml: 'Реальность и твоя жизнь устроены как <strong class="text-white">64-кодовая матрица состояний</strong> (2⁶ — от кодонов ДНК до гексаграмм перемен), а каждый отрезок судьбы складывается в <strong class="text-sky-300">личную историю (12-фазный Цикл Героя)</strong>.',
                 s0P1Title: "1. Закодированная вселенная (64 кода)",
                 s0P1Desc: "Твоё текущее состояние — это 6-битный узел перехода. Видя его, ты выходишь из автопилота и понимаешь механику происходящего.",
                 s0P2Title: "2. Маяк внимания: куда смотреть сейчас",
                 s0P2Desc: "Система подсвечивает фокус: где сбавить обороты, где собраться, а какой узел развяжется сам, если не давить.",
-                s0P3Title: "3. 12-часовой круг Пути Героя",
-                s0P3Desc: "Наглядно виден весь циферблат цикла (от 12:00 Обыденного мира до 06:00 Главного испытания и возвращения с опытом).",
+                s0P3Title: "3. 12-фазный круг Пути Героя",
+                s0P3Desc: "Наглядно виден весь циферблат 12 этапов (от Фазы 1 Обыденного мира до Фазы 7–8 Главного испытания и возвращения с опытом).",
                 s0BtnStart: "НАЧАТЬ ЧЕК-ИН СОСТОЯНИЯ",
                 s0GuideBtn: "Архитектура 64 кодов",
                 s0ReturningText: "Главы мифа: {count}",
@@ -1213,17 +1408,18 @@
                 ],
 
                 s4Title: "Вектор Сдвига Зафиксирован",
-                s4Subtitle: "Нажми на любую гексаграмму, чтобы открыть её полную расшифровку.",
+                s4Subtitle: "Нажимай на гексаграммы или фазы круга, чтобы провалиться в детальный разбор.",
                 s4Box1Hdr: "ПЕРЕКЛЮЧЕНИЕ И-ЦЗИН",
                 s4AtlasBtn: "64-кодовая матрица",
                 s4AttHdr: "🎯 ГДЕ ТВОЁ ВНИМАНИЕ СЕЙЧАС",
-                s4Box2Hdr: "🕰️ 12-ЧАСОВОЙ КРУГ ПУТИ ГЕРОЯ",
+                s4Box2Hdr: "🧭 12-ФАЗНЫЙ ЦИФЕРБЛАТ ПУТИ ГЕРОЯ",
+                s4NextPhaseLbl: "Следующая фаза:",
                 s4BtnText: "ОТКРЫТЬ КАРТОЧКИ СОСТОЯНИЯ",
 
                 s5Title: "ТВОЙ СИНТЕЗ МОМЕНТА",
-                s5Subtitle: "Нажми на любую карту, чтобы прочитать разбор состояния",
-                l1Tag: "ЧАС ЦИКЛА ГЕРОЯ",
-                l2Tag: "КОД ПЕРЕХОДА (64)",
+                s5Subtitle: "Нажми на любую карту или блок, чтобы углубиться в разбор",
+                l1Tag: "ФАЗА ЦИКЛА ГЕРОЯ ⓘ",
+                l2Tag: "КОД ПЕРЕХОДА (64) ⓘ",
                 l3Tag: "МАЯК ВНИМАНИЯ",
                 showcaseClassicHdr: "АРХЕТИП ВЕКТОРА",
                 showcaseZenHdr: "КАРТОЧКА СОСТОЯНИЯ",
@@ -1237,13 +1433,13 @@
                 navLog: "HISTORY",
                 s0Badge: "64-Coded Universe • Personal Myth",
                 s0TitleHtml: 'Not fortune-telling.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-400">Awareness of now.</span>',
-                s0MissionHtml: 'Reality and your life operate as a <strong class="text-white">64-coded matrix of states</strong> (2⁶—from DNA codons to hexagrams of change), while every chapter weaves into your <strong class="text-sky-300">personal story (12-Hour Hero’s Cycle)</strong>.',
+                s0MissionHtml: 'Reality and your life operate as a <strong class="text-white">64-coded matrix of states</strong> (2⁶—from DNA codons to hexagrams of change), while every chapter weaves into your <strong class="text-sky-300">personal story (12-Phase Hero’s Cycle)</strong>.',
                 s0P1Title: "1. Coded Universe (64 Nodes)",
                 s0P1Desc: "Your present state is a 6-bit transition node. Seeing it clearly breaks autopilot and reveals the mechanics of the moment.",
                 s0P2Title: "2. Attention Beacon: Where to Look Now",
                 s0P2Desc: "Highlights exact focus cues: where to slow down, where to gather focus, and what untangles on its own.",
-                s0P3Title: "3. 12-Hour Hero's Journey Dial",
-                s0P3Desc: "See the entire 12-hour cycle wheel at a glance—from 12:00 Ordinary World to 06:00 Inmost Cave and returning with wisdom.",
+                s0P3Title: "3. 12-Phase Hero's Journey Dial",
+                s0P3Desc: "See the entire 12-phase cycle wheel at a glance—from Phase 1 Ordinary World to Phase 7–8 Inmost Cave and returning with wisdom.",
                 s0BtnStart: "START STATE CHECK-IN",
                 s0GuideBtn: "64-Code Architecture",
                 s0ReturningText: "Myth chapters: {count}",
@@ -1371,17 +1567,18 @@
                 ],
 
                 s4Title: "Shift Vector Locked",
-                s4Subtitle: "Tap either hexagram to open its full interpretation.",
+                s4Subtitle: "Tap any hexagram or phase on the dial to drill down into full details.",
                 s4Box1Hdr: "I-CHING SWITCH",
                 s4AtlasBtn: "64-Code Matrix",
                 s4AttHdr: "🎯 WHERE YOUR ATTENTION BELONGS NOW",
-                s4Box2Hdr: "🕰️ 12-HOUR HERO'S JOURNEY WHEEL",
+                s4Box2Hdr: "🧭 12-PHASE HERO'S JOURNEY DIAL",
+                s4NextPhaseLbl: "Next phase:",
                 s4BtnText: "OPEN STATE CARDS",
 
                 s5Title: "YOUR MOMENT SYNTHESIS",
-                s5Subtitle: "Tap either card to read its full state breakdown",
-                l1Tag: "HERO CYCLE HOUR",
-                l2Tag: "64-CODE SHIFT",
+                s5Subtitle: "Tap any card or block to drill down into details",
+                l1Tag: "HERO CYCLE PHASE ⓘ",
+                l2Tag: "64-CODE SHIFT ⓘ",
                 l3Tag: "ATTENTION BEACON",
                 showcaseClassicHdr: "VECTOR ARCHETYPE",
                 showcaseZenHdr: "STATE CARD",
@@ -1530,6 +1727,37 @@
         let holdInterval = null;
         let tapCount = 0;
         let activeOutcome = null;
+
+        // ==================== PHASE DETAIL POPOVER MODAL ====================
+        function openPhaseDetailModal(idx) {
+            const safeIdx = ((idx % 12) + 12) % 12;
+            hapticImpact('medium');
+            const isRu = currentLang === 'RU';
+            const phaseObj = HERO_CLOCK_PHASES[safeIdx];
+            const stageTitle = I18N[currentLang].heroStages[safeIdx];
+
+            document.getElementById('phase-modal-badge').innerText = isRu
+                ? `ФАЗА ${phaseObj.num} / 12 • ${phaseObj.zoneRu.toUpperCase()}`
+                : `PHASE ${phaseObj.num} / 12 • ${phaseObj.zoneEn.toUpperCase()}`;
+            document.getElementById('phase-modal-title').innerText = stageTitle;
+            document.getElementById('phase-modal-archetype').innerText = isRu ? phaseObj.archRu : phaseObj.archEn;
+            document.getElementById('phase-modal-deep').innerText = isRu ? phaseObj.deepRu : phaseObj.deepEn;
+            document.getElementById('phase-modal-shadow').innerText = isRu ? phaseObj.shadowRu : phaseObj.shadowEn;
+            document.getElementById('phase-modal-key').innerText = isRu ? phaseObj.keyRu : phaseObj.keyEn;
+
+            const modal = document.getElementById('phase-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closePhaseDetailModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('phase-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
 
         // ==================== PRO / FREE TRIAL STATE ====================
         function getProState() {
@@ -1718,7 +1946,7 @@
             }
         }
 
-        // ==================== PERSONAL HERO CHRONICLE (LOCAL STORAGE + 12H CLOCK) ====================
+        // ==================== PERSONAL HERO CHRONICLE (LOCAL STORAGE + 12-PHASE WHEEL) ====================
         function loadJournal() {
             try {
                 const raw = localStorage.getItem(JOURNAL_STORAGE_KEY);
@@ -1810,12 +2038,12 @@
                         <div class="w-44 h-44 shrink-0">${clockSvg}</div>
                         <div class="space-y-1.5 text-center sm:text-left">
                             <span class="inline-block text-[10px] font-orbitron px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">
-                                ${phaseObj.hour} • ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}
+                                ${isRu ? 'ФАЗА' : 'PHASE'} ${phaseObj.num} • ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}
                             </span>
-                            <h4 class="font-orbitron text-xs font-bold text-white">${stages[focusedIdx]}</h4>
+                            <h4 onclick="openPhaseDetailModal(${focusedIdx})" class="font-orbitron text-xs font-bold text-white underline decoration-sky-400/45 cursor-pointer">${stages[focusedIdx]} ⓘ</h4>
                             <p class="text-xs text-gray-300 leading-relaxed">${isRu ? phaseObj.descRu : phaseObj.descEn}</p>
                             <p class="text-[11px] text-indigo-300">
-                                ${isRu ? 'Нажми на любой час круга, чтобы изучить фазу, или начни 1-й заход.' : 'Tap any hour on the wheel to explore phases, or start Chapter 1.'}
+                                ${isRu ? 'Нажимай на сектора 1–12 круга или на заголовок фазы для глубокого описания.' : 'Tap sectors 1–12 on the wheel or phase title for deep description.'}
                             </p>
                         </div>
                     </div>
@@ -1830,12 +2058,12 @@
             let mythStory = '';
             if (entries.length === 1) {
                 mythStory = isRu
-                    ? `Глава 1 открыта в точке «${stages[latestStageIdx]}» (${HERO_CLOCK_PHASES[latestStageIdx].hour}). Через код ${latest.hexMut} ты вошёл в настрой «${latest.moodTitleRu}», получив ключ «${latest.zenNameRu}». Следующий час — «${stages[nextStageIdx]}».`
-                    : `Chapter 1 opened at "${stages[latestStageIdx]}" (${HERO_CLOCK_PHASES[latestStageIdx].hour}). Through code ${latest.hexMut} in "${latest.moodTitleEn}", you unlocked "${latest.zenNameEn}". Next hour: "${stages[nextStageIdx]}".`;
+                    ? `Глава 1 открыта в фазе «${stages[latestStageIdx]}» (Фаза ${HERO_CLOCK_PHASES[latestStageIdx].num}). Через код ${latest.hexMut} ты вошёл в настрой «${latest.moodTitleRu}», получив ключ «${latest.zenNameRu}». Следующая фаза — «${stages[nextStageIdx]}».`
+                    : `Chapter 1 opened at "${stages[latestStageIdx]}" (Phase ${HERO_CLOCK_PHASES[latestStageIdx].num}). Through code ${latest.hexMut} in "${latest.moodTitleEn}", you unlocked "${latest.zenNameEn}". Next phase: "${stages[nextStageIdx]}".`;
             } else {
                 mythStory = isRu
-                    ? `Твой сюжет начался с часа «${stages[earliest.stageIndex ?? 0]}» и через ${entries.length} шагов привёл в узел «${stages[latestStageIdx]}» (${HERO_CLOCK_PHASES[latestStageIdx].hour}). Код ${latest.hexMut} разворачивает вектор к фазе «${stages[nextStageIdx]}».`
-                    : `Your arc began at "${stages[earliest.stageIndex ?? 0]}" and evolved across ${entries.length} chapters into "${stages[latestStageIdx]}" (${HERO_CLOCK_PHASES[latestStageIdx].hour}). Code ${latest.hexMut} opens "${stages[nextStageIdx]}".`;
+                    ? `Твой сюжет начался с фазы «${stages[earliest.stageIndex ?? 0]}» и через ${entries.length} шагов привёл в узел «${stages[latestStageIdx]}» (Фаза ${HERO_CLOCK_PHASES[latestStageIdx].num}). Код ${latest.hexMut} разворачивает вектор к фазе «${stages[nextStageIdx]}».`
+                    : `Your arc began at "${stages[earliest.stageIndex ?? 0]}" and evolved across ${entries.length} chapters into "${stages[latestStageIdx]}" (Phase ${HERO_CLOCK_PHASES[latestStageIdx].num}). Code ${latest.hexMut} opens "${stages[nextStageIdx]}".`;
             }
 
             analyticsBox.innerHTML = `
@@ -1845,15 +2073,17 @@
                         <div class="flex-1 space-y-1.5 text-center sm:text-left">
                             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
                                 <span class="text-[10px] font-orbitron px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">
-                                    ${phaseObj.hour} • ${visitedStages.size}/12 ${isRu ? 'фаз' : 'phases'}
+                                    ${isRu ? 'ФАЗА' : 'PHASE'} ${phaseObj.num} • ${visitedStages.size}/12 ${isRu ? 'пройдено' : 'visited'}
                                 </span>
                                 <span class="text-[10px] font-orbitron text-violet-300">
                                     ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}
                                 </span>
                             </div>
-                            <h4 class="font-orbitron text-xs sm:text-sm font-bold text-white">${stages[focusedIdx]}</h4>
+                            <h4 onclick="openPhaseDetailModal(${focusedIdx})" class="font-orbitron text-xs sm:text-sm font-bold text-white underline decoration-sky-400/45 cursor-pointer">${stages[focusedIdx]} ⓘ</h4>
                             <p class="text-[11px] text-gray-300 leading-snug">${isRu ? phaseObj.descRu : phaseObj.descEn}</p>
-                            <p class="text-[10px] text-indigo-300/80">${isRu ? 'Нажимай на сектора 1–12 круга для просмотра фаз' : 'Tap sectors 1–12 on the wheel to inspect phases'}</p>
+                            <button onclick="openPhaseDetailModal(${focusedIdx})" class="text-[10px] font-orbitron text-sky-300 hover:underline">
+                                ${isRu ? '📖 Подробнее об этой фазе ➔' : '📖 Deep dive into this phase ➔'}
+                            </button>
                         </div>
                     </div>
                     <p class="text-xs text-gray-200 leading-relaxed bg-indigo-950/45 p-2.5 rounded-lg border border-indigo-400/20">
@@ -1865,7 +2095,7 @@
             listBox.innerHTML = entries.map((e, idx) => {
                 const stIdx = e.stageIndex ?? 4;
                 const stName = stages[stIdx] || stages[4];
-                const phHour = HERO_CLOCK_PHASES[stIdx]?.hour || "04:00";
+                const phNum = HERO_CLOCK_PHASES[stIdx]?.num || "05";
                 return `
                     <div class="bg-cyber-bg/85 p-3 rounded-xl border border-indigo-400/20 space-y-1.5">
                         <div class="flex items-center justify-between text-[10px] font-orbitron text-gray-400">
@@ -1876,8 +2106,8 @@
                             <span class="text-xs font-bold text-white">${e.moodIcon} ${isRu ? e.moodTitleRu : e.moodTitleEn}</span>
                             <span class="text-xs font-orbitron text-sky-300">${isRu ? e.zenNameRu : e.zenNameEn}</span>
                         </div>
-                        <div class="text-[11px] font-orbitron text-indigo-300">
-                            🕰️ [${phHour}] ${stName}
+                        <div onclick="openPhaseDetailModal(${stIdx})" class="text-[11px] font-orbitron text-indigo-300 cursor-pointer hover:text-sky-300">
+                            🧭 [${isRu ? 'Фаза' : 'Phase'} ${phNum}] ${stName} ⓘ
                         </div>
                         ${e.prompt ? `<p class="text-xs text-gray-300 italic">«${escapeHtml(e.prompt)}»</p>` : ''}
                     </div>
@@ -1900,11 +2130,11 @@
             const stages = I18N[currentLang].heroStages;
             const lines = entries.slice(0, 6).map((e, i) => {
                 const stIdx = e.stageIndex ?? 4;
-                const phHour = HERO_CLOCK_PHASES[stIdx]?.hour || "04:00";
-                return `${isRu ? 'Глава' : 'Ch.'} ${entries.length - i} [${phHour} • ${stages[stIdx]}]: ${e.moodIcon} ${isRu ? e.moodTitleRu : e.moodTitleEn} ➔ ${e.hexMut} (${isRu ? e.zenNameRu : e.zenNameEn})`;
+                const phNum = HERO_CLOCK_PHASES[stIdx]?.num || "05";
+                return `${isRu ? 'Глава' : 'Ch.'} ${entries.length - i} [${isRu ? 'Фаза' : 'Ph.'} ${phNum} • ${stages[stIdx]}]: ${e.moodIcon} ${isRu ? e.moodTitleRu : e.moodTitleEn} ➔ ${e.hexMut} (${isRu ? e.zenNameRu : e.zenNameEn})`;
             });
             const report = [
-                `🕰️ DESTINY OS — ${isRu ? 'Мой 12-Часовой Цикл Героя' : 'My 12-Hour Hero Cycle'}`,
+                `🧭 DESTINY OS — ${isRu ? 'Мой 12-Фазный Цикл Героя' : 'My 12-Phase Hero Cycle'}`,
                 ...lines,
                 `👉 https://t.me/DestinyOS_bot/app`
             ].join('\n');
@@ -1940,7 +2170,8 @@
                 (isRu ? `КОД 64-МАТРИЦЫ #${info.num}` : `64-MATRIX NODE #${info.num}`);
             document.getElementById('hex-modal-title').innerText = isRu ? info.titleRu : info.titleEn;
             document.getElementById('hex-modal-trigrams').innerText = isRu ? info.trigramsRu : info.trigramsEn;
-            document.getElementById('hex-modal-essence').innerText = isRu ? info.essenceRu : info.essenceEn;
+            document.getElementById('hex-modal-canon').innerText = isRu ? info.canonRu : info.canonEn;
+            document.getElementById('hex-modal-image').innerText = isRu ? info.imageRu : info.imageEn;
             document.getElementById('hex-modal-advice').innerText = isRu ? info.adviceRu : info.adviceEn;
 
             drawHexagram('hex-modal-canvas', info.bits, '#818cf8');
@@ -2009,7 +2240,8 @@
                 const item = HEXAGRAM_META[i];
                 const title = isRu ? `#${i} ${item.ru}` : `#${i} ${item.en}`;
                 const desc = isRu ? item.keyRu : item.keyEn;
-                if (q && !title.toLowerCase().includes(q) && !desc.toLowerCase().includes(q) && String(i) !== q) {
+                const canon = isRu ? item.canonRu : item.canonEn;
+                if (q && !title.toLowerCase().includes(q) && !desc.toLowerCase().includes(q) && !canon.toLowerCase().includes(q) && String(i) !== q) {
                     continue;
                 }
                 const miniLines = [...item.bits].reverse().map(b =>
@@ -2036,7 +2268,7 @@
 
         // ==================== TELEGRAM MINI APP INTEGRATION ====================
         function isAnyModalOpen() {
-            return ['card-modal', 'journal-modal', 'hex-modal', 'iching-atlas-modal', 'premium-modal'].some(id => {
+            return ['card-modal', 'journal-modal', 'hex-modal', 'iching-atlas-modal', 'premium-modal', 'phase-detail-modal'].some(id => {
                 const el = document.getElementById(id);
                 return el && !el.classList.contains('hidden');
             });
@@ -2054,6 +2286,7 @@
             }
             tgBackHandler = () => {
                 hapticImpact('light');
+                if (!document.getElementById('phase-detail-modal').classList.contains('hidden')) { closePhaseDetailModal(); return; }
                 if (!document.getElementById('premium-modal').classList.contains('hidden')) { closePremiumModal(); return; }
                 if (!document.getElementById('hex-modal').classList.contains('hidden')) { closeHexagramModal(); return; }
                 if (!document.getElementById('iching-atlas-modal').classList.contains('hidden')) { closeIChingAtlas(); return; }
@@ -2111,14 +2344,14 @@
             const mood = dict.moods[heroData.moodIndex];
             const vector = dict.vectors[heroData.vectorIndex];
             const stageName = dict.heroStages[heroData.stageIndex];
-            const phHour = HERO_CLOCK_PHASES[heroData.stageIndex]?.hour || "04:00";
+            const phNum = HERO_CLOCK_PHASES[heroData.stageIndex]?.num || "05";
             const zenTitle = currentLang === 'RU' ? activeOutcome.zen.nameRu : activeOutcome.zen.nameEn;
             const classicTitle = currentLang === 'RU' ? activeOutcome.classic.nameRu : activeOutcome.classic.nameEn;
 
             const summaryText = [
                 `⚛️ DESTINY OS — 64-Кодовый Синтез`,
                 `Герой: ${heroData.name} (${dict.archetypes[heroData.archetypeIndex]})`,
-                `Цикл 12ч: [${phHour}] ${stageName}`,
+                `Цикл 12 фаз: [Фаза ${phNum}] ${stageName}`,
                 `Настрой: ${mood.icon} ${mood.title}`,
                 `Фокус: ${vector.title}`,
                 heroData.prompt ? `Запрос: «${heroData.prompt}»` : null,
@@ -2138,7 +2371,7 @@
                 mood_id: mood.id,
                 nlp_vector: heroData.nlpVector,
                 stage_index: heroData.stageIndex,
-                hero_clock_hour: phHour,
+                hero_phase_num: phNum,
                 prompt: heroData.prompt,
                 hex_from: activeOutcome.fromNum,
                 hex_to: activeOutcome.toNum,
@@ -2237,6 +2470,7 @@
             document.getElementById('s4-atlas-btn').innerText = dict.s4AtlasBtn;
             document.getElementById('s4-att-hdr').innerText = dict.s4AttHdr;
             document.getElementById('s4-box2-hdr').innerText = dict.s4Box2Hdr;
+            document.getElementById('s4-next-phase-lbl').innerText = dict.s4NextPhaseLbl;
             document.getElementById('s4-btn-text').innerText = dict.s4BtnText;
 
             // Screen 5
@@ -2628,7 +2862,7 @@
                 </div>
             `).join('');
 
-            // 2. 12-Hour Hero Cycle Wheel + Current Phase Metadata
+            // 2. 12-Phase Hero Dial + Current Phase Metadata
             const stageIdx = heroData.stageIndex;
             const nextStageIdx = (stageIdx + 1) % 12;
             const stageNow = dict.heroStages[stageIdx];
@@ -2637,7 +2871,7 @@
             const visitedSet = new Set(history.map(e => e.stageIndex ?? 4));
 
             document.getElementById('s4-hero-clock-container').innerHTML = buildHeroClockSVG(stageIdx, visitedSet, false);
-            document.getElementById('s4-clock-hour-badge').innerText = `${isRu ? 'ЧАС' : 'HOUR'} ${phaseObj.hour} • ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}`;
+            document.getElementById('s4-clock-hour-badge').innerText = `${isRu ? 'ФАЗА' : 'PHASE'} ${phaseObj.num} • ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}`;
             document.getElementById('s4-hero-stage-now').innerText = stageNow;
             document.getElementById('s4-hero-phase-desc').innerText = isRu ? phaseObj.descRu : phaseObj.descEn;
             document.getElementById('s4-hero-stage-next').innerText = stageNext;
@@ -2653,22 +2887,22 @@
                 lockedBox.classList.add('hidden');
 
                 const p1 = isRu
-                    ? `1. Точка входа (${fromHex.titleRu}): Ты входишь из состояния «${mood.title.split('/')[0].trim()}» в узле «${vector.title}» (${archetype}). В 64-кодовой матрице это соответствует ${fromHex.essenceRu.toLowerCase()} На циферблате Пути Героя ты сейчас в секторе ${phaseObj.hour} — «${stageNow}».`
-                    : `1. Entry Point (${fromHex.titleEn}): Entering from "${mood.title.split('/')[0].trim()}" around "${vector.title}" (${archetype}). In the 64-code matrix, this reflects ${fromHex.essenceEn.toLowerCase()} On the Hero's Clock, you stand at ${phaseObj.hour} — "${stageNow}".`;
+                    ? `1. Точка входа (${fromHex.titleRu}): Ты входишь из состояния «${mood.title.split('/')[0].trim()}» в узле «${vector.title}» (${archetype}). В 64-кодовой матрице это соответствует ${fromHex.essenceRu.toLowerCase()} На круге Пути Героя ты сейчас в Фазе ${phaseObj.num} — «${stageNow}».`
+                    : `1. Entry Point (${fromHex.titleEn}): Entering from "${mood.title.split('/')[0].trim()}" around "${vector.title}" (${archetype}). In the 64-code matrix, this reflects ${fromHex.essenceEn.toLowerCase()} On the Hero's Dial, you stand at Phase ${phaseObj.num} — "${stageNow}".`;
 
                 const p2 = isRu
                     ? `2. Механика сдвига (➔ ${toHex.titleRu}): Твой импульс переключил структуру момента. Новый код предлагает: ${toHex.adviceRu.toLowerCase()} ${mood.attentionRu[0].text}`
                     : `2. Shift Mechanics (➔ ${toHex.titleEn}): Your impulse flipped the moment's structure. The new code suggests: ${toHex.adviceEn.toLowerCase()} ${mood.attentionEn[0].text}`;
 
                 let p3 = isRu
-                    ? `3. Движение по кругу (➔ ${HERO_CLOCK_PHASES[nextStageIdx].hour} ${stageNext}): Этот шаг открывает переход в следующий сектор 12-часового цикла — «${stageNext}». Главное сейчас — зафиксировать полученную ясность в конкретном действии.`
-                    : `3. Moving Around the Wheel (➔ ${HERO_CLOCK_PHASES[nextStageIdx].hour} ${stageNext}): This step opens the threshold into the next sector—" ${stageNext}". Lock this clarity into one grounded action.`;
+                    ? `3. Движение по кругу (➔ Фаза ${HERO_CLOCK_PHASES[nextStageIdx].num} ${stageNext}): Этот шаг открывает переход в следующий сектор 12-фазного цикла — «${stageNext}». Главное сейчас — зафиксировать полученную ясность в конкретном действии.`
+                    : `3. Moving Around the Dial (➔ Phase ${HERO_CLOCK_PHASES[nextStageIdx].num} ${stageNext}): This step opens the threshold into the next sector—" ${stageNext}". Lock this clarity into one grounded action.`;
 
                 if (history.length > 1) {
                     const prev = history[1];
                     p3 += isRu
                         ? ` (Связь с прошлой главой: переход от «${prev.moodTitleRu}» / ${prev.hexMut} показывает живое движение по твоему кругу.)`
-                        : ` (Link to previous chapter: moving from "${prev.moodTitleEn}" / ${prev.hexMut} shows active movement around your wheel.)`;
+                        : ` (Link to previous chapter: moving from "${prev.moodTitleEn}" / ${prev.hexMut} shows active movement around your dial.)`;
                 }
 
                 document.getElementById('s4-deep-p1').innerText = p1;
@@ -2678,8 +2912,8 @@
                 unlockedBox.classList.add('hidden');
                 lockedBox.classList.remove('hidden');
                 document.getElementById('s4-short-summary').innerText = isRu
-                    ? `[${phaseObj.hour}] «${stageNow}» ➔ «${stageNext}». Сдвиг в ${toHex.titleRu}: ${toHex.adviceRu}`
-                    : `[${phaseObj.hour}] "${stageNow}" ➔ "${stageNext}". Shift into ${toHex.titleEn}: ${toHex.adviceEn}`;
+                    ? `[Фаза ${phaseObj.num}] «${stageNow}» ➔ «${stageNext}». Сдвиг в ${toHex.titleRu}: ${toHex.adviceRu}`
+                    : `[Phase ${phaseObj.num}] "${stageNow}" ➔ "${stageNext}". Shift into ${toHex.titleEn}: ${toHex.adviceEn}`;
             }
 
             const quoteBox = document.getElementById('s4-user-quote-box');
@@ -2798,10 +3032,10 @@
             const dict = I18N[currentLang];
             const mood = dict.moods[heroData.moodIndex];
             const stageName = dict.heroStages[heroData.stageIndex];
-            const phHour = HERO_CLOCK_PHASES[heroData.stageIndex]?.hour || "04:00";
+            const phNum = HERO_CLOCK_PHASES[heroData.stageIndex]?.num || "05";
             const firstAtt = (isRu ? mood.attentionRu : mood.attentionEn)[0];
 
-            document.getElementById('l1-title').innerText = `[${phHour}] ${stageName}`;
+            document.getElementById('l1-title').innerText = `[${isRu ? 'Фаза' : 'Ph.'} ${phNum}] ${stageName}`;
             document.getElementById('l1-text').innerText = `${mood.icon} ${mood.title.split('/')[0].trim()} (${dict.archetypes[heroData.archetypeIndex]})`;
 
             document.getElementById('l2-title').innerText = activeOutcome.hexMut;
@@ -2992,6 +3226,7 @@
             closeHexagramModal();
             closeIChingAtlas();
             closePremiumModal();
+            closePhaseDetailModal();
             entropyProgress = 0;
             ritualActive = false;
             if (holdInterval) clearInterval(holdInterval);
