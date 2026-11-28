@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Destiny OS v1.1.0 — Telegram Mini App</title>
+    <title>Destiny OS v1.2.0 — Telegram Mini App</title>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Tailwind CSS -->
@@ -90,11 +90,11 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(129, 140, 248, 0.14);
-            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .glass-card:hover, .glass-card.selected {
             border-color: rgba(56, 189, 248, 0.72);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.32);
+            box-shadow: 0 0 24px rgba(99, 102, 241, 0.32);
             transform: translateY(-1px);
         }
         .glass-card.selected {
@@ -102,17 +102,18 @@
             border-color: #818cf8;
         }
 
-        /* SMOOTH CINEMATIC SCREEN & MODAL TRANSITIONS */
+        /* CONTEMPLATIVE, SLOW CINEMATIC SCREEN TRANSITIONS (SPEED -> PRESENCE) */
         .screen-view {
-            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 1.15s;
         }
         .screen-view.hidden-screen {
             opacity: 0;
             pointer-events: none !important;
-            transform: translateY(10px) scale(0.985);
-            filter: blur(6px);
+            transform: translateY(18px) scale(0.975);
+            filter: blur(10px);
             position: absolute;
             top: 0; left: 0; right: 0;
             visibility: hidden;
@@ -125,53 +126,69 @@
             visibility: visible;
         }
 
-        /* QUANTUM COLLAPSE FLASH & AMBIENT AURORA */
+        /* DEEP, EXTENDED QUANTUM COLLAPSE FLASH (~3.2s BREATHING DISSOLVE) */
         #quantum-flash-overlay {
-            background: radial-gradient(circle at center, rgba(224, 242, 254, 0.92) 0%, rgba(129, 140, 248, 0.55) 40%, rgba(6, 7, 17, 0) 78%);
+            background: radial-gradient(circle at center,
+                rgba(240, 249, 255, 0.96) 0%,
+                rgba(186, 230, 253, 0.85) 28%,
+                rgba(129, 140, 248, 0.65) 58%,
+                rgba(6, 7, 17, 0.92) 100%);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            transition: opacity 2.6s cubic-bezier(0.16, 1, 0.3, 1),
+                        backdrop-filter 2.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         #quantum-flash-overlay.flash-burst {
             opacity: 1;
-            transition: opacity 0.08s ease-out;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        backdrop-filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         @keyframes pulseCore {
-            0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(56, 189, 248, 0.32); }
-            50% { transform: scale(1.045); box-shadow: 0 0 38px rgba(168, 85, 247, 0.48); }
+            0%, 100% { transform: scale(1); box-shadow: 0 0 26px rgba(56, 189, 248, 0.28); }
+            50% { transform: scale(1.055); box-shadow: 0 0 46px rgba(168, 85, 247, 0.45); }
         }
         .core-breathe {
-            animation: pulseCore var(--pulse-speed, 2.3s) ease-in-out infinite;
+            animation: pulseCore var(--pulse-speed, 4.8s) ease-in-out infinite;
         }
         @keyframes shakeSphere {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(-4px, 2px) rotate(-2deg); }
-            75% { transform: translate(4px, -2px) rotate(2deg); }
+            25% { transform: translate(-3px, 1.5px) rotate(-1.2deg); }
+            75% { transform: translate(3px, -1.5px) rotate(1.2deg); }
         }
         .core-shaking {
-            animation: shakeSphere 0.16s ease-in-out infinite;
+            animation: shakeSphere 0.28s ease-in-out infinite;
         }
         @keyframes ambientFloat {
             0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-            50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
+            50% { transform: translate3d(22px, -18px, 0) scale(1.08); }
         }
         .aurora-orb {
-            animation: ambientFloat 14s ease-in-out infinite;
+            animation: ambientFloat 26s ease-in-out infinite;
         }
     </style>
 </head>
 <body class="bg-cyber-bg text-gray-100 min-h-[100dvh] relative overflow-x-hidden">
 
-    <!-- SOFT AMBIENT NEBULA GLOW (REPLACES HARSH SCANLINES FOR CLEAN AIRY FEEL) -->
+    <!-- SOFT SLOW-BREATHING AMBIENT NEBULA -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
         <div class="aurora-orb absolute -top-28 -left-24 w-80 h-80 rounded-full bg-sky-500/10 blur-3xl"></div>
-        <div class="aurora-orb absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-violet-600/10 blur-3xl" style="animation-delay: -5s;"></div>
-        <div class="aurora-orb absolute -bottom-28 left-1/4 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl" style="animation-delay: -9s;"></div>
+        <div class="aurora-orb absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-violet-600/10 blur-3xl" style="animation-delay: -9s;"></div>
+        <div class="aurora-orb absolute -bottom-28 left-1/4 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl" style="animation-delay: -17s;"></div>
     </div>
 
-    <!-- QUANTUM COLLAPSE FLASH OVERLAY -->
-    <div id="quantum-flash-overlay" class="fixed inset-0 z-50 pointer-events-none"></div>
+    <!-- EXTENDED QUANTUM COLLAPSE FLASH OVERLAY (PRESENCE TRANSITION) -->
+    <div id="quantum-flash-overlay" class="fixed inset-0 z-50 pointer-events-none flex items-center justify-center">
+        <div id="quantum-flash-caption" class="opacity-0 transition-opacity duration-700 text-center px-6">
+            <span class="font-orbitron text-xs sm:text-sm tracking-[0.28em] uppercase text-slate-900 font-black drop-shadow">
+                КОЛЛАПС ВОЛНЫ • ПРИСУТСТВИЕ
+            </span>
+        </div>
+    </div>
 
     <!-- BACKGROUND 3D CANVAS -->
     <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none"></div>
@@ -179,12 +196,12 @@
     <!-- FIXED TOP NAVBAR -->
     <header class="fixed top-0 left-0 right-0 z-40 h-14 glass-panel border-b border-indigo-500/25 px-3 md:px-6 flex items-center justify-between pointer-events-auto">
         <div onclick="showScreen(0)" class="flex items-center space-x-1.5 sm:space-x-2 cursor-pointer group min-w-0" title="О проекте">
-            <div id="core-status-dot" class="w-2 h-2 rounded-full bg-sky-400 animate-ping shrink-0"></div>
+            <div id="core-status-dot" class="w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0"></div>
             <h1 class="font-orbitron font-extrabold text-xs sm:text-base md:text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-violet-400 group-hover:brightness-125 transition-all truncate">
                 DESTINY OS
             </h1>
             <span id="app-revision-badge" class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-sky-400/10 text-sky-300 border border-sky-400/30 font-orbitron font-bold shrink-0">
-                v1.1.0
+                v1.2.0
             </span>
             <span id="step-indicator" class="hidden xs:inline-block text-[9px] px-1.5 py-0.5 rounded bg-indigo-950/70 text-indigo-200 border border-indigo-400/25 font-orbitron shrink-0">
                 64
@@ -260,17 +277,17 @@
 
                 <!-- PRIMARY ACTION + SECONDARY ATLAS LINKS -->
                 <div class="space-y-3 pt-1">
-                    <button onclick="startJourneyFromLanding()" class="w-full py-4 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black tracking-wider text-sm md:text-base rounded-xl shadow-glow-cyan hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center space-x-2">
+                    <button onclick="startJourneyFromLanding()" class="w-full py-4 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black tracking-wider text-sm md:text-base rounded-xl shadow-glow-cyan hover:brightness-110 active:scale-[0.99] transition-all duration-500 flex items-center justify-center space-x-2">
                         <span id="s0-btn-start">НАЧАТЬ ЧЕК-ИН СОСТОЯНИЯ</span>
                         <span class="text-lg">➔</span>
                     </button>
 
                     <div class="flex items-center justify-center gap-2">
-                        <button onclick="openIChingAtlas()" class="flex-1 glass-panel px-3 py-2.5 rounded-xl border border-indigo-400/30 hover:border-sky-400/60 transition-all flex items-center justify-center space-x-1.5 text-[11px] font-orbitron text-indigo-200 cursor-pointer">
+                        <button onclick="openIChingAtlas()" class="flex-1 glass-panel px-3 py-2.5 rounded-xl border border-indigo-400/30 hover:border-sky-400/60 transition-all duration-500 flex items-center justify-center space-x-1.5 text-[11px] font-orbitron text-indigo-200 cursor-pointer">
                             <span>☯️</span>
                             <span id="s0-iching-guide-btn">64-Матрица</span>
                         </button>
-                        <button onclick="openHeroLegendModal()" class="flex-1 glass-panel px-3 py-2.5 rounded-xl border border-violet-400/30 hover:border-violet-300/70 transition-all flex items-center justify-center space-x-1.5 text-[11px] font-orbitron text-violet-200 cursor-pointer">
+                        <button onclick="openHeroLegendModal()" class="flex-1 glass-panel px-3 py-2.5 rounded-xl border border-violet-400/30 hover:border-violet-300/70 transition-all duration-500 flex items-center justify-center space-x-1.5 text-[11px] font-orbitron text-violet-200 cursor-pointer">
                             <span>⭕</span>
                             <span id="s0-hero-legend-btn">Легенда Героя</span>
                         </button>
@@ -313,7 +330,7 @@
 
                 <!-- COLLAPSIBLE COMPACT ROLE & NAME DRAWER -->
                 <div class="glass-panel rounded-xl border border-indigo-400/20 overflow-hidden">
-                    <button type="button" onclick="toggleRoleDrawer()" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-orbitron text-gray-300 hover:text-white transition-colors cursor-pointer">
+                    <button type="button" onclick="toggleRoleDrawer()" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-orbitron text-gray-300 hover:text-white transition-colors duration-300 cursor-pointer">
                         <span id="s1-role-summary" class="truncate">⚙️ Режим: 🧭 Искатель</span>
                         <span id="s1-role-chevron" class="text-sky-300 text-[10px]">▼</span>
                     </button>
@@ -330,7 +347,7 @@
                     </div>
                 </div>
 
-                <button onclick="goToScreen2()" class="w-full py-4 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black tracking-wider text-sm md:text-base rounded-xl shadow-glow-cyan hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center space-x-2">
+                <button onclick="goToScreen2()" class="w-full py-4 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black tracking-wider text-sm md:text-base rounded-xl shadow-glow-cyan hover:brightness-110 active:scale-[0.99] transition-all duration-500 flex items-center justify-center space-x-2">
                     <span id="s1-btn-text">ДАЛЬШЕ</span>
                     <span class="text-lg">➔</span>
                 </button>
@@ -358,10 +375,10 @@
                     </label>
                     <textarea id="custom-prompt" rows="2" oninput="onQuestionInput(this.value)"
                               placeholder="Например: Стоит ли резко менять курс или выждать паузу?.."
-                              class="w-full bg-cyber-bg/90 border border-indigo-400/20 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-400 transition-all resize-none"></textarea>
+                              class="w-full bg-cyber-bg/90 border border-indigo-400/20 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-sky-400 transition-all duration-300 resize-none"></textarea>
                 </div>
 
-                <button onclick="goToScreen3()" class="w-full py-4 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black tracking-wider text-sm rounded-xl shadow-glow-gold hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center space-x-2">
+                <button onclick="goToScreen3()" class="w-full py-4 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black tracking-wider text-sm rounded-xl shadow-glow-gold hover:brightness-110 active:scale-[0.99] transition-all duration-500 flex items-center justify-center space-x-2">
                     <span id="s2-btn-text">К ТОЧКЕ БИФУРКАЦИИ</span>
                     <span class="text-lg">➔</span>
                 </button>
@@ -374,13 +391,13 @@
                 
                 <div class="space-y-1">
                     <span id="ritual-type-badge" class="inline-block text-[10px] font-orbitron uppercase tracking-widest text-violet-300 bg-violet-500/15 px-3 py-1 rounded-full border border-violet-400/30">
-                        Квантовая Энтропия • Коллапс Состояния
+                        Квантовая Энтропия • От Скорости к Присутствию
                     </span>
                     <h2 id="s3-title" class="font-orbitron text-xl md:text-2xl font-bold tracking-wide text-white">
                         Встряхни девайс или зажми ядро
                     </h2>
                     <p id="s3-prompt-instruction" class="text-xs text-gray-300 px-3">
-                        Твоё физическое движение (встряска телефона, удержание или росчерк) схлопывает неопределённость в 6-битный код.
+                        Твоё физическое движение (встряска телефона, удержание или росчерк) мягко замедляет бег и схлопывает неопределённость в 6-битный код.
                     </p>
                 </div>
 
@@ -392,7 +409,7 @@
                     <div id="live-hex-bits" class="flex flex-col space-y-1.5 mb-3 opacity-90">
                     </div>
 
-                    <div id="entropy-sphere-visual" class="core-breathe w-32 h-32 rounded-full bg-gradient-to-br from-sky-400/25 via-indigo-600/30 to-violet-500/25 border-2 border-sky-400 flex flex-col items-center justify-center shadow-glow-cyan transition-transform">
+                    <div id="entropy-sphere-visual" class="core-breathe w-32 h-32 rounded-full bg-gradient-to-br from-sky-400/25 via-indigo-600/30 to-violet-500/25 border-2 border-sky-400 flex flex-col items-center justify-center shadow-glow-cyan transition-transform duration-700">
                         <span id="entropy-sphere-icon" class="text-2xl mb-1">📳</span>
                         <span id="entropy-sphere-cta" class="font-orbitron text-[10px] text-sky-200 font-black tracking-wider uppercase px-2">
                             ТРЯСИ / ЖМИ
@@ -415,7 +432,7 @@
                         <span id="ritual-progress-text" class="text-sky-300 font-bold">0%</span>
                     </div>
                     <div class="w-full bg-cyber-bg rounded-full h-3 border border-indigo-400/25 overflow-hidden p-0.5">
-                        <div id="ritual-progress-bar" class="bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-500 h-full rounded-full w-0 transition-all duration-75"></div>
+                        <div id="ritual-progress-bar" class="bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-500 h-full rounded-full w-0 transition-all duration-300"></div>
                     </div>
                 </div>
 
@@ -442,11 +459,11 @@
                             ПЕРЕКЛЮЧЕНИЕ И-ЦЗИН
                         </span>
                         <div class="flex items-center space-x-1.5">
-                            <button onclick="openIChingAtlas()" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/40 text-[10px] font-orbitron text-indigo-200 transition-all flex items-center space-x-1 cursor-pointer">
+                            <button onclick="openIChingAtlas()" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/40 text-[10px] font-orbitron text-indigo-200 transition-all duration-300 flex items-center space-x-1 cursor-pointer">
                                 <span>☯️</span>
                                 <span id="s4-atlas-btn">64-матрица</span>
                             </button>
-                            <button onclick="openHeroLegendModal()" class="px-2.5 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 text-[10px] font-orbitron text-violet-200 transition-all flex items-center space-x-1 cursor-pointer">
+                            <button onclick="openHeroLegendModal()" class="px-2.5 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/40 text-[10px] font-orbitron text-violet-200 transition-all duration-300 flex items-center space-x-1 cursor-pointer">
                                 <span>⭕</span>
                                 <span id="s4-legend-btn">Путь Героя</span>
                             </button>
@@ -460,7 +477,7 @@
                     <div class="grid grid-cols-11 items-center gap-2">
                         <button type="button" onclick="openHexagramModal('from')" class="col-span-5 glass-card p-2.5 rounded-xl border border-sky-400/40 hover:border-sky-300 flex flex-col items-center space-y-1 cursor-pointer group">
                             <span class="text-[9px] font-orbitron text-sky-300 uppercase tracking-wider">БЫЛО</span>
-                            <canvas id="hex-from-canvas" width="62" height="72" class="bg-cyber-bg/90 p-1 rounded-lg border border-sky-400/30 group-hover:scale-105 transition-transform"></canvas>
+                            <canvas id="hex-from-canvas" width="62" height="72" class="bg-cyber-bg/90 p-1 rounded-lg border border-sky-400/30 group-hover:scale-105 transition-transform duration-500"></canvas>
                             <span id="hex-from-label" class="font-orbitron text-xs font-bold text-white text-center leading-tight">#24 Фу</span>
                         </button>
 
@@ -470,7 +487,7 @@
 
                         <button type="button" onclick="openHexagramModal('to')" class="col-span-5 glass-card p-2.5 rounded-xl border border-violet-400/45 hover:border-violet-300 flex flex-col items-center space-y-1 cursor-pointer group">
                             <span class="text-[9px] font-orbitron text-violet-300 uppercase tracking-wider">СДВИГ</span>
-                            <canvas id="hex-to-canvas" width="62" height="72" class="bg-cyber-bg/90 p-1 rounded-lg border border-violet-400/35 group-hover:scale-105 transition-transform"></canvas>
+                            <canvas id="hex-to-canvas" width="62" height="72" class="bg-cyber-bg/90 p-1 rounded-lg border border-violet-400/35 group-hover:scale-105 transition-transform duration-500"></canvas>
                             <span id="hex-to-label" class="font-orbitron text-xs font-bold text-white text-center leading-tight">#51 Чжэнь</span>
                         </button>
                     </div>
@@ -528,7 +545,7 @@
                         </div>
                     </div>
 
-                    <button type="button" onclick="toggleDeepNarrative()" class="w-full py-2.5 px-3.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 flex items-center justify-between text-xs font-orbitron text-sky-200 transition-all cursor-pointer">
+                    <button type="button" onclick="toggleDeepNarrative()" class="w-full py-2.5 px-3.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 flex items-center justify-between text-xs font-orbitron text-sky-200 transition-all duration-300 cursor-pointer">
                         <span id="s4-deep-toggle-label">📖 Развернуть глубокий 4x-разбор перехода</span>
                         <span id="s4-deep-toggle-chevron">▼</span>
                     </button>
@@ -560,11 +577,11 @@
 
                 <!-- QUICK SHARE SNAPSHOT BUTTON RIGHT ON SCREEN 4 + CONTINUE TO CARDS -->
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                    <button onclick="openShareStudio('moment')" class="sm:col-span-5 py-3.5 px-4 bg-indigo-500/20 border border-sky-400/45 text-sky-200 hover:bg-sky-400/20 font-orbitron font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2">
+                    <button onclick="openShareStudio('moment')" class="sm:col-span-5 py-3.5 px-4 bg-indigo-500/20 border border-sky-400/45 text-sky-200 hover:bg-sky-400/20 font-orbitron font-bold text-xs rounded-xl transition-all duration-500 flex items-center justify-center space-x-2">
                         <span>✦</span>
                         <span id="s4-share-btn">ПОДЕЛИТЬСЯ СДВИГОМ</span>
                     </button>
-                    <button onclick="goToScreen5()" class="sm:col-span-7 py-3.5 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black text-xs sm:text-sm rounded-xl shadow-glow-magenta hover:brightness-110 transition-all flex items-center justify-center space-x-2">
+                    <button onclick="goToScreen5()" class="sm:col-span-7 py-3.5 px-6 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black text-xs sm:text-sm rounded-xl shadow-glow-magenta hover:brightness-110 transition-all duration-500 flex items-center justify-center space-x-2">
                         <span id="s4-btn-text">ОТКРЫТЬ КАРТОЧКИ СОСТОЯНИЯ</span>
                         <span class="text-lg">➔</span>
                     </button>
@@ -588,12 +605,12 @@
 
                 <!-- 3 COMPACT SYNTHESIS LAYERS -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                    <div onclick="openPhaseDetailModal(heroData.stageIndex)" class="glass-panel p-3 rounded-xl border-l-4 border-sky-400 space-y-1 cursor-pointer hover:border-sky-300 transition-all">
+                    <div onclick="openPhaseDetailModal(heroData.stageIndex)" class="glass-panel p-3 rounded-xl border-l-4 border-sky-400 space-y-1 cursor-pointer hover:border-sky-300 transition-all duration-500">
                         <span id="l1-tag" class="font-orbitron text-[10px] text-sky-300 uppercase tracking-widest">ФАЗА ЦИКЛА ГЕРОЯ ⓘ</span>
                         <h3 id="l1-title" class="font-orbitron text-xs font-bold text-white"></h3>
                         <p id="l1-text" class="text-xs text-gray-300 leading-relaxed"></p>
                     </div>
-                    <div onclick="openHexagramModal('to')" class="glass-panel p-3 rounded-xl border-l-4 border-indigo-400 space-y-1 cursor-pointer hover:border-indigo-300 transition-all">
+                    <div onclick="openHexagramModal('to')" class="glass-panel p-3 rounded-xl border-l-4 border-indigo-400 space-y-1 cursor-pointer hover:border-indigo-300 transition-all duration-500">
                         <span id="l2-tag" class="font-orbitron text-[10px] text-indigo-300 uppercase tracking-widest">КОД ПЕРЕХОДА (64) ⓘ</span>
                         <h3 id="l2-title" class="font-orbitron text-xs font-bold text-white"></h3>
                         <p id="l2-text" class="text-xs text-gray-300 leading-relaxed"></p>
@@ -609,7 +626,7 @@
                 <div class="glass-panel p-4 rounded-2xl border border-indigo-400/25 grid grid-cols-2 gap-4 items-center">
                     <div onclick="openCardModal('classic')" class="flex flex-col items-center space-y-2 cursor-pointer group">
                         <span id="showcase-classic-hdr" class="font-orbitron text-[10px] text-sky-300 uppercase tracking-widest text-center">АРХЕТИП ВЕКТОРА</span>
-                        <div class="relative w-36 sm:w-44 h-60 sm:h-72 rounded-xl overflow-hidden border-2 border-sky-400/50 shadow-glow-cyan group-hover:scale-[1.03] transition-transform">
+                        <div class="relative w-36 sm:w-44 h-60 sm:h-72 rounded-xl overflow-hidden border-2 border-sky-400/50 shadow-glow-cyan group-hover:scale-[1.03] transition-transform duration-700">
                             <img id="showcase-classic-img" src="" alt="Classic Tarot" class="w-full h-full object-cover hidden">
                             <canvas id="showcase-classic-canvas" width="200" height="320" class="w-full h-full block"></canvas>
                             <div id="classic-tap-hint" class="absolute bottom-0 inset-x-0 bg-black/80 backdrop-blur-sm py-1 text-center text-[9px] sm:text-[10px] font-orbitron text-sky-300">
@@ -621,7 +638,7 @@
 
                     <div onclick="openCardModal('zen')" class="flex flex-col items-center space-y-2 cursor-pointer group">
                         <span id="showcase-zen-hdr" class="font-orbitron text-[10px] text-violet-300 uppercase tracking-widest text-center">КАРТОЧКА СОСТОЯНИЯ</span>
-                        <div class="relative w-36 sm:w-44 h-60 sm:h-72 rounded-xl overflow-hidden border-2 border-violet-400/50 shadow-glow-magenta group-hover:scale-[1.03] transition-transform">
+                        <div class="relative w-36 sm:w-44 h-60 sm:h-72 rounded-xl overflow-hidden border-2 border-violet-400/50 shadow-glow-magenta group-hover:scale-[1.03] transition-transform duration-700">
                             <img id="showcase-zen-img" src="" alt="Osho Zen Tarot" class="w-full h-full object-cover hidden">
                             <canvas id="showcase-zen-canvas" width="200" height="320" class="w-full h-full block"></canvas>
                             <div id="zen-tap-hint" class="absolute bottom-0 inset-x-0 bg-black/80 backdrop-blur-sm py-1 text-center text-[9px] sm:text-[10px] font-orbitron text-violet-300">
@@ -634,15 +651,15 @@
 
                 <!-- ACTION BUTTONS -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-                    <button onclick="openJournalModal()" class="py-3.5 px-4 bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 hover:bg-indigo-500/30 font-orbitron font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2">
+                    <button onclick="openJournalModal()" class="py-3.5 px-4 bg-indigo-500/20 border border-indigo-400/50 text-indigo-200 hover:bg-indigo-500/30 font-orbitron font-bold text-xs rounded-xl transition-all duration-500 flex items-center justify-center space-x-2">
                         <span>🧭</span>
                         <span id="s5-log-btn">КРУГ ГЕРОЯ (ИСТОРИЯ)</span>
                     </button>
-                    <button id="send-bot-btn" onclick="openShareStudio('moment')" class="py-3.5 px-4 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black text-xs rounded-xl shadow-glow-cyan hover:brightness-110 transition-all flex items-center justify-center space-x-2">
+                    <button id="send-bot-btn" onclick="openShareStudio('moment')" class="py-3.5 px-4 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black text-xs rounded-xl shadow-glow-cyan hover:brightness-110 transition-all duration-500 flex items-center justify-center space-x-2">
                         <span>✦</span>
                         <span id="s5-send-btn">ПОДЕЛИТЬСЯ КАРТОЙ / ИСТОРИЕЙ</span>
                     </button>
-                    <button onclick="restartApp()" class="py-3.5 px-4 bg-cyber-bg border border-sky-400/50 text-sky-300 hover:bg-sky-400 hover:text-slate-950 font-orbitron font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-2">
+                    <button onclick="restartApp()" class="py-3.5 px-4 bg-cyber-bg border border-sky-400/50 text-sky-300 hover:bg-sky-400 hover:text-slate-950 font-orbitron font-bold text-xs rounded-xl transition-all duration-500 flex items-center justify-center space-x-2">
                         <span>🔄</span>
                         <span id="s5-reset-btn">НОВЫЙ ЗАХОД</span>
                     </button>
@@ -825,7 +842,7 @@
 
             <div class="text-center space-y-2 pt-1">
                 <span class="inline-block text-[10px] font-orbitron uppercase tracking-widest px-3 py-1 rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/40">
-                    ✦ DESTINY OS v1.1.0 • ГЛУБОКАЯ НАВИГАЦИЯ
+                    ✦ DESTINY OS v1.2.0 • ГЛУБОКАЯ НАВИГАЦИЯ
                 </span>
                 <h3 class="font-orbitron text-xl font-black text-white">
                     Расширенный Режим и Поддержка Автора
@@ -1030,7 +1047,7 @@
 
     <!-- JAVASCRIPT LOGIC & ENGINE -->
     <script>
-        const APP_VERSION = 'v1.1.0';
+        const APP_VERSION = 'v1.2.0';
         const JOURNAL_STORAGE_KEY = 'destiny_os_user_journal_v2';
         const PRO_STORAGE_KEY = 'destiny_os_pro_state_v1';
         const FREE_DEEP_LIMIT = 5;
@@ -1232,7 +1249,7 @@
                 if (mode === 'chronicle') clickFn = `selectChronicleClockPhase(${i})`;
                 else if (mode === 'legend') clickFn = `selectLegendSector(${i}, true)`;
 
-                svg += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" ${isCurrent ? `filter="url(#wheelGlow_${mode})"` : ''} onclick="${clickFn}" style="cursor:pointer; transition: opacity 0.2s;"/>`;
+                svg += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" ${isCurrent ? `filter="url(#wheelGlow_${mode})"` : ''} onclick="${clickFn}" style="cursor:pointer; transition: opacity 0.4s;"/>`;
 
                 const midRad = (((startDeg + endDeg) / 2) * Math.PI) / 180;
                 const phaseNum = i + 1;
@@ -1377,11 +1394,12 @@
                     "10. Путь назад", "11. Возрождение", "12. Возвращение с эликсиром"
                 ],
 
-                s3Badge: "Квантовая Энтропия • Коллапс Состояния",
+                s3Badge: "Квантовая Энтропия • От Скорости к Присутствию",
                 s3Title: "Встряхни девайс или зажми ядро",
-                s3Prompt: "Твоё физическое движение (встряска телефона, удержание или росчерк) схлопывает неопределённость в 6-битный код.",
+                s3Prompt: "Твоё физическое движение (встряска телефона, удержание или росчерк) мягко замедляет бег и схлопывает неопределённость в 6-битный код.",
                 s3SphereCta: "ТРЯСИ / ЖМИ",
                 s3ProgLabel: "КОЛЛАПС ВОЛНЫ",
+                s3FlashCaption: "КОЛЛАПС ВОЛНЫ • ВХОД В ПРИСУТСТВИЕ",
 
                 s4Title: "Вектор Сдвига Зафиксирован",
                 s4Subtitle: "Нажимай на гексаграммы или фазы круга для глубокого разбора.",
@@ -1518,11 +1536,12 @@
                     "10. The Road Back", "11. Resurrection", "12. Return with Elixir"
                 ],
 
-                s3Badge: "Quantum Entropy • Wave Collapse",
+                s3Badge: "Quantum Entropy • From Speed to Presence",
                 s3Title: "Shake Device or Hold the Core",
-                s3Prompt: "Your physical motion (shaking your phone, holding, or swiping) collapses uncertainty into a 6-bit node.",
+                s3Prompt: "Your physical motion (shaking your phone, holding, or swiping) gently slows the rush and collapses uncertainty into a 6-bit node.",
                 s3SphereCta: "SHAKE / HOLD",
                 s3ProgLabel: "WAVE COLLAPSE",
+                s3FlashCaption: "WAVE COLLAPSE • ENTERING PRESENCE",
 
                 s4Title: "Shift Vector Locked",
                 s4Subtitle: "Tap any hexagram or phase on the dial for deep details.",
@@ -1625,6 +1644,7 @@
         let roleDrawerOpen = false;
         let activeOutcome = null;
         let currentShareMode = 'moment';
+        let threeSpeedMultiplier = 1.0;
 
         let heroData = {
             name: "Странник",
@@ -1743,7 +1763,6 @@
                 ].join('\n');
             }
 
-            // CURRENT MOMENT SNAPSHOT
             const mood = dict.moods[heroData.moodIndex];
             const vector = dict.vectors[heroData.vectorIndex];
             const stageName = dict.heroStages[heroData.stageIndex];
@@ -1800,7 +1819,6 @@
             const dict = I18N[currentLang];
             const entries = loadJournal();
 
-            // Background deep space gradient
             const bg = ctx.createLinearGradient(0, 0, w, h);
             bg.addColorStop(0, '#070918');
             bg.addColorStop(0.5, '#111536');
@@ -1808,7 +1826,6 @@
             ctx.fillStyle = bg;
             ctx.fillRect(0, 0, w, h);
 
-            // Soft radial nebula
             const neb = ctx.createRadialGradient(w * 0.5, h * 0.36, 15, w * 0.5, h * 0.36, 260);
             neb.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
             neb.addColorStop(0.55, 'rgba(139, 92, 246, 0.14)');
@@ -1816,12 +1833,10 @@
             ctx.fillStyle = neb;
             ctx.fillRect(0, 0, w, h);
 
-            // Outer frame
             ctx.strokeStyle = 'rgba(129, 140, 248, 0.45)';
             ctx.lineWidth = 3;
             ctx.strokeRect(18, 18, w - 36, h - 36);
 
-            // Header
             ctx.fillStyle = '#38bdf8';
             ctx.font = '700 15px Orbitron, sans-serif';
             ctx.textAlign = 'center';
@@ -1836,7 +1851,6 @@
                 w / 2, 80
             );
 
-            // Center 12-Sector Dial
             const stageIdx = (currentShareMode === 'story' && entries.length > 0)
                 ? (entries[0].stageIndex ?? 4)
                 : heroData.stageIndex;
@@ -1874,7 +1888,6 @@
                 ctx.fillText(String(i + 1), tx, ty);
             }
 
-            // Center dial badge
             ctx.beginPath();
             ctx.arc(cx, cy, rIn - 4, 0, Math.PI * 2);
             ctx.fillStyle = '#060711';
@@ -1883,7 +1896,6 @@
             ctx.font = '700 13px Orbitron, sans-serif';
             ctx.fillText(`${isRu ? 'ФАЗА' : 'PHASE'} ${HERO_CLOCK_PHASES[stageIdx].num}`, cx, cy + 5);
 
-            // Title & Shift Box
             const stageTitle = dict.heroStages[stageIdx];
             ctx.fillStyle = '#ffffff';
             ctx.font = '700 20px Orbitron, sans-serif';
@@ -1897,7 +1909,6 @@
                     w / 2, 430
                 );
 
-                // Draw last 3 steps timeline
                 const recent = entries.slice(0, 3).reverse();
                 recent.forEach((item, idx) => {
                     const y = 472 + idx * 36;
@@ -1943,7 +1954,6 @@
                 ctx.fillText(attFirst.text.slice(0, 56) + (attFirst.text.length > 56 ? '…' : ''), w / 2, 554);
             }
 
-            // Footer CTA
             ctx.fillStyle = '#7dd3fc';
             ctx.font = '700 12px Orbitron, sans-serif';
             ctx.fillText('t.me/DestinyOS_bot/app', w / 2, h - 38);
@@ -2037,7 +2047,7 @@
         let lastTouchPos = null;
         let hexFlickerInterval = null;
 
-        function harvestPhysicalEntropy(sourceTag, val1 = 0, val2 = 0, progressDelta = 4) {
+        function harvestPhysicalEntropy(sourceTag, val1 = 0, val2 = 0, progressDelta = 2.6) {
             if (currentScreen !== 3 || entropyProgress >= 100) return;
 
             const nowUs = performance.now();
@@ -2052,9 +2062,12 @@
             entropyPool.push(sample);
             if (entropyPool.length > 64) entropyPool.shift();
 
-            entropyBitsAccumulated += Math.max(4, Math.round(progressDelta * 3.2));
+            entropyBitsAccumulated += Math.max(4, Math.round(progressDelta * 3.6));
             lastEntropySource = sourceTag;
             entropyProgress = Math.min(100, entropyProgress + progressDelta);
+
+            // As entropy accumulates, gradually slow the 3D hypercube from speed into calm presence
+            threeSpeedMultiplier = Math.max(0.22, 1 - (entropyProgress / 100) * 0.78);
 
             updateEntropyVisuals();
 
@@ -2085,8 +2098,8 @@
             renderLiveHexStabilizer(lockedLinesCount);
 
             if (hypercubeGroup) {
-                hypercubeGroup.rotation.y += 0.14;
-                hypercubeGroup.rotation.x += 0.09;
+                hypercubeGroup.rotation.y += 0.045 * threeSpeedMultiplier;
+                hypercubeGroup.rotation.x += 0.03 * threeSpeedMultiplier;
             }
         }
 
@@ -2100,9 +2113,9 @@
                 const bit = isLocked ? ((hash >> line) & 1) : (Math.random() > 0.5 ? 1 : 0);
                 const colorCls = isLocked ? 'bg-sky-300 shadow-glow-cyan' : 'bg-indigo-400/35';
                 if (bit === 1) {
-                    html += `<div class="w-16 h-1.5 rounded-full ${colorCls} transition-all"></div>`;
+                    html += `<div class="w-16 h-1.5 rounded-full ${colorCls} transition-all duration-500"></div>`;
                 } else {
-                    html += `<div class="w-16 flex justify-between"><span class="w-7 h-1.5 rounded-full ${colorCls}"></span><span class="w-7 h-1.5 rounded-full ${colorCls}"></span></div>`;
+                    html += `<div class="w-16 flex justify-between"><span class="w-7 h-1.5 rounded-full ${colorCls} transition-all duration-500"></span><span class="w-7 h-1.5 rounded-full ${colorCls} transition-all duration-500"></span></div>`;
                 }
             }
             box.innerHTML = html;
@@ -2120,16 +2133,16 @@
 
             const delta = dx + dy + dz;
             const now = Date.now();
-            if (delta > 11 && (now - lastShakeTs) > 65) {
+            if (delta > 11 && (now - lastShakeTs) > 85) {
                 lastShakeTs = now;
                 hapticImpact('medium');
                 const sphere = document.getElementById('entropy-sphere-visual');
                 if (sphere) {
                     sphere.classList.add('core-shaking');
                     clearTimeout(sphere._shakeTimer);
-                    sphere._shakeTimer = setTimeout(() => sphere.classList.remove('core-shaking'), 220);
+                    sphere._shakeTimer = setTimeout(() => sphere.classList.remove('core-shaking'), 340);
                 }
-                const gain = Math.min(18, Math.max(6, delta * 0.55));
+                const gain = Math.min(13, Math.max(4.5, delta * 0.4));
                 harvestPhysicalEntropy(
                     currentLang === 'RU' ? '📳 ВСТРЯСКА (XYZ)' : '📳 SHAKE (XYZ)',
                     delta * 100,
@@ -2142,6 +2155,7 @@
         function attachEntropySensors() {
             entropyPool = [];
             entropyBitsAccumulated = 0;
+            threeSpeedMultiplier = 1.0;
             lastEntropySource = currentLang === 'RU' ? 'ОЖИДАНИЕ ИМПУЛЬСА' : 'AWAITING IMPULSE';
             lastTouchPos = null;
             updateEntropyVisuals();
@@ -2156,7 +2170,7 @@
                     const locked = Math.floor((entropyProgress / 100) * 6);
                     renderLiveHexStabilizer(locked);
                 }
-            }, 130);
+            }, 220);
         }
 
         function cleanupEntropySensors() {
@@ -2181,19 +2195,19 @@
             if (ritualActive || currentScreen !== 3) return;
             ritualActive = true;
             hapticImpact('light');
-            harvestPhysicalEntropy(currentLang === 'RU' ? '👆 КАСАНИЕ + ТАЙМИНГ' : '👆 TOUCH + TIMING', e?.clientX || 17, e?.clientY || 31, 6);
+            harvestPhysicalEntropy(currentLang === 'RU' ? '👆 КАСАНИЕ + ТАЙМИНГ' : '👆 TOUCH + TIMING', e?.clientX || 17, e?.clientY || 31, 4.2);
 
             let tick = 0;
             holdInterval = setInterval(() => {
                 tick++;
-                if (tick % 5 === 0) hapticImpact('light');
+                if (tick % 6 === 0) hapticImpact('light');
                 harvestPhysicalEntropy(
                     currentLang === 'RU' ? '⚡ УДЕРЖАНИЕ ПОЛЯ' : '⚡ FIELD HOLD',
                     tick * 13,
                     performance.now(),
-                    3.6
+                    2.6
                 );
-            }, 42);
+            }, 60);
         }
 
         function stopHoldEntropy(e) {
@@ -2223,7 +2237,7 @@
                         currentLang === 'RU' ? '🌀 РОСЧЕРК (XY)' : '🌀 SWIPE (XY)',
                         t.clientX,
                         t.clientY,
-                        Math.min(5, dist * 0.14)
+                        Math.min(3.5, dist * 0.1)
                     );
                 }
             }
@@ -2322,7 +2336,7 @@
                 const cleanTitle = dict.heroStages[i].replace(/^\d+\.\s*/, '');
                 return `
                     <button type="button" onclick="selectLegendSector(${i}, true)"
-                            class="p-2 rounded-xl border text-left flex items-center space-x-2 transition-all cursor-pointer ${isSel ? 'bg-gradient-to-r from-sky-400/20 to-violet-500/25 border-sky-400 text-white shadow-glow-cyan' : 'bg-cyber-bg/80 border-indigo-400/20 text-gray-300 hover:border-indigo-400/50'}">
+                            class="p-2 rounded-xl border text-left flex items-center space-x-2 transition-all duration-300 cursor-pointer ${isSel ? 'bg-gradient-to-r from-sky-400/20 to-violet-500/25 border-sky-400 text-white shadow-glow-cyan' : 'bg-cyber-bg/80 border-indigo-400/20 text-gray-300 hover:border-indigo-400/50'}">
                         <span class="text-base shrink-0">${p.icon}</span>
                         <div class="min-w-0">
                             <span class="block text-[9px] font-orbitron ${isSel ? 'text-sky-300' : 'text-gray-400'}">${p.num}</span>
@@ -2530,8 +2544,8 @@
             heroData.nlpVector = analyzeQuestionSentiment(val, moodObj.id, heroData.vectorIndex);
 
             if (hypercubeGroup && val.length > 0) {
-                hypercubeGroup.rotation.y += 0.08;
-                hypercubeGroup.rotation.x += 0.04;
+                hypercubeGroup.rotation.y += 0.04;
+                hypercubeGroup.rotation.x += 0.02;
             }
         }
 
@@ -2988,6 +3002,8 @@
             document.getElementById('s3-prompt-instruction').innerText = dict.s3Prompt;
             document.getElementById('entropy-sphere-cta').innerText = dict.s3SphereCta;
             document.getElementById('s3-prog-label').innerText = dict.s3ProgLabel;
+            const flashCap = document.querySelector('#quantum-flash-caption span');
+            if (flashCap) flashCap.innerText = dict.s3FlashCaption;
 
             // Screen 4
             document.getElementById('s4-title').innerText = dict.s4Title;
@@ -3056,7 +3072,7 @@
             const archs = I18N[currentLang].archetypes;
             container.innerHTML = archs.map((label, idx) => `
                 <button type="button" onclick="selectArchetype(${idx})"
-                        class="px-2.5 py-1 rounded-lg text-[11px] font-orbitron border transition-all ${idx === heroData.archetypeIndex ? 'bg-indigo-500/25 border-sky-400 text-sky-300 font-bold' : 'bg-cyber-bg/70 border-indigo-400/15 text-gray-400 hover:text-white'}">
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-orbitron border transition-all duration-300 ${idx === heroData.archetypeIndex ? 'bg-indigo-500/25 border-sky-400 text-sky-300 font-bold' : 'bg-cyber-bg/70 border-indigo-400/15 text-gray-400 hover:text-white'}">
                     ${label}
                 </button>
             `).join('');
@@ -3129,7 +3145,8 @@
             const mood = I18N[currentLang].moods[heroData.moodIndex];
             heroData.nlpVector = analyzeQuestionSentiment(heroData.prompt, mood.id, heroData.vectorIndex);
 
-            const pulseSpeed = mood.id === 'tension' ? '1.1s' : (mood.id === 'tired' ? '3.4s' : '2.2s');
+            // Slow, meditative breathing pulse on Screen 3 (4.2s - 6.5s)
+            const pulseSpeed = mood.id === 'tension' ? '3.8s' : (mood.id === 'tired' ? '6.4s' : '4.8s');
             document.documentElement.style.setProperty('--pulse-speed', pulseSpeed);
 
             entropyProgress = 0;
@@ -3143,19 +3160,30 @@
             document.getElementById('ritual-progress-bar').style.width = `${pct}%`;
         }
 
-        function triggerQuantumCollapseFlash() {
+        // EXTENDED, CONTEMPLATIVE QUANTUM FLASH (5X LONGER: ~3.2 SECONDS TOTAL)
+        function triggerQuantumCollapseFlash(onPeakCallback) {
             const flash = document.getElementById('quantum-flash-overlay');
-            if (!flash) return;
+            const caption = document.getElementById('quantum-flash-caption');
+            if (!flash) {
+                if (onPeakCallback) onPeakCallback();
+                return;
+            }
             flash.classList.add('flash-burst');
+            if (caption) {
+                setTimeout(() => caption.classList.remove('opacity-0'), 280);
+            }
+
+            // Hold in luminous stillness at peak (1150ms), swap screen underneath, then dissolve over 2.6s
             setTimeout(() => {
+                if (onPeakCallback) onPeakCallback();
+                if (caption) caption.classList.add('opacity-0');
                 flash.classList.remove('flash-burst');
-            }, 130);
+            }, 1150);
         }
 
         // ==================== BIFURCATION COLLAPSE & STATE SELECTION ====================
         function onEntropyComplete() {
             hapticNotify('success');
-            triggerQuantumCollapseFlash();
 
             const proSt = getProState();
             const isDeepUnlockedForThisRun = proSt.isPro || proSt.usedFree < FREE_DEEP_LIMIT;
@@ -3224,11 +3252,11 @@
             });
 
             deepNarrativeOpen = false;
-            setTimeout(() => {
+            triggerQuantumCollapseFlash(() => {
                 showScreen(4);
                 renderScreen4Mutation();
                 trigger3DCameraZoomAndLaser();
-            }, 280);
+            });
         }
 
         function renderScreen4Mutation() {
@@ -3532,7 +3560,7 @@
             ctx.fillText(code.slice(0, 20), w / 2, h - 42);
         }
 
-        // ==================== THREE.JS 64-NODE HYPERCUBE ====================
+        // ==================== THREE.JS 64-NODE HYPERCUBE (SLOW PRESENCE RHYTHM) ====================
         let scene, camera, renderer;
         let hypercubeGroup, heroOrbitalRing, laserBeam;
 
@@ -3555,18 +3583,18 @@
             hypercubeGroup = new THREE.Group();
             const outerGeo = new THREE.BoxGeometry(5.5, 5.5, 5.5);
             const outerEdges = new THREE.EdgesGeometry(outerGeo);
-            const outerMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55 });
+            const outerMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
             hypercubeGroup.add(new THREE.LineSegments(outerEdges, outerMat));
 
             const innerGeo = new THREE.BoxGeometry(2.5, 2.5, 2.5);
             const innerEdges = new THREE.EdgesGeometry(innerGeo);
-            const innerMat = new THREE.LineBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.65 });
+            const innerMat = new THREE.LineBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.55 });
             hypercubeGroup.add(new THREE.LineSegments(innerEdges, innerMat));
             scene.add(hypercubeGroup);
 
             heroOrbitalRing = new THREE.Group();
             const ringGeo = new THREE.RingGeometry(9.2, 9.4, 64);
-            const ringMat = new THREE.MeshBasicMaterial({ color: 0x6366f1, side: THREE.DoubleSide, transparent: true, opacity: 0.22 });
+            const ringMat = new THREE.MeshBasicMaterial({ color: 0x6366f1, side: THREE.DoubleSide, transparent: true, opacity: 0.2 });
             heroOrbitalRing.add(new THREE.Mesh(ringGeo, ringMat));
 
             for (let i = 0; i < 12; i++) {
@@ -3594,13 +3622,13 @@
             laserBeam.material.opacity = 1;
             let op = 1;
             const flash = setInterval(() => {
-                op -= 0.05;
+                op -= 0.025;
                 laserBeam.material.opacity = op;
                 if (op <= 0) {
                     laserBeam.material.opacity = 0;
                     clearInterval(flash);
                 }
-            }, 30);
+            }, 45);
         }
 
         function onWindowResize() {
@@ -3613,11 +3641,11 @@
             requestAnimationFrame(animate3D);
             if (document.hidden) return;
             if (hypercubeGroup) {
-                hypercubeGroup.rotation.x += 0.004;
-                hypercubeGroup.rotation.y += 0.007;
+                hypercubeGroup.rotation.x += 0.0018 * threeSpeedMultiplier;
+                hypercubeGroup.rotation.y += 0.0032 * threeSpeedMultiplier;
             }
             if (heroOrbitalRing) {
-                heroOrbitalRing.rotation.z -= 0.0015;
+                heroOrbitalRing.rotation.z -= 0.0007 * threeSpeedMultiplier;
             }
             renderer.render(scene, camera);
         }
@@ -3634,6 +3662,7 @@
             closeHeroLegendModal();
             closeShareStudio();
             entropyProgress = 0;
+            threeSpeedMultiplier = 1.0;
             deepNarrativeOpen = false;
             document.getElementById('custom-prompt').value = "";
             heroData.prompt = "";
