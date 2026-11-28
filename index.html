@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Destiny OS v1.2.0 — Telegram Mini App</title>
+    <title>Destiny OS v1.3.0 — Telegram Mini App</title>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Tailwind CSS -->
@@ -79,7 +79,7 @@
             border-radius: 3px;
         }
         .glass-panel {
-            background: rgba(11, 14, 30, 0.86);
+            background: rgba(11, 14, 30, 0.84);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(99, 102, 241, 0.25);
@@ -190,7 +190,7 @@
         </div>
     </div>
 
-    <!-- BACKGROUND 3D CANVAS -->
+    <!-- BACKGROUND 3D SACRED GEOMETRY CANVAS -->
     <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none"></div>
 
     <!-- FIXED TOP NAVBAR -->
@@ -201,14 +201,20 @@
                 DESTINY OS
             </h1>
             <span id="app-revision-badge" class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-sky-400/10 text-sky-300 border border-sky-400/30 font-orbitron font-bold shrink-0">
-                v1.2.0
+                v1.3.0
             </span>
-            <span id="step-indicator" class="hidden xs:inline-block text-[9px] px-1.5 py-0.5 rounded bg-indigo-950/70 text-indigo-200 border border-indigo-400/25 font-orbitron shrink-0">
+            <span id="step-indicator" class="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded bg-indigo-950/70 text-indigo-200 border border-indigo-400/25 font-orbitron shrink-0">
                 64
             </span>
         </div>
 
         <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+            <!-- 3D SACRED GEOMETRY SWITCHER (64-NODES MATRIX <-> ICOSAHEDRAL SPHERE) -->
+            <button onclick="toggleThreeGeometryMode()" id="nav-geom-btn" title="Переключить 3D-матрицу фона" class="px-2 py-1 text-[10px] font-orbitron font-bold rounded-lg bg-sky-500/15 text-sky-200 border border-sky-400/35 hover:bg-sky-500/25 transition-all flex items-center space-x-1 cursor-pointer">
+                <span id="nav-geom-icon">🧬</span>
+                <span id="nav-geom-label">64</span>
+            </button>
+
             <!-- FREE TRIAL / PRO BADGE -->
             <button onclick="openPremiumModal()" id="nav-pro-btn" class="px-2 py-1 text-[10px] font-orbitron font-bold rounded-lg bg-violet-500/20 text-violet-200 border border-violet-400/40 hover:bg-violet-500/30 transition-all flex items-center space-x-1">
                 <span>✦</span>
@@ -842,7 +848,7 @@
 
             <div class="text-center space-y-2 pt-1">
                 <span class="inline-block text-[10px] font-orbitron uppercase tracking-widest px-3 py-1 rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/40">
-                    ✦ DESTINY OS v1.2.0 • ГЛУБОКАЯ НАВИГАЦИЯ
+                    ✦ DESTINY OS v1.3.0 • ГЛУБОКАЯ НАВИГАЦИЯ
                 </span>
                 <h3 class="font-orbitron text-xl font-black text-white">
                     Расширенный Режим и Поддержка Автора
@@ -1047,9 +1053,10 @@
 
     <!-- JAVASCRIPT LOGIC & ENGINE -->
     <script>
-        const APP_VERSION = 'v1.2.0';
+        const APP_VERSION = 'v1.3.0';
         const JOURNAL_STORAGE_KEY = 'destiny_os_user_journal_v2';
         const PRO_STORAGE_KEY = 'destiny_os_pro_state_v1';
+        const GEOM_STORAGE_KEY = 'destiny_os_three_geom_v1';
         const FREE_DEEP_LIMIT = 5;
 
         // ==================== FULL 64 HEXAGRAMS DATABASE ====================
@@ -1658,6 +1665,172 @@
             nlpVector: "flow"
         };
 
+        // ==================== HAPTICS & TELEGRAM BACK BUTTON ====================
+        function hapticImpact(style = 'light') {
+            try { tg?.HapticFeedback?.impactOccurred(style); } catch (_) {}
+        }
+
+        function hapticNotify(type = 'success') {
+            try { tg?.HapticFeedback?.notificationOccurred(type); } catch (_) {}
+        }
+
+        function isModalOpen(id) {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+        }
+
+        function syncTelegramBackButton(screenIdx) {
+            if (!tg?.BackButton) return;
+            const anyModal = isModalOpen('phase-detail-modal') ||
+                             isModalOpen('hex-modal') ||
+                             isModalOpen('share-studio-modal') ||
+                             isModalOpen('hero-legend-modal') ||
+                             isModalOpen('iching-atlas-modal') ||
+                             isModalOpen('premium-modal') ||
+                             isModalOpen('card-modal') ||
+                             isModalOpen('journal-modal');
+
+            if (anyModal || screenIdx > 0) {
+                tg.BackButton.show();
+            } else {
+                tg.BackButton.hide();
+            }
+        }
+
+        function handleGlobalBack() {
+            if (isModalOpen('phase-detail-modal')) { closePhaseDetailModal(); return; }
+            if (isModalOpen('hex-modal')) { closeHexagramModal(); return; }
+            if (isModalOpen('share-studio-modal')) { closeShareStudio(); return; }
+            if (isModalOpen('hero-legend-modal')) { closeHeroLegendModal(); return; }
+            if (isModalOpen('iching-atlas-modal')) { closeIChingAtlas(); return; }
+            if (isModalOpen('premium-modal')) { closePremiumModal(); return; }
+            if (isModalOpen('card-modal')) { closeCardModal(); return; }
+            if (isModalOpen('journal-modal')) { closeJournalModal(); return; }
+
+            if (currentScreen > 0) {
+                if (currentScreen === 3) cleanupEntropySensors();
+                showScreen(currentScreen - 1);
+            }
+        }
+
+        // ==================== STORAGE: JOURNAL & PRO ====================
+        function loadJournal() {
+            try {
+                const raw = localStorage.getItem(JOURNAL_STORAGE_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveJournalEntry(entry) {
+            try {
+                const list = loadJournal();
+                list.unshift(entry);
+                if (list.length > 60) list.length = 60;
+                localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(list));
+                updateJournalCounterBadge();
+            } catch (_) {}
+        }
+
+        function updateJournalCounterBadge() {
+            const count = loadJournal().length;
+            const badge = document.getElementById('nav-log-count');
+            if (badge) badge.innerText = String(count);
+
+            const retBar = document.getElementById('s0-returning-bar');
+            const retTxt = document.getElementById('s0-returning-text');
+            if (retBar && retTxt) {
+                if (count > 0) {
+                    retBar.classList.remove('hidden');
+                    retTxt.innerText = I18N[currentLang].s0ReturningText.replace('{count}', count);
+                } else {
+                    retBar.classList.add('hidden');
+                }
+            }
+        }
+
+        function loadProState() {
+            try {
+                const raw = localStorage.getItem(PRO_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        isPro: Boolean(parsed.isPro),
+                        usedCount: Number(parsed.usedCount) || 0
+                    };
+                }
+            } catch (_) {}
+            return { isPro: false, usedCount: 0 };
+        }
+
+        function saveProState(state) {
+            try {
+                localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify(state));
+            } catch (_) {}
+            updateProStatusUI();
+        }
+
+        function updateProStatusUI() {
+            const st = loadProState();
+            const isRu = currentLang === 'RU';
+            const remaining = Math.max(0, FREE_DEEP_LIMIT - st.usedCount);
+            const navLbl = document.getElementById('nav-pro-label');
+            const s4Badge = document.getElementById('s4-depth-badge');
+            const modalSt = document.getElementById('pro-modal-status');
+
+            if (st.isPro) {
+                if (navLbl) navLbl.innerText = 'PRO';
+                if (s4Badge) s4Badge.innerText = isRu ? '✦ PRO • БЕЗЛИМИТ' : '✦ PRO • UNLIMITED';
+                if (modalSt) modalSt.innerText = isRu ? 'Статус: Полный доступ активен' : 'Status: Full Access Active';
+            } else {
+                if (navLbl) navLbl.innerText = `${remaining}/${FREE_DEEP_LIMIT}`;
+                if (s4Badge) s4Badge.innerText = isRu ? `✦ ${remaining}/${FREE_DEEP_LIMIT} БЕСПЛАТНО` : `✦ ${remaining}/${FREE_DEEP_LIMIT} FREE`;
+                if (modalSt) modalSt.innerText = isRu
+                    ? `Доступно бесплатных глубоких разборов: ${remaining} из ${FREE_DEEP_LIMIT}`
+                    : `Free deep breakdowns remaining: ${remaining} of ${FREE_DEEP_LIMIT}`;
+            }
+        }
+
+        function openPremiumModal() {
+            hapticImpact('light');
+            updateProStatusUI();
+            const m = document.getElementById('premium-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closePremiumModal() {
+            hapticImpact('light');
+            const m = document.getElementById('premium-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function activateSymbolicPro() {
+            hapticNotify('success');
+            const st = loadProState();
+            st.isPro = true;
+            saveProState(st);
+            if (tg) {
+                try {
+                    tg.sendData(JSON.stringify({
+                        event: "destiny_pro_support_intent",
+                        app_version: APP_VERSION,
+                        tg_user_id: heroData.tgId,
+                        ts: Date.now()
+                    }));
+                } catch (_) {}
+            }
+            closePremiumModal();
+            if (currentScreen === 4 && activeOutcome) {
+                renderScreen4Mutation();
+            }
+        }
+
         // ==================== SHARE STUDIO: MOMENT SNAPSHOT & HERO CHRONICLE ARC ====================
         function openShareStudio(mode = 'moment') {
             hapticImpact('medium');
@@ -2008,7 +2181,7 @@
                     const mood = dict.moods[heroData.moodIndex];
                     const phNum = HERO_CLOCK_PHASES[heroData.stageIndex]?.num || "05";
                     const bigDataPayload = {
-                        event: "destiny_bifurcation_v12",
+                        event: "destiny_bifurcation_v13",
                         app_version: APP_VERSION,
                         ts: Date.now(),
                         tg_user_id: heroData.tgId,
@@ -2039,7 +2212,6 @@
         let entropyPool = [];
         let entropyBitsAccumulated = 0;
         let lastEntropySource = "";
-        let ritualActive = false;
         let holdInterval = null;
         let shakeListenerAttached = false;
         let lastShakeAccel = { x: 0, y: 0, z: 0 };
@@ -2066,7 +2238,7 @@
             lastEntropySource = sourceTag;
             entropyProgress = Math.min(100, entropyProgress + progressDelta);
 
-            // As entropy accumulates, gradually slow the 3D hypercube from speed into calm presence
+            // Gradually decelerate 3D sacred geometry from speed into calm presence
             threeSpeedMultiplier = Math.max(0.22, 1 - (entropyProgress / 100) * 0.78);
 
             updateEntropyVisuals();
@@ -2097,9 +2269,9 @@
             const lockedLinesCount = Math.floor((entropyProgress / 100) * 6);
             renderLiveHexStabilizer(lockedLinesCount);
 
-            if (hypercubeGroup) {
-                hypercubeGroup.rotation.y += 0.045 * threeSpeedMultiplier;
-                hypercubeGroup.rotation.x += 0.03 * threeSpeedMultiplier;
+            if (activeSacredGroup) {
+                activeSacredGroup.rotation.y += 0.042 * threeSpeedMultiplier;
+                activeSacredGroup.rotation.x += 0.028 * threeSpeedMultiplier;
             }
         }
 
@@ -2152,1288 +2324,470 @@
             }
         }
 
-        function attachEntropySensors() {
+        function setupEntropyRitual() {
+            cleanupEntropySensors();
+            entropyProgress = 0;
             entropyPool = [];
             entropyBitsAccumulated = 0;
+            lastEntropySource = "";
             threeSpeedMultiplier = 1.0;
-            lastEntropySource = currentLang === 'RU' ? 'ОЖИДАНИЕ ИМПУЛЬСА' : 'AWAITING IMPULSE';
-            lastTouchPos = null;
-            updateEntropyVisuals();
 
-            if (!shakeListenerAttached && typeof window.DeviceMotionEvent !== 'undefined') {
+            updateEntropyBar(0);
+            const isRu = currentLang === 'RU';
+            const bitsEl = document.getElementById('entropy-bits-badge');
+            const srcEl = document.getElementById('entropy-source-badge');
+            if (bitsEl) bitsEl.innerText = isRu ? '0 БИТ ЭНТРОПИИ' : '0 BITS ENTROPY';
+            if (srcEl) srcEl.innerText = isRu ? 'ОЖИДАНИЕ ИМПУЛЬСА' : 'AWAITING IMPULSE';
+            renderLiveHexStabilizer(0);
+
+            if (typeof window.DeviceMotionEvent !== 'undefined') {
                 window.addEventListener('devicemotion', handleDeviceMotion);
                 shakeListenerAttached = true;
             }
-            if (hexFlickerInterval) clearInterval(hexFlickerInterval);
+
             hexFlickerInterval = setInterval(() => {
                 if (currentScreen === 3 && entropyProgress < 100) {
-                    const locked = Math.floor((entropyProgress / 100) * 6);
-                    renderLiveHexStabilizer(locked);
+                    renderLiveHexStabilizer(Math.floor((entropyProgress / 100) * 6));
                 }
             }, 220);
         }
 
         function cleanupEntropySensors() {
-            ritualActive = false;
             if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
             if (hexFlickerInterval) { clearInterval(hexFlickerInterval); hexFlickerInterval = null; }
             if (shakeListenerAttached) {
                 window.removeEventListener('devicemotion', handleDeviceMotion);
                 shakeListenerAttached = false;
             }
+            const sphere = document.getElementById('entropy-sphere-visual');
+            if (sphere) {
+                sphere.style.transform = '';
+                sphere.classList.remove('core-shaking');
+            }
         }
 
         function requestMotionPermissionIfNeeded() {
             if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-                DeviceMotionEvent.requestPermission().catch(() => {});
+                DeviceMotionEvent.requestPermission().then(res => {
+                    if (res === 'granted' && !shakeListenerAttached) {
+                        window.addEventListener('devicemotion', handleDeviceMotion);
+                        shakeListenerAttached = true;
+                    }
+                }).catch(() => {});
             }
         }
 
         function startHoldEntropy(e) {
-            if (e) e.preventDefault();
+            if (currentScreen !== 3 || entropyProgress >= 100) return;
             requestMotionPermissionIfNeeded();
-            if (ritualActive || currentScreen !== 3) return;
-            ritualActive = true;
             hapticImpact('light');
-            harvestPhysicalEntropy(currentLang === 'RU' ? '👆 КАСАНИЕ + ТАЙМИНГ' : '👆 TOUCH + TIMING', e?.clientX || 17, e?.clientY || 31, 4.2);
+            const sphere = document.getElementById('entropy-sphere-visual');
+            if (sphere) sphere.style.transform = 'scale(1.1)';
 
-            let tick = 0;
+            harvestPhysicalEntropy(
+                currentLang === 'RU' ? '👆 ИМПУЛЬС КАСАНИЯ' : '👆 TOUCH PULSE',
+                e?.clientX || 120,
+                e?.clientY || 240,
+                5.5
+            );
+
+            if (holdInterval) clearInterval(holdInterval);
             holdInterval = setInterval(() => {
-                tick++;
-                if (tick % 6 === 0) hapticImpact('light');
-                harvestPhysicalEntropy(
-                    currentLang === 'RU' ? '⚡ УДЕРЖАНИЕ ПОЛЯ' : '⚡ FIELD HOLD',
-                    tick * 13,
-                    performance.now(),
-                    2.6
-                );
-            }, 60);
+                if (entropyProgress < 100 && currentScreen === 3) {
+                    hapticImpact('light');
+                    harvestPhysicalEntropy(
+                        currentLang === 'RU' ? '🌊 УДЕРЖАНИЕ ПОЛЯ' : '🌊 FIELD HOLD',
+                        performance.now(),
+                        entropyBitsAccumulated,
+                        3.4
+                    );
+                } else {
+                    stopHoldEntropy();
+                }
+            }, 95);
         }
 
-        function stopHoldEntropy(e) {
-            if (e) e.preventDefault();
-            if (!ritualActive) return;
-            ritualActive = false;
+        function stopHoldEntropy() {
             if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+            const sphere = document.getElementById('entropy-sphere-visual');
+            if (sphere) sphere.style.transform = '';
         }
 
         function onCoreTouchStart(e) {
-            e.preventDefault();
-            requestMotionPermissionIfNeeded();
-            const t = e.touches[0];
+            if (e.cancelable) e.preventDefault();
+            const t = e.touches?.[0];
             if (t) lastTouchPos = { x: t.clientX, y: t.clientY };
-            startHoldEntropy(e);
+            startHoldEntropy(t);
         }
 
         function onCoreTouchMove(e) {
-            e.preventDefault();
             if (currentScreen !== 3 || entropyProgress >= 100) return;
-            const t = e.touches[0];
+            const t = e.touches?.[0];
             if (!t) return;
             if (lastTouchPos) {
                 const dist = Math.hypot(t.clientX - lastTouchPos.x, t.clientY - lastTouchPos.y);
                 if (dist > 6) {
                     harvestPhysicalEntropy(
-                        currentLang === 'RU' ? '🌀 РОСЧЕРК (XY)' : '🌀 SWIPE (XY)',
+                        currentLang === 'RU' ? '✨ ТРАЕКТОРИЯ РОСЧЕРКА' : '✨ SWIPE VECTOR',
                         t.clientX,
                         t.clientY,
-                        Math.min(3.5, dist * 0.1)
+                        Math.min(4.2, dist * 0.14)
                     );
                 }
             }
             lastTouchPos = { x: t.clientX, y: t.clientY };
         }
 
-        function onCoreTouchEnd(e) {
+        function onCoreTouchEnd() {
             lastTouchPos = null;
-            stopHoldEntropy(e);
-        }
-
-        // ==================== PROGRESSIVE DISCLOSURE TOGGLES ====================
-        function toggleRoleDrawer() {
-            hapticImpact('selection');
-            roleDrawerOpen = !roleDrawerOpen;
-            const drawer = document.getElementById('s1-role-drawer');
-            const chev = document.getElementById('s1-role-chevron');
-            if (drawer) drawer.classList.toggle('hidden', !roleDrawerOpen);
-            if (chev) chev.innerText = roleDrawerOpen ? '▲' : '▼';
-        }
-
-        function toggleDeepNarrative() {
-            hapticImpact('selection');
-            deepNarrativeOpen = !deepNarrativeOpen;
-            const proSt = getProState();
-            const showExtended = proSt.isPro || (activeOutcome && activeOutcome.deepUnlocked);
-            const unlockedBox = document.getElementById('s4-deep-unlocked');
-            const lockedBox = document.getElementById('s4-deep-locked');
-            const chev = document.getElementById('s4-deep-toggle-chevron');
-
-            if (showExtended) {
-                unlockedBox.classList.toggle('hidden', !deepNarrativeOpen);
-                lockedBox.classList.add('hidden');
-            } else {
-                lockedBox.classList.toggle('hidden', !deepNarrativeOpen);
-                unlockedBox.classList.add('hidden');
-            }
-            if (chev) chev.innerText = deepNarrativeOpen ? '▲' : '▼';
-        }
-
-        // ==================== HERO'S JOURNEY LEGEND MODAL ====================
-        function openHeroLegendModal() {
-            hapticImpact('medium');
-            legendSelectedPhaseIdx = heroData.stageIndex ?? 0;
-            renderHeroLegendModal();
-            const modal = document.getElementById('hero-legend-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function closeHeroLegendModal() {
-            hapticImpact('light');
-            const modal = document.getElementById('hero-legend-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function selectLegendSector(idx, openDetailPopup = false) {
-            const safeIdx = ((idx % 12) + 12) % 12;
-            hapticImpact('selection');
-            legendSelectedPhaseIdx = safeIdx;
-            renderHeroLegendModal();
-            if (openDetailPopup) {
-                openPhaseDetailModal(safeIdx);
-            }
-        }
-
-        function renderHeroLegendModal() {
-            const isRu = currentLang === 'RU';
-            const dict = I18N[currentLang];
-            const phaseObj = HERO_CLOCK_PHASES[legendSelectedPhaseIdx];
-            const stageTitle = dict.heroStages[legendSelectedPhaseIdx];
-
-            document.getElementById('hl-badge').innerText = dict.hlBadge;
-            document.getElementById('hl-title').innerText = dict.hlTitle;
-            document.getElementById('hl-top-prompt').innerText = dict.hlTopPrompt;
-            document.getElementById('hl-sector-open-btn').innerText = dict.hlOpenSectorBtn;
-            document.getElementById('hl-essay-title').innerText = dict.hlEssayTitle;
-            document.getElementById('hl-essay-p1').innerHTML = dict.hlEssayP1;
-            document.getElementById('hl-essay-p2').innerHTML = dict.hlEssayP2;
-
-            document.getElementById('hl-wheel-container').innerHTML = buildHeroClockSVG(legendSelectedPhaseIdx, new Set(), 'legend');
-
-            document.getElementById('hl-sector-badge').innerText = isRu
-                ? `СЕКТОР ${phaseObj.num} / 12 • ${phaseObj.zoneRu.toUpperCase()}`
-                : `SECTOR ${phaseObj.num} / 12 • ${phaseObj.zoneEn.toUpperCase()}`;
-            document.getElementById('hl-sector-title').innerText = `${phaseObj.icon} ${stageTitle}`;
-            document.getElementById('hl-sector-archetype').innerText = isRu ? phaseObj.archRu : phaseObj.archEn;
-            document.getElementById('hl-sector-desc').innerText = isRu ? phaseObj.descRu : phaseObj.descEn;
-
-            const grid = document.getElementById('hl-mini-stages-grid');
-            grid.innerHTML = HERO_CLOCK_PHASES.map((p, i) => {
-                const isSel = i === legendSelectedPhaseIdx;
-                const cleanTitle = dict.heroStages[i].replace(/^\d+\.\s*/, '');
-                return `
-                    <button type="button" onclick="selectLegendSector(${i}, true)"
-                            class="p-2 rounded-xl border text-left flex items-center space-x-2 transition-all duration-300 cursor-pointer ${isSel ? 'bg-gradient-to-r from-sky-400/20 to-violet-500/25 border-sky-400 text-white shadow-glow-cyan' : 'bg-cyber-bg/80 border-indigo-400/20 text-gray-300 hover:border-indigo-400/50'}">
-                        <span class="text-base shrink-0">${p.icon}</span>
-                        <div class="min-w-0">
-                            <span class="block text-[9px] font-orbitron ${isSel ? 'text-sky-300' : 'text-gray-400'}">${p.num}</span>
-                            <span class="block text-[11px] font-semibold truncate">${cleanTitle}</span>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-        }
-
-        // ==================== PHASE DETAIL POPOVER MODAL ====================
-        function openPhaseDetailModal(idx) {
-            const safeIdx = ((idx % 12) + 12) % 12;
-            hapticImpact('medium');
-            const isRu = currentLang === 'RU';
-            const phaseObj = HERO_CLOCK_PHASES[safeIdx];
-            const stageTitle = I18N[currentLang].heroStages[safeIdx];
-
-            document.getElementById('phase-modal-back-label').innerText = isRu ? 'Назад' : 'Back';
-            document.getElementById('phase-modal-badge').innerText = isRu
-                ? `ФАЗА ${phaseObj.num} / 12 • ${phaseObj.zoneRu.toUpperCase()}`
-                : `PHASE ${phaseObj.num} / 12 • ${phaseObj.zoneEn.toUpperCase()}`;
-            document.getElementById('phase-modal-title').innerText = `${phaseObj.icon} ${stageTitle}`;
-            document.getElementById('phase-modal-archetype').innerText = isRu ? phaseObj.archRu : phaseObj.archEn;
-            document.getElementById('phase-modal-deep').innerText = isRu ? phaseObj.deepRu : phaseObj.deepEn;
-            document.getElementById('phase-modal-shadow').innerText = isRu ? phaseObj.shadowRu : phaseObj.shadowEn;
-            document.getElementById('phase-modal-key').innerText = isRu ? phaseObj.keyRu : phaseObj.keyEn;
-
-            const modal = document.getElementById('phase-detail-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function closePhaseDetailModal() {
-            hapticImpact('light');
-            const modal = document.getElementById('phase-detail-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        // ==================== PRO / FREE TRIAL STATE ====================
-        function getProState() {
-            try {
-                const raw = localStorage.getItem(PRO_STORAGE_KEY);
-                if (raw) return JSON.parse(raw);
-            } catch (_) {}
-            return { isPro: false, usedFree: 0 };
-        }
-
-        function saveProState(state) {
-            try {
-                localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify(state));
-            } catch (_) {}
-            updateProUI();
-        }
-
-        function updateProUI() {
-            const st = getProState();
-            const isRu = currentLang === 'RU';
-            const navLabel = document.getElementById('nav-pro-label');
-            const s4Badge = document.getElementById('s4-depth-badge');
-            const modalStatus = document.getElementById('pro-modal-status');
-            const actBtn = document.getElementById('pro-activate-btn');
-
-            if (st.isPro) {
-                if (navLabel) navLabel.innerText = 'PRO ∞';
-                if (s4Badge) s4Badge.innerText = isRu ? '✦ PRO АКТИВЕН' : '✦ PRO ACTIVE';
-                if (modalStatus) modalStatus.innerText = isRu ? 'Статус: Расширенный доступ активирован навсегда' : 'Status: Unlimited Extended Access Active';
-                if (actBtn) actBtn.innerText = isRu ? '✅ РАСШИРЕННЫЙ ДОСТУП УЖЕ АКТИВЕН' : '✅ EXTENDED ACCESS ACTIVE';
-            } else {
-                const rem = Math.max(0, FREE_DEEP_LIMIT - st.usedFree);
-                if (navLabel) navLabel.innerText = `${rem}/${FREE_DEEP_LIMIT}`;
-                if (s4Badge) s4Badge.innerText = isRu ? `✦ ${rem}/${FREE_DEEP_LIMIT} БЕСПЛАТНО` : `✦ ${rem}/${FREE_DEEP_LIMIT} FREE`;
-                if (modalStatus) modalStatus.innerText = isRu
-                    ? `Доступно бесплатных 4x-разборов: ${rem} из ${FREE_DEEP_LIMIT}`
-                    : `Free 4x deep readings remaining: ${rem} of ${FREE_DEEP_LIMIT}`;
-            }
-        }
-
-        function openPremiumModal() {
-            hapticImpact('medium');
-            updateProUI();
-            const modal = document.getElementById('premium-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function closePremiumModal() {
-            hapticImpact('light');
-            const modal = document.getElementById('premium-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function activateSymbolicPro() {
-            hapticNotify('success');
-            const st = getProState();
-            st.isPro = true;
-            saveProState(st);
-            if (currentScreen === 4 && activeOutcome) {
-                renderScreen4Mutation();
-            }
-            closePremiumModal();
-        }
-
-        function getZenDeck() {
-            if (Array.isArray(window.OSHO_ZEN_DECK) && window.OSHO_ZEN_DECK.length > 0) {
-                return window.OSHO_ZEN_DECK;
-            }
-            return FALLBACK_ZEN_CARDS;
-        }
-
-        function hapticImpact(style = 'light') {
-            try {
-                if (style === 'selection') tg?.HapticFeedback?.selectionChanged();
-                else tg?.HapticFeedback?.impactOccurred(style);
-            } catch (_) {}
-        }
-
-        function hapticNotify(type = 'success') {
-            try { tg?.HapticFeedback?.notificationOccurred(type); } catch (_) {}
-        }
-
-        // ==================== AVATAR & NAME SYNC ====================
-        function renderUserProfileAvatar() {
-            const img = document.getElementById('user-avatar-img');
-            const fallback = document.getElementById('user-avatar-fallback');
-            const customName = document.getElementById('hero-name-input')?.value.trim();
-            const activeName = customName || heroData.name || "С";
-            const initial = activeName.charAt(0).toUpperCase();
-
-            if (fallback) fallback.innerText = initial;
-
-            if (heroData.photoUrl && img) {
-                img.onload = () => {
-                    img.classList.remove('hidden');
-                    fallback?.classList.add('hidden');
-                };
-                img.onerror = () => {
-                    img.classList.add('hidden');
-                    fallback?.classList.remove('hidden');
-                };
-                img.src = heroData.photoUrl;
-            } else if (img) {
-                img.classList.add('hidden');
-                fallback?.classList.remove('hidden');
-            }
-        }
-
-        function updateRoleDrawerSummary() {
-            const el = document.getElementById('s1-role-summary');
-            if (!el) return;
-            const arch = I18N[currentLang].archetypes[heroData.archetypeIndex];
-            const isRu = currentLang === 'RU';
-            el.innerText = isRu ? `⚙️ Режим: ${arch}` : `⚙️ Mode: ${arch}`;
-        }
-
-        function onHeroNameChange(val) {
-            const trimmed = val.trim();
-            if (trimmed) heroData.name = trimmed;
-            renderUserProfileAvatar();
-            const dict = I18N[currentLang];
-            const displayName = trimmed || (heroData.name !== "Странник" ? heroData.name : "");
-            document.getElementById('s1-greeting').innerText = displayName
-                ? dict.s1GreetingNamed.replace('{name}', displayName)
-                : dict.s1GreetingDefault;
-        }
-
-        // ==================== CLIENT NLP & SENTIMENT ENGINE ====================
-        function analyzeQuestionSentiment(text, moodId, vectorIdx) {
-            const lower = (text || "").toLowerCase();
-            let scores = { doubt: 0, crisis: 0, action: 0, tired: 0, flow: 0 };
-
-            if (/(выбор|решить|делать|куда|как|или|сомнен|дилем|развилк|choice|decide|or|which)/.test(lower)) scores.doubt += 3;
-            if (/(страх|кризис|тупик|боль|проблем|тяжело|тревог|взвод|fear|crisis|stuck|anxi)/.test(lower)) scores.crisis += 3;
-            if (/(хочу|начну|сделать|проект|цель|бизнес|рост|вперед|запуск|start|project|goal|build)/.test(lower)) scores.action += 3;
-            if (/(устал|сил|выгор|пауз|отдох|выдох|tired|exhaust|rest|drain)/.test(lower)) scores.tired += 3;
-            if (/(любовь|отношен|он|она|вместе|чувств|друг|партнер|love|relation|partner)/.test(lower)) scores.flow += 2;
-
-            if (moodId === 'tension') scores.crisis += 2;
-            if (moodId === 'fog') scores.doubt += 2;
-            if (moodId === 'resource') scores.action += 2;
-            if (moodId === 'tired') scores.tired += 3;
-            if (moodId === 'flow') scores.flow += 2;
-
-            if (vectorIdx === 0) scores.doubt += 2;
-            if (vectorIdx === 1) scores.crisis += 2;
-            if (vectorIdx === 2) scores.action += 2;
-
-            let dominant = 'flow';
-            let max = 0;
-            for (const k in scores) {
-                if (scores[k] > max) { max = scores[k]; dominant = k; }
-            }
-            return dominant;
-        }
-
-        function onQuestionInput(val) {
-            heroData.prompt = val;
-            const moodObj = I18N[currentLang].moods[heroData.moodIndex];
-            heroData.nlpVector = analyzeQuestionSentiment(val, moodObj.id, heroData.vectorIndex);
-
-            if (hypercubeGroup && val.length > 0) {
-                hypercubeGroup.rotation.y += 0.04;
-                hypercubeGroup.rotation.x += 0.02;
-            }
-        }
-
-        // ==================== PERSONAL HERO CHRONICLE ====================
-        function loadJournal() {
-            try {
-                const raw = localStorage.getItem(JOURNAL_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : [];
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function saveJournalEntry(entry) {
-            const list = loadJournal();
-            list.unshift(entry);
-            if (list.length > 100) list.length = 100;
-            try {
-                localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(list));
-            } catch (_) {}
-            updateJournalBadge();
-        }
-
-        function updateJournalBadge() {
-            const count = loadJournal().length;
-            const el = document.getElementById('nav-log-count');
-            if (el) el.innerText = String(count);
-
-            const retBar = document.getElementById('s0-returning-bar');
-            const retText = document.getElementById('s0-returning-text');
-            if (retBar && retText) {
-                if (count > 0) {
-                    retBar.classList.remove('hidden');
-                    retText.innerText = I18N[currentLang].s0ReturningText.replace('{count}', String(count));
-                } else {
-                    retBar.classList.add('hidden');
-                }
-            }
-        }
-
-        function openJournalModal() {
-            hapticImpact('medium');
-            selectedClockPhaseIdx = null;
-            renderJournalModal();
-            const modal = document.getElementById('journal-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function closeJournalModal() {
-            hapticImpact('light');
-            const modal = document.getElementById('journal-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function selectChronicleClockPhase(idx) {
-            hapticImpact('selection');
-            selectedClockPhaseIdx = idx;
-            renderJournalModal();
-        }
-
-        function clearJournal() {
-            hapticImpact('medium');
-            localStorage.removeItem(JOURNAL_STORAGE_KEY);
-            selectedClockPhaseIdx = null;
-            updateJournalBadge();
-            renderJournalModal();
-        }
-
-        function renderJournalModal() {
-            const entries = loadJournal();
-            const analyticsBox = document.getElementById('journal-analytics-box');
-            const listBox = document.getElementById('journal-entries-list');
-            const isRu = currentLang === 'RU';
-            const stages = I18N[currentLang].heroStages;
-
-            document.getElementById('journal-modal-title').innerText = isRu
-                ? `Хроника Пути Героя (${entries.length})`
-                : `Hero's Journey Chronicle (${entries.length})`;
-
-            const visitedStages = new Set(entries.map(e => e.stageIndex ?? 4));
-            const latestStageIdx = entries.length > 0 ? (entries[0].stageIndex ?? 4) : heroData.stageIndex;
-            const focusedIdx = selectedClockPhaseIdx !== null ? selectedClockPhaseIdx : latestStageIdx;
-            const phaseObj = HERO_CLOCK_PHASES[focusedIdx];
-            const clockSvg = buildHeroClockSVG(focusedIdx, visitedStages, 'chronicle');
-
-            if (entries.length === 0) {
-                analyticsBox.innerHTML = `
-                    <div class="flex flex-col sm:flex-row items-center gap-3">
-                        <div class="w-44 h-44 shrink-0">${clockSvg}</div>
-                        <div class="space-y-1.5 text-center sm:text-left">
-                            <span class="inline-block text-[10px] font-orbitron px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">
-                                ${isRu ? 'ФАЗА' : 'PHASE'} ${phaseObj.num} • ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}
-                            </span>
-                            <h4 onclick="openPhaseDetailModal(${focusedIdx})" class="font-orbitron text-xs font-bold text-white underline decoration-sky-400/45 cursor-pointer">${phaseObj.icon} ${stages[focusedIdx]} ⓘ</h4>
-                            <p class="text-xs text-gray-300 leading-relaxed">${isRu ? phaseObj.descRu : phaseObj.descEn}</p>
-                            <p class="text-[11px] text-indigo-300">
-                                ${isRu ? 'Нажимай на сектора 1–12 круга или на заголовок фазы для глубокого описания.' : 'Tap sectors 1–12 on the wheel or phase title for deep description.'}
-                            </p>
-                        </div>
-                    </div>
-                `;
-                listBox.innerHTML = '';
-                return;
-            }
-
-            const nextStageIdx = (latestStageIdx + 1) % 12;
-            const latest = entries[0];
-            const earliest = entries[entries.length - 1];
-            let mythStory = '';
-            if (entries.length === 1) {
-                mythStory = isRu
-                    ? `Глава 1 открыта в фазе «${stages[latestStageIdx]}» (Фаза ${HERO_CLOCK_PHASES[latestStageIdx].num}). Через код ${latest.hexMut} ты вошёл в настрой «${latest.moodTitleRu}», получив ключ «${latest.zenNameRu}». Следующая фаза — «${stages[nextStageIdx]}».`
-                    : `Chapter 1 opened at "${stages[latestStageIdx]}" (Phase ${HERO_CLOCK_PHASES[latestStageIdx].num}). Through code ${latest.hexMut} in "${latest.moodTitleEn}", you unlocked "${latest.zenNameEn}". Next phase: "${stages[nextStageIdx]}".`;
-            } else {
-                mythStory = isRu
-                    ? `Твой сюжет начался с фазы «${stages[earliest.stageIndex ?? 0]}» и через ${entries.length} шагов привёл в узел «${stages[latestStageIdx]}» (Фаза ${HERO_CLOCK_PHASES[latestStageIdx].num}). Код ${latest.hexMut} разворачивает вектор к фазе «${stages[nextStageIdx]}».`
-                    : `Your arc began at "${stages[earliest.stageIndex ?? 0]}" and evolved across ${entries.length} chapters into "${stages[latestStageIdx]}" (Phase ${HERO_CLOCK_PHASES[latestStageIdx].num}). Code ${latest.hexMut} opens "${stages[nextStageIdx]}".`;
-            }
-
-            analyticsBox.innerHTML = `
-                <div class="space-y-2.5">
-                    <div class="flex flex-col sm:flex-row items-center gap-3">
-                        <div class="w-44 h-44 shrink-0">${clockSvg}</div>
-                        <div class="flex-1 space-y-1.5 text-center sm:text-left">
-                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
-                                <span class="text-[10px] font-orbitron px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">
-                                    ${isRu ? 'ФАЗА' : 'PHASE'} ${phaseObj.num} • ${visitedStages.size}/12 ${isRu ? 'пройдено' : 'visited'}
-                                </span>
-                                <span class="text-[10px] font-orbitron text-violet-300">
-                                    ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}
-                                </span>
-                            </div>
-                            <h4 onclick="openPhaseDetailModal(${focusedIdx})" class="font-orbitron text-xs sm:text-sm font-bold text-white underline decoration-sky-400/45 cursor-pointer">${phaseObj.icon} ${stages[focusedIdx]} ⓘ</h4>
-                            <p class="text-[11px] text-gray-300 leading-snug">${isRu ? phaseObj.descRu : phaseObj.descEn}</p>
-                            <button onclick="openPhaseDetailModal(${focusedIdx})" class="text-[10px] font-orbitron text-sky-300 hover:underline">
-                                ${isRu ? '📖 Подробнее об этой фазе ➔' : '📖 Deep dive into this phase ➔'}
-                            </button>
-                        </div>
-                    </div>
-                    <p class="text-xs text-gray-200 leading-relaxed bg-indigo-950/45 p-2.5 rounded-lg border border-indigo-400/20">
-                        📖 ${mythStory}
-                    </p>
-                </div>
-            `;
-
-            listBox.innerHTML = entries.map((e, idx) => {
-                const stIdx = e.stageIndex ?? 4;
-                const stName = stages[stIdx] || stages[4];
-                const phNum = HERO_CLOCK_PHASES[stIdx]?.num || "05";
-                return `
-                    <div class="bg-cyber-bg/85 p-3 rounded-xl border border-indigo-400/20 space-y-1.5">
-                        <div class="flex items-center justify-between text-[10px] font-orbitron text-gray-400">
-                            <span>${isRu ? 'Глава' : 'Chapter'} #${entries.length - idx} • ${e.dateStr}</span>
-                            <span class="text-violet-300">${e.hexMut}</span>
-                        </div>
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-white">${e.moodIcon} ${isRu ? e.moodTitleRu : e.moodTitleEn}</span>
-                            <span class="text-xs font-orbitron text-sky-300">${isRu ? e.zenNameRu : e.zenNameEn}</span>
-                        </div>
-                        <div onclick="openPhaseDetailModal(${stIdx})" class="text-[11px] font-orbitron text-indigo-300 cursor-pointer hover:text-sky-300">
-                            🧭 [${isRu ? 'Фаза' : 'Phase'} ${phNum}] ${stName} ⓘ
-                        </div>
-                        ${e.prompt ? `<p class="text-xs text-gray-300 italic">«${escapeHtml(e.prompt)}»</p>` : ''}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        // ==================== HEXAGRAM DETAIL & 64 ATLAS MODALS ====================
-        function openHexagramModal(which) {
-            if (!activeOutcome) return;
-            const num = which === 'from' ? activeOutcome.fromNum : activeOutcome.toNum;
-            const roleLabel = which === 'from'
-                ? (currentLang === 'RU' ? 'ИСХОДНОЕ СОСТОЯНИЕ (БЫЛО)' : 'INITIAL STATE (WAS)')
-                : (currentLang === 'RU' ? 'ВЕКТОР ПОСЛЕ СДВИГА' : 'SHIFTED VECTOR');
-            openHexagramByNumber(num, roleLabel);
-        }
-
-        function openHexagramByNumber(num, customRoleLabel) {
-            hapticImpact('medium');
-            const info = getHexagramDetails(num);
-            const isRu = currentLang === 'RU';
-            const atlasOpen = !document.getElementById('iching-atlas-modal').classList.contains('hidden');
-
-            document.getElementById('hex-modal-back-label').innerText = atlasOpen
-                ? (isRu ? 'К списку 64' : 'To 64 list')
-                : (isRu ? 'Назад' : 'Back');
-            document.getElementById('hex-modal-atlas-cta').innerText = atlasOpen
-                ? (isRu ? '← Вернуться к списку 64 гексаграмм' : '← Back to all 64 hexagrams')
-                : (isRu ? '☯️ Открыть справочник 64-кодовой вселенной' : '☯️ Open 64-coded universe matrix');
-
-            document.getElementById('hex-modal-role').innerText = customRoleLabel ||
-                (isRu ? `КОД 64-МАТРИЦЫ #${info.num}` : `64-MATRIX NODE #${info.num}`);
-            document.getElementById('hex-modal-title').innerText = isRu ? info.titleRu : info.titleEn;
-            document.getElementById('hex-modal-trigrams').innerText = isRu ? info.trigramsRu : info.trigramsEn;
-            document.getElementById('hex-modal-canon').innerText = isRu ? info.canonRu : info.canonEn;
-            document.getElementById('hex-modal-image').innerText = isRu ? info.imageRu : info.imageEn;
-            document.getElementById('hex-modal-advice').innerText = isRu ? info.adviceRu : info.adviceEn;
-
-            drawHexagram('hex-modal-canvas', info.bits, '#818cf8');
-
-            const modal = document.getElementById('hex-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function openAtlasFromHexModal() {
-            closeHexagramModal();
-            const atlasModal = document.getElementById('iching-atlas-modal');
-            if (atlasModal.classList.contains('hidden')) {
-                openIChingAtlas();
-                switchAtlasTab('db');
-            }
-        }
-
-        function closeHexagramModal() {
-            hapticImpact('light');
-            const modal = document.getElementById('hex-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function openIChingAtlas() {
-            hapticImpact('medium');
-            renderAtlasHexList(document.getElementById('atlas-search-input')?.value || '');
-            const modal = document.getElementById('iching-atlas-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function closeIChingAtlas() {
-            hapticImpact('light');
-            const modal = document.getElementById('iching-atlas-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            syncTelegramBackButton(currentScreen);
-        }
-
-        function switchAtlasTab(tab) {
-            hapticImpact('selection');
-            const aboutBtn = document.getElementById('atlas-tab-about');
-            const dbBtn = document.getElementById('atlas-tab-db');
-            const aboutView = document.getElementById('atlas-view-about');
-            const dbView = document.getElementById('atlas-view-db');
-
-            if (tab === 'about') {
-                aboutBtn.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 transition-all';
-                dbBtn.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-indigo-950/70 text-indigo-200 border border-indigo-400/30 transition-all';
-                aboutView.classList.remove('hidden');
-                dbView.classList.add('hidden');
-                dbView.classList.remove('flex');
-            } else {
-                dbBtn.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 transition-all';
-                aboutBtn.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-indigo-950/70 text-indigo-200 border border-indigo-400/30 transition-all';
-                aboutView.classList.add('hidden');
-                dbView.classList.remove('hidden');
-                dbView.classList.add('flex');
-            }
-        }
-
-        function renderAtlasHexList(query) {
-            const grid = document.getElementById('atlas-hex-grid');
-            if (!grid) return;
-            const q = (query || '').trim().toLowerCase();
-            const isRu = currentLang === 'RU';
-            let html = '';
-
-            for (let i = 1; i <= 64; i++) {
-                const item = HEXAGRAM_META[i];
-                const title = isRu ? `#${i} ${item.ru}` : `#${i} ${item.en}`;
-                const desc = isRu ? item.keyRu : item.keyEn;
-                const canon = isRu ? item.canonRu : item.canonEn;
-                if (q && !title.toLowerCase().includes(q) && !desc.toLowerCase().includes(q) && !canon.toLowerCase().includes(q) && String(i) !== q) {
-                    continue;
-                }
-                const miniLines = [...item.bits].reverse().map(b =>
-                    b === 1
-                        ? '<div class="w-6 h-0.5 bg-sky-300"></div>'
-                        : '<div class="w-6 flex justify-between"><span class="w-2.5 h-0.5 bg-violet-400"></span><span class="w-2.5 h-0.5 bg-violet-400"></span></div>'
-                ).join('');
-
-                html += `
-                    <button type="button" onclick="openHexagramByNumber(${i})"
-                            class="glass-card p-3 rounded-xl text-left flex items-center space-x-3 cursor-pointer">
-                        <div class="flex flex-col space-y-1 p-1.5 rounded bg-cyber-bg/90 border border-indigo-400/25 shrink-0">
-                            ${miniLines}
-                        </div>
-                        <div class="min-w-0">
-                            <h5 class="font-orbitron text-xs font-bold text-white truncate">${title}</h5>
-                            <p class="text-[11px] text-gray-300 leading-snug mt-0.5">${desc}</p>
-                        </div>
-                    </button>
-                `;
-            }
-            grid.innerHTML = html || `<p class="text-xs text-gray-400 col-span-2 text-center py-6">Ничего не найдено</p>`;
-        }
-
-        // ==================== TELEGRAM MINI APP INTEGRATION ====================
-        function isAnyModalOpen() {
-            return ['card-modal', 'journal-modal', 'hex-modal', 'iching-atlas-modal', 'premium-modal', 'phase-detail-modal', 'hero-legend-modal', 'share-studio-modal'].some(id => {
-                const el = document.getElementById(id);
-                return el && !el.classList.contains('hidden');
-            });
-        }
-
-        function syncTelegramBackButton(screenNum) {
-            if (!tg?.BackButton) return;
-            if (tgBackHandler) {
-                tg.BackButton.offClick(tgBackHandler);
-                tgBackHandler = null;
-            }
-            if (screenNum <= 0 && !isAnyModalOpen()) {
-                tg.BackButton.hide();
-                return;
-            }
-            tgBackHandler = () => {
-                hapticImpact('light');
-                if (!document.getElementById('phase-detail-modal').classList.contains('hidden')) { closePhaseDetailModal(); return; }
-                if (!document.getElementById('hex-modal').classList.contains('hidden')) { closeHexagramModal(); return; }
-                if (!document.getElementById('share-studio-modal').classList.contains('hidden')) { closeShareStudio(); return; }
-                if (!document.getElementById('hero-legend-modal').classList.contains('hidden')) { closeHeroLegendModal(); return; }
-                if (!document.getElementById('premium-modal').classList.contains('hidden')) { closePremiumModal(); return; }
-                if (!document.getElementById('iching-atlas-modal').classList.contains('hidden')) { closeIChingAtlas(); return; }
-                if (!document.getElementById('card-modal').classList.contains('hidden')) { closeCardModal(); return; }
-                if (!document.getElementById('journal-modal').classList.contains('hidden')) { closeJournalModal(); return; }
-
-                if (screenNum === 1) showScreen(0);
-                else if (screenNum === 2) showScreen(1);
-                else if (screenNum === 3) {
-                    cleanupEntropySensors();
-                    showScreen(2);
-                } else if (screenNum === 4) showScreen(2);
-                else if (screenNum === 5) showScreen(4);
-            };
-            tg.BackButton.onClick(tgBackHandler);
-            tg.BackButton.show();
-        }
-
-        function initTelegramWebApp() {
-            if (!tg) return;
-            tg.ready();
-            tg.expand();
-            if (typeof tg.disableVerticalSwipes === 'function') {
-                tg.disableVerticalSwipes();
-            }
-            try {
-                tg.setHeaderColor('#060711');
-                tg.setBackgroundColor('#060711');
-            } catch (_) {}
-
-            const tgUser = tg.initDataUnsafe?.user;
-            if (tgUser) {
-                const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ').trim();
-                if (fullName) {
-                    heroData.name = tgUser.first_name || fullName;
-                    const nameInput = document.getElementById('hero-name-input');
-                    if (nameInput && !nameInput.value.trim()) {
-                        nameInput.value = heroData.name;
-                    }
-                }
-                heroData.tgId = tgUser.id || null;
-                if (tgUser.photo_url) {
-                    heroData.photoUrl = tgUser.photo_url;
-                }
-            }
-            renderUserProfileAvatar();
-            updateStaticUI();
-            syncTelegramBackButton(currentScreen);
-        }
-
-        // ==================== UI RENDERING & NAVIGATION ====================
-        function setLanguage(lang) {
-            currentLang = lang;
-            hapticImpact('selection');
-            document.getElementById('lang-ru').className = lang === 'RU'
-                ? 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 shadow-glow-cyan'
-                : 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all text-gray-400 hover:text-white';
-            document.getElementById('lang-en').className = lang === 'EN'
-                ? 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 shadow-glow-cyan'
-                : 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all text-gray-400 hover:text-white';
-            updateStaticUI();
-            updateJournalBadge();
-            updateProUI();
-            if (!document.getElementById('hero-legend-modal').classList.contains('hidden')) {
-                renderHeroLegendModal();
-            }
-            if (!document.getElementById('share-studio-modal').classList.contains('hidden')) {
-                switchShareMode(currentShareMode);
-            }
-        }
-
-        function updateStaticUI() {
-            const dict = I18N[currentLang];
-            document.getElementById('app-revision-badge').innerText = APP_VERSION;
-            document.getElementById('nav-log-label').innerText = dict.navLog;
-            document.getElementById('step-indicator').innerText = currentScreen === 0 ? '64' : `${currentScreen}/5`;
-
-            // Screen 0
-            document.getElementById('s0-badge').innerText = dict.s0Badge;
-            document.getElementById('s0-title').innerHTML = dict.s0TitleHtml;
-            document.getElementById('s0-mission').innerHTML = dict.s0MissionHtml;
-            document.getElementById('s0-chip1-t').innerText = dict.s0Chip1T;
-            document.getElementById('s0-chip1-s').innerText = dict.s0Chip1S;
-            document.getElementById('s0-chip2-t').innerText = dict.s0Chip2T;
-            document.getElementById('s0-chip2-s').innerText = dict.s0Chip2S;
-            document.getElementById('s0-chip3-t').innerText = dict.s0Chip3T;
-            document.getElementById('s0-chip3-s').innerText = dict.s0Chip3S;
-            document.getElementById('s0-btn-start').innerText = dict.s0BtnStart;
-            document.getElementById('s0-iching-guide-btn').innerText = dict.s0GuideBtn;
-            document.getElementById('s0-hero-legend-btn').innerText = dict.s0HeroLegendBtn;
-            document.getElementById('s0-returning-link').innerText = dict.s0ReturningLink;
-
-            // Screen 1
-            const customName = document.getElementById('hero-name-input').value.trim();
-            const displayName = customName || (heroData.name !== "Странник" ? heroData.name : "");
-            document.getElementById('s1-greeting').innerText = displayName
-                ? dict.s1GreetingNamed.replace('{name}', displayName)
-                : dict.s1GreetingDefault;
-            document.getElementById('s1-subtitle').innerText = dict.s1Subtitle;
-            document.getElementById('s1-arch-hint').innerText = dict.s1ArchHint;
-            document.getElementById('s1-btn-text').innerText = dict.s1BtnText;
-            updateRoleDrawerSummary();
-            renderUserProfileAvatar();
-            renderMoodCards();
-            renderArchetypePills();
-
-            // Screen 2
-            const selectedMood = dict.moods[heroData.moodIndex];
-            document.getElementById('s2-dynamic-question').innerText = selectedMood.nextQuestion;
-            document.getElementById('s2-empathy-reply').innerText = selectedMood.empathy;
-            document.getElementById('s2-prompt-label').innerText = dict.s2PromptLabel;
-            document.getElementById('custom-prompt').placeholder = dict.s2PromptPlaceholder;
-            document.getElementById('s2-btn-text').innerText = dict.s2BtnText;
-            renderVectors();
-
-            // Screen 3
-            document.getElementById('ritual-type-badge').innerText = dict.s3Badge;
-            document.getElementById('s3-title').innerText = dict.s3Title;
-            document.getElementById('s3-prompt-instruction').innerText = dict.s3Prompt;
-            document.getElementById('entropy-sphere-cta').innerText = dict.s3SphereCta;
-            document.getElementById('s3-prog-label').innerText = dict.s3ProgLabel;
-            const flashCap = document.querySelector('#quantum-flash-caption span');
-            if (flashCap) flashCap.innerText = dict.s3FlashCaption;
-
-            // Screen 4
-            document.getElementById('s4-title').innerText = dict.s4Title;
-            document.getElementById('s4-subtitle').innerText = dict.s4Subtitle;
-            document.getElementById('s4-box1-hdr').innerText = dict.s4Box1Hdr;
-            document.getElementById('s4-atlas-btn').innerText = dict.s4AtlasBtn;
-            document.getElementById('s4-legend-btn').innerText = dict.s4LegendBtn;
-            document.getElementById('s4-att-hdr').innerText = dict.s4AttHdr;
-            document.getElementById('s4-box2-hdr').innerText = dict.s4Box2Hdr;
-            document.getElementById('s4-next-phase-lbl').innerText = dict.s4NextPhaseLbl;
-            document.getElementById('s4-share-btn').innerText = dict.s4ShareBtn;
-            document.getElementById('s4-btn-text').innerText = dict.s4BtnText;
-
-            // Screen 5
-            document.getElementById('s5-title').innerText = dict.s5Title;
-            document.getElementById('s5-subtitle').innerText = dict.s5Subtitle;
-            document.getElementById('l1-tag').innerText = dict.l1Tag;
-            document.getElementById('l2-tag').innerText = dict.l2Tag;
-            document.getElementById('l3-tag').innerText = dict.l3Tag;
-            document.getElementById('showcase-classic-hdr').innerText = dict.showcaseClassicHdr;
-            document.getElementById('showcase-zen-hdr').innerText = dict.showcaseZenHdr;
-            document.getElementById('classic-tap-hint').innerText = dict.tapHint;
-            document.getElementById('zen-tap-hint').innerText = dict.tapHint;
-            document.getElementById('modal-hex-hdr').innerText = dict.modalHexHdr;
-            document.getElementById('s5-log-btn').innerText = dict.s5LogBtn;
-            document.getElementById('s5-send-btn').innerText = dict.s5SendBtn;
-            document.getElementById('s5-reset-btn').innerText = dict.s5ResetBtn;
-
-            const backLbl = document.getElementById('hex-modal-back-label');
-            if (backLbl) backLbl.innerText = dict.hexBackLabel;
-            const atlasCta = document.getElementById('hex-modal-atlas-cta');
-            if (atlasCta) atlasCta.innerText = dict.hexAtlasCta;
-
-            if (currentScreen === 4 && activeOutcome) renderScreen4Mutation();
-            if (currentScreen === 5 && activeOutcome) renderSynthesisData();
-        }
-
-        function startJourneyFromLanding() {
-            hapticImpact('medium');
-            showScreen(1);
-        }
-
-        function renderMoodCards() {
-            const container = document.getElementById('mood-cards-container');
-            const moods = I18N[currentLang].moods;
-            container.innerHTML = moods.map((m, idx) => `
-                <div onclick="selectMood(${idx})"
-                     class="glass-card p-3 rounded-xl cursor-pointer flex items-center space-x-3 ${idx === heroData.moodIndex ? 'selected' : ''}">
-                    <span class="text-xl sm:text-2xl shrink-0">${m.icon}</span>
-                    <div class="text-left">
-                        <h4 class="font-orbitron text-xs sm:text-sm font-bold text-white">${m.title}</h4>
-                        <p class="text-xs text-gray-300 leading-snug">${m.desc}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function selectMood(idx) {
-            hapticImpact('selection');
-            heroData.moodIndex = idx;
-            renderMoodCards();
-        }
-
-        function renderArchetypePills() {
-            const container = document.getElementById('archetype-pills');
-            const archs = I18N[currentLang].archetypes;
-            container.innerHTML = archs.map((label, idx) => `
-                <button type="button" onclick="selectArchetype(${idx})"
-                        class="px-2.5 py-1 rounded-lg text-[11px] font-orbitron border transition-all duration-300 ${idx === heroData.archetypeIndex ? 'bg-indigo-500/25 border-sky-400 text-sky-300 font-bold' : 'bg-cyber-bg/70 border-indigo-400/15 text-gray-400 hover:text-white'}">
-                    ${label}
-                </button>
-            `).join('');
-        }
-
-        function selectArchetype(idx) {
-            hapticImpact('selection');
-            heroData.archetypeIndex = idx;
-            updateRoleDrawerSummary();
-            renderArchetypePills();
-        }
-
-        function renderVectors() {
-            const container = document.getElementById('vectors-container');
-            const vectors = I18N[currentLang].vectors;
-            container.innerHTML = vectors.map((v, idx) => `
-                <div onclick="selectVector(${idx})"
-                     class="glass-card p-3 rounded-xl cursor-pointer flex items-start space-x-2.5 ${idx === heroData.vectorIndex ? 'selected' : ''}">
-                    <span class="text-lg mt-0.5 shrink-0">${v.icon}</span>
-                    <div class="text-left">
-                        <h4 class="font-orbitron text-xs font-bold text-white">${v.title}</h4>
-                        <p class="text-[11px] text-gray-400 leading-tight mt-0.5">${v.sub}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function selectVector(idx) {
-            hapticImpact('selection');
-            heroData.vectorIndex = idx;
-            heroData.stageIndex = I18N[currentLang].vectors[idx].stageIdx;
-            renderVectors();
-            onQuestionInput(document.getElementById('custom-prompt').value);
-        }
-
-        function showScreen(screenNum) {
-            if (currentScreen === 3 && screenNum !== 3) {
-                cleanupEntropySensors();
-            }
-            currentScreen = screenNum;
-            document.getElementById('step-indicator').innerText = screenNum === 0 ? '64' : `${screenNum}/5`;
-            for (let i = 0; i <= 5; i++) {
-                const el = document.getElementById(`screen-${i}`);
-                if (!el) continue;
-                if (i === screenNum) {
-                    el.classList.remove('hidden-screen');
-                    el.classList.add('active-screen');
-                } else {
-                    el.classList.remove('active-screen');
-                    el.classList.add('hidden-screen');
-                }
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            syncTelegramBackButton(screenNum);
-        }
-
-        function goToScreen2() {
-            hapticImpact('medium');
-            const nameInput = document.getElementById('hero-name-input').value.trim();
-            if (nameInput) heroData.name = nameInput;
-            heroData.stageIndex = I18N[currentLang].vectors[heroData.vectorIndex].stageIdx;
-            updateStaticUI();
-            onQuestionInput(document.getElementById('custom-prompt').value);
-            showScreen(2);
-        }
-
-        function goToScreen3() {
-            hapticImpact('medium');
-            heroData.prompt = document.getElementById('custom-prompt').value.trim();
-            const mood = I18N[currentLang].moods[heroData.moodIndex];
-            heroData.nlpVector = analyzeQuestionSentiment(heroData.prompt, mood.id, heroData.vectorIndex);
-
-            // Slow, meditative breathing pulse on Screen 3 (4.2s - 6.5s)
-            const pulseSpeed = mood.id === 'tension' ? '3.8s' : (mood.id === 'tired' ? '6.4s' : '4.8s');
-            document.documentElement.style.setProperty('--pulse-speed', pulseSpeed);
-
-            entropyProgress = 0;
-            updateEntropyBar(0);
-            showScreen(3);
-            attachEntropySensors();
+            stopHoldEntropy();
         }
 
         function updateEntropyBar(pct) {
-            document.getElementById('ritual-progress-text').innerText = `${Math.floor(pct)}%`;
-            document.getElementById('ritual-progress-bar').style.width = `${pct}%`;
+            const clamped = Math.min(100, Math.round(pct));
+            const bar = document.getElementById('ritual-progress-bar');
+            const txt = document.getElementById('ritual-progress-text');
+            if (bar) bar.style.width = `${clamped}%`;
+            if (txt) txt.innerText = `${clamped}%`;
         }
 
-        // EXTENDED, CONTEMPLATIVE QUANTUM FLASH (5X LONGER: ~3.2 SECONDS TOTAL)
-        function triggerQuantumCollapseFlash(onPeakCallback) {
-            const flash = document.getElementById('quantum-flash-overlay');
-            const caption = document.getElementById('quantum-flash-caption');
-            if (!flash) {
-                if (onPeakCallback) onPeakCallback();
-                return;
-            }
-            flash.classList.add('flash-burst');
-            if (caption) {
-                setTimeout(() => caption.classList.remove('opacity-0'), 280);
-            }
-
-            // Hold in luminous stillness at peak (1150ms), swap screen underneath, then dissolve over 2.6s
-            setTimeout(() => {
-                if (onPeakCallback) onPeakCallback();
-                if (caption) caption.classList.add('opacity-0');
-                flash.classList.remove('flash-burst');
-            }, 1150);
-        }
-
-        // ==================== BIFURCATION COLLAPSE & STATE SELECTION ====================
         function onEntropyComplete() {
             hapticNotify('success');
 
-            const proSt = getProState();
-            const isDeepUnlockedForThisRun = proSt.isPro || proSt.usedFree < FREE_DEEP_LIMIT;
-            if (!proSt.isPro && proSt.usedFree < FREE_DEEP_LIMIT) {
-                proSt.usedFree += 1;
+            const hash = computeEntropyHash();
+            const dict = I18N[currentLang];
+            const mood = dict.moods[heroData.moodIndex];
+            const vector = dict.vectors[heroData.vectorIndex];
+
+            let domainKey = heroData.nlpVector;
+            if (mood.id === 'tired') domainKey = 'tired';
+            else if (mood.id === 'tension' && domainKey === 'flow') domainKey = 'crisis';
+            else if (mood.id === 'resource' && domainKey === 'flow') domainKey = 'action';
+
+            const matchingOutcomes = RITUAL_OUTCOMES.filter(o => o.domain === domainKey);
+            const basePool = matchingOutcomes.length > 0 ? matchingOutcomes : RITUAL_OUTCOMES;
+            const chosenBase = basePool[hash % basePool.length];
+
+            const zenPool = (typeof OSHO_ZEN_DECK !== 'undefined' && Array.isArray(OSHO_ZEN_DECK) && OSHO_ZEN_DECK.length > 0)
+                ? OSHO_ZEN_DECK
+                : FALLBACK_ZEN_CARDS;
+            const chosenZen = zenPool[(hash >>> 5) % zenPool.length];
+
+            const fromDetails = getHexagramDetails(chosenBase.fromNum);
+            const toDetails = getHexagramDetails(chosenBase.toNum);
+            const hexMutString = `${fromDetails.titleRu} ➔ ${toDetails.titleRu}`;
+
+            activeOutcome = {
+                fromNum: chosenBase.fromNum,
+                toNum: chosenBase.toNum,
+                hexMut: hexMutString,
+                hexDesc: chosenBase.hexDesc,
+                classic: chosenBase.classic,
+                zen: chosenZen,
+                entropyBits: entropyBitsAccumulated
+            };
+
+            const proSt = loadProState();
+            if (!proSt.isPro && proSt.usedCount < FREE_DEEP_LIMIT) {
+                proSt.usedCount += 1;
                 saveProState(proSt);
             }
 
-            const zenDeck = getZenDeck();
-            const physHash = computeEntropyHash();
-            const promptHash = Array.from(heroData.prompt).reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-            const seed = (physHash ^ (heroData.moodIndex * 11 + heroData.vectorIndex * 7 + promptHash)) >>> 0;
-
-            let baseOutcome = RITUAL_OUTCOMES.find(o => o.domain === heroData.nlpVector) || RITUAL_OUTCOMES[seed % RITUAL_OUTCOMES.length];
-
-            const fromHex = getHexagramDetails(baseOutcome.fromNum);
-            const toHex = getHexagramDetails(baseOutcome.toNum);
-            const hexMutStr = `${fromHex.titleRu} ➔ ${toHex.titleRu}`;
-
-            const zenCard = zenDeck[seed % zenDeck.length];
-            activeOutcome = {
-                ...baseOutcome,
-                deepUnlocked: isDeepUnlockedForThisRun,
-                fromHex,
-                toHex,
-                hexMut: hexMutStr,
-                zen: {
-                    id: zenCard.id || "00",
-                    suit: zenCard.suit || "major",
-                    title: zenCard.title || zenCard.nameEn.toUpperCase(),
-                    nameRu: zenCard.nameRu,
-                    nameEn: zenCard.nameEn,
-                    img: zenCard.img || "",
-                    keywordsRu: zenCard.keywordsRu || "Ошо Дзен Таро • Состояние момента",
-                    keywordsEn: zenCard.keywordsEn || "Osho Zen Tarot • Present State",
-                    meaningRu: zenCard.meaningRu,
-                    meaningEn: zenCard.meaningEn
-                }
-            };
-
-            const moodRu = I18N.RU.moods[heroData.moodIndex];
-            const moodEn = I18N.EN.moods[heroData.moodIndex];
-            const vecRu = I18N.RU.vectors[heroData.vectorIndex];
-            const vecEn = I18N.EN.vectors[heroData.vectorIndex];
-            const now = new Date();
-            const dateStr = now.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit' }) + ' ' +
-                            now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-
+            const phNum = HERO_CLOCK_PHASES[heroData.stageIndex]?.num || "05";
             saveJournalEntry({
-                ts: now.getTime(),
-                dateStr,
+                ts: Date.now(),
+                moodId: mood.id,
+                moodIcon: mood.icon,
+                moodTitleRu: mood.title,
+                moodTitleEn: I18N.EN.moods[heroData.moodIndex].title,
+                vectorTitleRu: vector.title,
+                vectorTitleEn: I18N.EN.vectors[heroData.vectorIndex].title,
                 stageIndex: heroData.stageIndex,
-                moodId: moodRu.id,
-                moodIcon: moodRu.icon,
-                moodTitleRu: moodRu.title,
-                moodTitleEn: moodEn.title,
-                vectorRu: vecRu.title,
-                vectorEn: vecEn.title,
-                prompt: heroData.prompt,
-                hexMut: hexMutStr,
-                classicNameRu: activeOutcome.classic.nameRu,
-                classicNameEn: activeOutcome.classic.nameEn,
-                zenId: activeOutcome.zen.id,
-                zenNameRu: activeOutcome.zen.nameRu,
-                zenNameEn: activeOutcome.zen.nameEn
+                phaseNum: phNum,
+                hexFrom: chosenBase.fromNum,
+                hexTo: chosenBase.toNum,
+                hexMut: hexMutString,
+                zenTitleRu: chosenZen.nameRu || chosenZen.title,
+                zenTitleEn: chosenZen.nameEn || chosenZen.title,
+                prompt: heroData.prompt
             });
 
-            deepNarrativeOpen = false;
-            triggerQuantumCollapseFlash(() => {
-                showScreen(4);
+            // Trigger 3.2-second contemplative collapse flash (Speed -> Presence)
+            const flash = document.getElementById('quantum-flash-overlay');
+            const caption = document.getElementById('quantum-flash-caption');
+            if (caption) {
+                caption.querySelector('span').innerText = dict.s3FlashCaption;
+            }
+            if (flash) {
+                flash.classList.add('flash-burst');
+                if (caption) caption.classList.remove('opacity-0');
+            }
+
+            setTimeout(() => {
                 renderScreen4Mutation();
-                trigger3DCameraZoomAndLaser();
-            });
+                showScreen(4);
+            }, 950);
+
+            setTimeout(() => {
+                if (caption) caption.classList.add('opacity-0');
+                if (flash) flash.classList.remove('flash-burst');
+                threeSpeedMultiplier = 0.55;
+            }, 1700);
         }
 
+        // ==================== HEXAGRAM & CARD CANVAS RENDERERS ====================
+        function drawHexagram(canvasId, bits) {
+            const cvs = document.getElementById(canvasId);
+            if (!cvs || !Array.isArray(bits)) return;
+            const ctx = cvs.getContext('2d');
+            const w = cvs.width;
+            const h = cvs.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const padX = Math.round(w * 0.12);
+            const padY = Math.round(h * 0.13);
+            const usableH = h - padY * 2;
+            const stepY = usableH / 5;
+            const barW = w - padX * 2;
+            const barH = Math.max(4, Math.round(h * 0.065));
+            const gapW = Math.round(barW * 0.16);
+
+            for (let i = 0; i < 6; i++) {
+                const bit = bits[5 - i];
+                const y = padY + i * stepY - barH / 2;
+
+                const grad = ctx.createLinearGradient(padX, y, padX + barW, y);
+                grad.addColorStop(0, '#38bdf8');
+                grad.addColorStop(0.5, '#818cf8');
+                grad.addColorStop(1, '#c084fc');
+                ctx.fillStyle = grad;
+
+                if (bit === 1) {
+                    ctx.beginPath();
+                    ctx.roundRect(padX, y, barW, barH, 3);
+                    ctx.fill();
+                } else {
+                    const segW = (barW - gapW) / 2;
+                    ctx.beginPath();
+                    ctx.roundRect(padX, y, segW, barH, 3);
+                    ctx.roundRect(padX + segW + gapW, y, segW, barH, 3);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function renderCardArtwork(deckType, cardObj) {
+            const isClassic = deckType === 'classic';
+            const imgEl = document.getElementById(isClassic ? 'showcase-classic-img' : 'showcase-zen-img');
+            const cvsEl = document.getElementById(isClassic ? 'showcase-classic-canvas' : 'showcase-zen-canvas');
+            if (!imgEl || !cvsEl || !cardObj) return;
+
+            const drawFallbackCanvas = () => {
+                imgEl.classList.add('hidden');
+                cvsEl.classList.remove('hidden');
+                const ctx = cvsEl.getContext('2d');
+                const w = cvsEl.width;
+                const h = cvsEl.height;
+
+                const grad = ctx.createLinearGradient(0, 0, w, h);
+                if (isClassic) {
+                    grad.addColorStop(0, '#091128');
+                    grad.addColorStop(0.5, '#172554');
+                    grad.addColorStop(1, '#060711');
+                } else {
+                    grad.addColorStop(0, '#180c2e');
+                    grad.addColorStop(0.5, '#2e1065');
+                    grad.addColorStop(1, '#060711');
+                }
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                ctx.strokeStyle = isClassic ? 'rgba(56, 189, 248, 0.5)' : 'rgba(192, 132, 252, 0.5)';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(10, 10, w - 20, h - 20);
+
+                ctx.save();
+                ctx.translate(w / 2, h * 0.44);
+                ctx.strokeStyle = isClassic ? 'rgba(56, 189, 248, 0.45)' : 'rgba(192, 132, 252, 0.45)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.arc(0, 0, 44, 0, Math.PI * 2);
+                ctx.stroke();
+
+                ctx.rotate(Math.PI / 4);
+                ctx.strokeRect(-30, -30, 60, 60);
+                ctx.restore();
+
+                ctx.fillStyle = isClassic ? '#7dd3fc' : '#e9d5ff';
+                ctx.font = '700 13px Orbitron, sans-serif';
+                ctx.textAlign = 'center';
+                const label = (currentLang === 'RU' ? (cardObj.nameRu || cardObj.title) : (cardObj.nameEn || cardObj.title)).toUpperCase();
+                ctx.fillText(label.slice(0, 22), w / 2, h * 0.78);
+            };
+
+            if (cardObj.img) {
+                imgEl.onload = () => {
+                    cvsEl.classList.add('hidden');
+                    imgEl.classList.remove('hidden');
+                };
+                imgEl.onerror = drawFallbackCanvas;
+                imgEl.src = cardObj.img;
+            } else {
+                drawFallbackCanvas();
+            }
+        }
+
+        // ==================== SCREEN 4 & SCREEN 5 RENDERERS ====================
         function renderScreen4Mutation() {
-            const lang = currentLang.toLowerCase();
-            const isRu = lang === 'ru';
+            if (!activeOutcome) return;
+            const isRu = currentLang === 'RU';
             const dict = I18N[currentLang];
-            const fromHex = activeOutcome.fromHex;
-            const toHex = activeOutcome.toHex;
-            const mood = dict.moods[heroData.moodIndex];
-            const vector = dict.vectors[heroData.vectorIndex];
-            const archetype = dict.archetypes[heroData.archetypeIndex];
-            const history = loadJournal();
+            const fromHex = getHexagramDetails(activeOutcome.fromNum);
+            const toHex = getHexagramDetails(activeOutcome.toNum);
 
             document.getElementById('s4-mutation-summary').innerText = isRu
                 ? `${fromHex.titleRu} ➔ ${toHex.titleRu}`
                 : `${fromHex.titleEn} ➔ ${toHex.titleEn}`;
+
+            drawHexagram('hex-from-canvas', fromHex.bits);
+            drawHexagram('hex-to-canvas', toHex.bits);
+
             document.getElementById('hex-from-label').innerText = isRu ? fromHex.titleRu : fromHex.titleEn;
             document.getElementById('hex-to-label').innerText = isRu ? toHex.titleRu : toHex.titleEn;
-            document.getElementById('s4-mutation-desc').innerText = activeOutcome.hexDesc[lang];
+            document.getElementById('s4-mutation-desc').innerText = isRu ? activeOutcome.hexDesc.ru : activeOutcome.hexDesc.en;
 
+            const mood = dict.moods[heroData.moodIndex];
             document.getElementById('s4-att-pace').innerText = isRu ? mood.paceRu : mood.paceEn;
-            const attItems = isRu ? mood.attentionRu : mood.attentionEn;
-            document.getElementById('s4-attention-bullets').innerHTML = attItems.map(item => `
-                <div class="bg-cyber-bg/85 p-2.5 rounded-xl border border-indigo-400/20 space-y-1">
-                    <span class="inline-block text-[10px] font-orbitron font-bold text-sky-300 tracking-wider">${item.tag}</span>
-                    <p class="text-xs text-gray-200 leading-snug">${item.text}</p>
+            const bullets = isRu ? mood.attentionRu : mood.attentionEn;
+            const attGrid = document.getElementById('s4-attention-bullets');
+            attGrid.innerHTML = bullets.map(b => `
+                <div class="bg-cyber-bg/85 p-2.5 rounded-xl border border-sky-400/25 space-y-1">
+                    <span class="text-[9px] font-orbitron uppercase tracking-wider text-sky-300 font-bold block">${b.tag}</span>
+                    <p class="text-xs text-gray-200 leading-snug">${b.text}</p>
                 </div>
             `).join('');
 
-            const stageIdx = heroData.stageIndex;
-            const nextStageIdx = (stageIdx + 1) % 12;
-            const stageNow = dict.heroStages[stageIdx];
-            const stageNext = dict.heroStages[nextStageIdx];
-            const phaseObj = HERO_CLOCK_PHASES[stageIdx];
-            const visitedSet = new Set(history.map(e => e.stageIndex ?? 4));
+            const visitedSet = new Set(loadJournal().map(e => e.stageIndex ?? 4));
+            visitedSet.add(heroData.stageIndex);
+            document.getElementById('s4-hero-clock-container').innerHTML = buildHeroClockSVG(heroData.stageIndex, visitedSet, 'screen4');
 
-            document.getElementById('s4-hero-clock-container').innerHTML = buildHeroClockSVG(stageIdx, visitedSet, 'screen4');
-            document.getElementById('s4-clock-hour-badge').innerText = `${isRu ? 'ФАЗА' : 'PHASE'} ${phaseObj.num} • ${isRu ? phaseObj.zoneRu : phaseObj.zoneEn}`;
-            document.getElementById('s4-hero-stage-now').innerText = `${phaseObj.icon} ${stageNow}`;
+            const phaseObj = HERO_CLOCK_PHASES[heroData.stageIndex];
+            const nextIdx = (heroData.stageIndex + 1) % 12;
+            document.getElementById('s4-clock-hour-badge').innerText = isRu
+                ? `ФАЗА ${phaseObj.num} • ${phaseObj.zoneRu.toUpperCase()}`
+                : `PHASE ${phaseObj.num} • ${phaseObj.zoneEn.toUpperCase()}`;
+            document.getElementById('s4-hero-stage-now').innerText = `${phaseObj.icon} ${dict.heroStages[heroData.stageIndex]}`;
             document.getElementById('s4-hero-phase-desc').innerText = isRu ? phaseObj.descRu : phaseObj.descEn;
-            document.getElementById('s4-hero-stage-next').innerText = `${HERO_CLOCK_PHASES[nextStageIdx].icon} ${stageNext}`;
+            document.getElementById('s4-hero-stage-next').innerText = `${HERO_CLOCK_PHASES[nextIdx].icon} ${dict.heroStages[nextIdx]}`;
 
-            const toggleLbl = document.getElementById('s4-deep-toggle-label');
-            const toggleChev = document.getElementById('s4-deep-toggle-chevron');
-            if (toggleLbl) {
-                toggleLbl.innerText = isRu
-                    ? '📖 Развернуть глубокий 4x-разбор перехода'
-                    : '📖 Expand deep 4x transition reading';
-            }
-            if (toggleChev) toggleChev.innerText = deepNarrativeOpen ? '▲' : '▼';
-
-            const proSt = getProState();
-            const showExtended = proSt.isPro || activeOutcome.deepUnlocked;
-            const unlockedBox = document.getElementById('s4-deep-unlocked');
-            const lockedBox = document.getElementById('s4-deep-locked');
-
-            if (showExtended) {
-                unlockedBox.classList.toggle('hidden', !deepNarrativeOpen);
-                lockedBox.classList.add('hidden');
-
-                const p1 = isRu
-                    ? `1. Точка входа (${fromHex.titleRu}): Ты входишь из состояния «${mood.title.split('/')[0].trim()}» в узле «${vector.title}» (${archetype}). В 64-кодовой матрице это соответствует ${fromHex.essenceRu.toLowerCase()} На круге Пути Героя ты сейчас в Фазе ${phaseObj.num} — «${stageNow}».`
-                    : `1. Entry Point (${fromHex.titleEn}): Entering from "${mood.title.split('/')[0].trim()}" around "${vector.title}" (${archetype}). In the 64-code matrix, this reflects ${fromHex.essenceEn.toLowerCase()} On the Hero's Dial, you stand at Phase ${phaseObj.num} — "${stageNow}".`;
-
-                const p2 = isRu
-                    ? `2. Механика сдвига (➔ ${toHex.titleRu}): Твой импульс переключил структуру момента. Новый код предлагает: ${toHex.adviceRu.toLowerCase()} ${mood.attentionRu[0].text}`
-                    : `2. Shift Mechanics (➔ ${toHex.titleEn}): Your impulse flipped the moment's structure. The new code suggests: ${toHex.adviceEn.toLowerCase()} ${mood.attentionEn[0].text}`;
-
-                let p3 = isRu
-                    ? `3. Движение по кругу (➔ Фаза ${HERO_CLOCK_PHASES[nextStageIdx].num} ${stageNext}): Этот шаг открывает переход в следующий сектор 12-фазного цикла — «${stageNext}». Главное сейчас — зафиксировать полученную ясность в конкретном действии.`
-                    : `3. Moving Around the Dial (➔ Phase ${HERO_CLOCK_PHASES[nextStageIdx].num} ${stageNext}): This step opens the threshold into the next sector—" ${stageNext}". Lock this clarity into one grounded action.`;
-
-                if (history.length > 1) {
-                    const prev = history[1];
-                    p3 += isRu
-                        ? ` (Связь с прошлой главой: переход от «${prev.moodTitleRu}» / ${prev.hexMut} показывает живое движение по твоему кругу.)`
-                        : ` (Link to previous chapter: moving from "${prev.moodTitleEn}" / ${prev.hexMut} shows active movement around your dial.)`;
-                }
-
-                document.getElementById('s4-deep-p1').innerText = p1;
-                document.getElementById('s4-deep-p2').innerText = p2;
-                document.getElementById('s4-deep-p3').innerText = p3;
+            const proSt = loadProState();
+            const hasAccess = proSt.isPro || proSt.usedCount <= FREE_DEEP_LIMIT;
+            if (hasAccess) {
+                document.getElementById('s4-deep-p1').innerText = isRu
+                    ? `1. Точка входа (${fromHex.titleRu}): ${fromHex.essenceRu} В рамках фазы «${dict.heroStages[heroData.stageIndex]}» это проявляется как ${phaseObj.deepRu.toLowerCase()}`
+                    : `1. Entry Point (${fromHex.titleEn}): ${fromHex.essenceEn} Inside "${dict.heroStages[heroData.stageIndex]}", ${phaseObj.deepEn.toLowerCase()}`;
+                document.getElementById('s4-deep-p2').innerText = isRu
+                    ? `2. Механика сдвига ➔ ${toHex.titleRu}: ${toHex.essenceRu} ${toHex.adviceRu}`
+                    : `2. Shift Mechanics ➔ ${toHex.titleEn}: ${toHex.essenceEn} ${toHex.adviceEn}`;
+                document.getElementById('s4-deep-p3').innerText = isRu
+                    ? `3. Вектор к следующей фазе (${dict.heroStages[nextIdx]}): ${phaseObj.keyRu}`
+                    : `3. Bridge to Next Phase (${dict.heroStages[nextIdx]}): ${phaseObj.keyEn}`;
             } else {
-                unlockedBox.classList.add('hidden');
-                lockedBox.classList.toggle('hidden', !deepNarrativeOpen);
                 document.getElementById('s4-short-summary').innerText = isRu
-                    ? `[Фаза ${phaseObj.num}] «${stageNow}» ➔ «${stageNext}». Сдвиг в ${toHex.titleRu}: ${toHex.adviceRu}`
-                    : `[Phase ${phaseObj.num}] "${stageNow}" ➔ "${stageNext}". Shift into ${toHex.titleEn}: ${toHex.adviceEn}`;
+                    ? `${fromHex.titleRu} ➔ ${toHex.titleRu}: ${toHex.adviceRu}`
+                    : `${fromHex.titleEn} ➔ ${toHex.titleEn}: ${toHex.adviceEn}`;
             }
+
+            deepNarrativeOpen = false;
+            document.getElementById('s4-deep-unlocked').classList.add('hidden');
+            document.getElementById('s4-deep-locked').classList.add('hidden');
+            document.getElementById('s4-deep-toggle-chevron').innerText = '▼';
 
             const quoteBox = document.getElementById('s4-user-quote-box');
-            if (heroData.prompt) {
-                quoteBox.innerText = `«${heroData.prompt}»`;
+            if (heroData.prompt && heroData.prompt.trim()) {
                 quoteBox.classList.remove('hidden');
+                quoteBox.innerText = isRu ? `«${heroData.prompt.trim()}»` : `"${heroData.prompt.trim()}"`;
             } else {
                 quoteBox.classList.add('hidden');
             }
-
-            drawHexagram('hex-from-canvas', fromHex.bits, '#38bdf8');
-            drawHexagram('hex-to-canvas', toHex.bits, '#c084fc');
         }
 
-        function drawHexagram(canvasId, bits, color) {
-            const cvs = document.getElementById(canvasId);
-            if (!cvs) return;
-            const ctx = cvs.getContext('2d');
-            const w = cvs.width; const h = cvs.height;
-            ctx.clearRect(0, 0, w, h);
+        function toggleDeepNarrative() {
+            hapticImpact('light');
+            deepNarrativeOpen = !deepNarrativeOpen;
+            const proSt = loadProState();
+            const hasAccess = proSt.isPro || proSt.usedCount <= FREE_DEEP_LIMIT;
+            const box = document.getElementById(hasAccess ? 's4-deep-unlocked' : 's4-deep-locked');
+            const chev = document.getElementById('s4-deep-toggle-chevron');
 
-            const gap = h / 7;
-            ctx.lineWidth = Math.max(4, Math.round(h / 17));
-            ctx.lineCap = 'round';
-            ctx.strokeStyle = color;
-
-            const pad = Math.round(w * 0.14);
-            const midGap = Math.round(w * 0.08);
-
-            for (let i = 0; i < 6; i++) {
-                const y = h - (i + 1) * gap;
-                const isYang = bits[i] === 1;
-                if (isYang) {
-                    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w - pad, y); ctx.stroke();
-                } else {
-                    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(w / 2 - midGap, y); ctx.stroke();
-                    ctx.beginPath(); ctx.moveTo(w / 2 + midGap, y); ctx.lineTo(w - pad, y); ctx.stroke();
-                }
+            if (deepNarrativeOpen) {
+                box.classList.remove('hidden');
+                if (chev) chev.innerText = '▲';
+            } else {
+                box.classList.add('hidden');
+                if (chev) chev.innerText = '▼';
             }
         }
 
-        function bindCardImage(imgId, canvasId, src, fallbackFn, code) {
-            const img = document.getElementById(imgId);
-            const cvs = document.getElementById(canvasId);
-            if (!src) {
-                img.classList.add('hidden');
-                cvs.classList.remove('hidden');
-                fallbackFn(canvasId, code);
-                return;
-            }
-            img.onload = () => {
-                img.classList.remove('hidden');
-                cvs.classList.add('hidden');
-            };
-            img.onerror = () => {
-                img.classList.add('hidden');
-                cvs.classList.remove('hidden');
-                fallbackFn(canvasId, code);
-            };
-            img.src = src;
+        function goToScreen5() {
+            hapticImpact('medium');
+            renderSynthesisData();
+            showScreen(5);
         }
 
+        function renderSynthesisData() {
+            if (!activeOutcome) return;
+            const isRu = currentLang === 'RU';
+            const dict = I18N[currentLang];
+            const phaseObj = HERO_CLOCK_PHASES[heroData.stageIndex];
+            const toHex = getHexagramDetails(activeOutcome.toNum);
+            const mood = dict.moods[heroData.moodIndex];
+            const attFirst = (isRu ? mood.attentionRu : mood.attentionEn)[0];
+
+            document.getElementById('l1-title').innerText = `${phaseObj.icon} ${dict.heroStages[heroData.stageIndex]}`;
+            document.getElementById('l1-text').innerText = isRu ? phaseObj.keyRu : phaseObj.keyEn;
+
+            document.getElementById('l2-title').innerText = isRu ? toHex.titleRu : toHex.titleEn;
+            document.getElementById('l2-text').innerText = isRu ? toHex.adviceRu : toHex.adviceEn;
+
+            document.getElementById('l3-title').innerText = isRu ? mood.paceRu : mood.paceEn;
+            document.getElementById('l3-text').innerText = attFirst.text;
+
+            const classicCard = activeOutcome.classic;
+            const zenCard = activeOutcome.zen;
+
+            document.getElementById('showcase-classic-name').innerText = isRu ? classicCard.nameRu : classicCard.nameEn;
+            document.getElementById('showcase-zen-name').innerText = isRu ? (zenCard.nameRu || zenCard.title) : (zenCard.nameEn || zenCard.title);
+
+            renderCardArtwork('classic', classicCard);
+            renderCardArtwork('zen', zenCard);
+        }
+
+        // ==================== MODALS: CARD, HEXAGRAM, 64-ATLAS, HERO LEGEND, JOURNAL ====================
         function openCardModal(deckType) {
             if (!activeOutcome) return;
-            hapticImpact('medium');
-            const lang = currentLang.toLowerCase();
+            hapticImpact('light');
+            const isRu = currentLang === 'RU';
             const isClassic = deckType === 'classic';
             const card = isClassic ? activeOutcome.classic : activeOutcome.zen;
 
-            const badge = document.getElementById('modal-deck-badge');
-            badge.innerText = isClassic
-                ? (lang === 'ru' ? 'АРХЕТИП ВЕКТОРА' : 'VECTOR ARCHETYPE')
-                : (lang === 'ru' ? 'ОШО ДЗЕН • КАРТОЧКА СОСТОЯНИЯ' : 'OSHO ZEN • STATE CARD');
-            badge.className = isClassic
-                ? 'inline-block text-[10px] font-orbitron uppercase tracking-widest px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30'
-                : 'inline-block text-[10px] font-orbitron uppercase tracking-widest px-2 py-0.5 rounded bg-violet-400/15 text-violet-300 border border-violet-400/30';
+            document.getElementById('modal-deck-badge').innerText = isClassic
+                ? (isRu ? 'АРХЕТИП ВЕКТОРА' : 'VECTOR ARCHETYPE')
+                : (isRu ? 'КАРТОЧКА СОСТОЯНИЯ • ОШО ДЗЕН' : 'STATE CARD • OSHO ZEN');
+            document.getElementById('modal-card-title').innerText = isRu ? (card.nameRu || card.title) : (card.nameEn || card.title);
+            document.getElementById('modal-card-keywords').innerText = isRu ? (card.keywordsRu || '') : (card.keywordsEn || '');
+            document.getElementById('modal-card-meaning').innerText = isRu ? (card.meaningRu || '') : (card.meaningEn || '');
+            document.getElementById('modal-hex-link').innerText = isRu
+                ? `${activeOutcome.hexMut} — ${activeOutcome.hexDesc.ru}`
+                : `${activeOutcome.hexMut} — ${activeOutcome.hexDesc.en}`;
 
-            document.getElementById('modal-card-title').innerText = lang === 'ru' ? card.nameRu : card.nameEn;
-            document.getElementById('modal-card-keywords').innerText = lang === 'ru' ? card.keywordsRu : card.keywordsEn;
-            document.getElementById('modal-card-meaning').innerText = lang === 'ru' ? card.meaningRu : card.meaningEn;
-            document.getElementById('modal-hex-link').innerText = `${activeOutcome.hexMut} — ${activeOutcome.hexDesc[lang]}`;
-
-            const modalImg = document.getElementById('modal-card-img');
+            const img = document.getElementById('modal-card-img');
             if (card.img) {
-                modalImg.onload = () => modalImg.classList.remove('hidden');
-                modalImg.onerror = () => modalImg.classList.add('hidden');
-                modalImg.src = card.img;
+                img.onload = () => img.classList.remove('hidden');
+                img.onerror = () => img.classList.add('hidden');
+                img.src = card.img;
             } else {
-                modalImg.classList.add('hidden');
+                img.classList.add('hidden');
             }
 
             const modal = document.getElementById('card-modal');
@@ -3450,233 +2804,914 @@
             syncTelegramBackButton(currentScreen);
         }
 
-        function goToScreen5() {
-            hapticImpact('medium');
-            renderSynthesisData();
-            showScreen(5);
+        function openHexagramModal(roleOrNum) {
+            hapticImpact('light');
+            const isRu = currentLang === 'RU';
+            let num = 24;
+            let roleLabel = '';
+
+            if (roleOrNum === 'from' && activeOutcome) {
+                num = activeOutcome.fromNum;
+                roleLabel = isRu ? `ИСХОДНЫЙ КОД • #${num}` : `ORIGIN CODE • #${num}`;
+            } else if (roleOrNum === 'to' && activeOutcome) {
+                num = activeOutcome.toNum;
+                roleLabel = isRu ? `ВЕКТОР СДВИГА • #${num}` : `SHIFT CODE • #${num}`;
+            } else {
+                num = Number(roleOrNum) || 1;
+                roleLabel = isRu ? `КОД 64-МАТРИЦЫ • #${num}` : `64-MATRIX CODE • #${num}`;
+            }
+
+            const hex = getHexagramDetails(num);
+            document.getElementById('hex-modal-role').innerText = roleLabel;
+            document.getElementById('hex-modal-title').innerText = isRu ? hex.titleRu : hex.titleEn;
+            document.getElementById('hex-modal-trigrams').innerText = isRu ? hex.trigramsRu : hex.trigramsEn;
+            document.getElementById('hex-modal-canon').innerText = isRu ? hex.canonRu : hex.canonEn;
+            document.getElementById('hex-modal-image').innerText = isRu ? hex.imageRu : hex.imageEn;
+            document.getElementById('hex-modal-advice').innerText = isRu ? hex.adviceRu : hex.adviceEn;
+            drawHexagram('hex-modal-canvas', hex.bits);
+
+            const modal = document.getElementById('hex-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            syncTelegramBackButton(currentScreen);
         }
 
-        function renderSynthesisData() {
-            if (!activeOutcome) return;
-            const lang = currentLang.toLowerCase();
-            const isRu = lang === 'ru';
+        function closeHexagramModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('hex-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function openAtlasFromHexModal() {
+            closeHexagramModal();
+            openIChingAtlas();
+            switchAtlasTab('db');
+        }
+
+        function openIChingAtlas() {
+            hapticImpact('light');
+            const modal = document.getElementById('iching-atlas-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            switchAtlasTab('about');
+            renderAtlasHexList('');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closeIChingAtlas() {
+            hapticImpact('light');
+            const modal = document.getElementById('iching-atlas-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function switchAtlasTab(tab) {
+            hapticImpact('selection');
+            const btnAbout = document.getElementById('atlas-tab-about');
+            const btnDb = document.getElementById('atlas-tab-db');
+            const viewAbout = document.getElementById('atlas-view-about');
+            const viewDb = document.getElementById('atlas-view-db');
+
+            if (tab === 'about') {
+                btnAbout.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 transition-all';
+                btnDb.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-indigo-950/70 text-indigo-200 border border-indigo-400/30 transition-all';
+                viewAbout.classList.remove('hidden');
+                viewDb.classList.add('hidden');
+                viewDb.classList.remove('flex');
+            } else {
+                btnDb.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 transition-all';
+                btnAbout.className = 'flex-1 py-2 px-3 rounded-xl font-orbitron text-xs font-bold bg-indigo-950/70 text-indigo-200 border border-indigo-400/30 transition-all';
+                viewAbout.classList.add('hidden');
+                viewDb.classList.remove('hidden');
+                viewDb.classList.add('flex');
+            }
+        }
+
+        function renderAtlasHexList(query = '') {
+            const grid = document.getElementById('atlas-hex-grid');
+            if (!grid) return;
+            const isRu = currentLang === 'RU';
+            const q = query.trim().toLowerCase();
+            let html = '';
+
+            for (let i = 1; i <= 64; i++) {
+                const h = HEXAGRAM_META[i];
+                const title = isRu ? `#${i} ${h.ru}` : `#${i} ${h.en}`;
+                const sub = isRu ? h.keyRu : h.keyEn;
+                if (q && !title.toLowerCase().includes(q) && !sub.toLowerCase().includes(q)) continue;
+
+                const bars = [...h.bits].reverse().map(b => b === 1
+                    ? `<span class="block w-5 h-[2px] bg-sky-300"></span>`
+                    : `<span class="flex justify-between w-5"><span class="w-2 h-[2px] bg-violet-300"></span><span class="w-2 h-[2px] bg-violet-300"></span></span>`
+                ).join('');
+
+                html += `
+                    <button type="button" onclick="openHexagramModal(${i})" class="glass-card p-2.5 rounded-xl text-left flex items-center space-x-2.5 cursor-pointer">
+                        <div class="flex flex-col space-y-[2px] p-1.5 rounded bg-cyber-bg/90 border border-indigo-400/25 shrink-0">
+                            ${bars}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-orbitron text-xs font-bold text-white truncate">${title}</div>
+                            <div class="text-[11px] text-gray-400 line-clamp-2 leading-tight">${sub}</div>
+                        </div>
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function openHeroLegendModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('hero-legend-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            selectLegendSector(legendSelectedPhaseIdx, false);
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closeHeroLegendModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('hero-legend-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function selectLegendSector(idx, openModal = false) {
+            hapticImpact('selection');
+            legendSelectedPhaseIdx = idx;
+            const isRu = currentLang === 'RU';
             const dict = I18N[currentLang];
-            const mood = dict.moods[heroData.moodIndex];
-            const stageName = dict.heroStages[heroData.stageIndex];
-            const phNum = HERO_CLOCK_PHASES[heroData.stageIndex]?.num || "05";
-            const firstAtt = (isRu ? mood.attentionRu : mood.attentionEn)[0];
+            const p = HERO_CLOCK_PHASES[idx];
 
-            document.getElementById('l1-title').innerText = `[${isRu ? 'Фаза' : 'Ph.'} ${phNum}] ${stageName}`;
-            document.getElementById('l1-text').innerText = `${mood.icon} ${mood.title.split('/')[0].trim()} (${dict.archetypes[heroData.archetypeIndex]})`;
+            document.getElementById('hl-wheel-container').innerHTML = buildHeroClockSVG(idx, new Set(), 'legend');
+            document.getElementById('hl-sector-badge').innerText = isRu ? `СЕКТОР ${p.num} / 12` : `SECTOR ${p.num} / 12`;
+            document.getElementById('hl-sector-title').innerText = `${p.icon} ${dict.heroStages[idx]}`;
+            document.getElementById('hl-sector-archetype').innerText = isRu ? p.archRu : p.archEn;
+            document.getElementById('hl-sector-desc').innerText = isRu ? p.descRu : p.descEn;
 
-            document.getElementById('l2-title').innerText = activeOutcome.hexMut;
-            document.getElementById('l2-text').innerText = activeOutcome.hexDesc[lang];
+            const miniGrid = document.getElementById('hl-mini-stages-grid');
+            miniGrid.innerHTML = HERO_CLOCK_PHASES.map((item, i) => {
+                const active = i === idx;
+                return `
+                    <button type="button" onclick="selectLegendSector(${i}, true)"
+                            class="p-2 rounded-xl border text-left transition-all cursor-pointer flex items-center space-x-2 ${active ? 'bg-gradient-to-r from-sky-400/20 to-violet-500/25 border-sky-400 text-white' : 'bg-cyber-bg/80 border-indigo-400/20 text-gray-300 hover:border-indigo-400/50'}">
+                        <span class="text-sm shrink-0">${item.icon}</span>
+                        <span class="font-orbitron text-[10px] font-bold truncate">${dict.heroStages[i]}</span>
+                    </button>
+                `;
+            }).join('');
 
-            document.getElementById('l3-title').innerText = firstAtt.tag;
-            document.getElementById('l3-text').innerText = firstAtt.text;
-
-            document.getElementById('showcase-classic-name').innerText = activeOutcome.classic.title;
-            document.getElementById('showcase-zen-name').innerText = activeOutcome.zen.title.toUpperCase();
-
-            bindCardImage('showcase-classic-img', 'showcase-classic-canvas', activeOutcome.classic.img, drawClassicTarot, activeOutcome.classic.title);
-            bindCardImage('showcase-zen-img', 'showcase-zen-canvas', activeOutcome.zen.img, (cId, code) => drawZenTarot(cId, code, activeOutcome.zen), activeOutcome.zen.title);
-        }
-
-        function drawClassicTarot(canvasId, code) {
-            const cvs = document.getElementById(canvasId);
-            if (!cvs) return;
-            const ctx = cvs.getContext('2d');
-            const w = cvs.width; const h = cvs.height;
-            const grad = ctx.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, '#09152b'); grad.addColorStop(0.5, '#1e1b4b'); grad.addColorStop(1, '#060711');
-            ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
-
-            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4; ctx.strokeRect(6, 6, w - 12, h - 12);
-            ctx.lineWidth = 1.5; ctx.strokeRect(10, 10, w - 20, h - 20);
-
-            ctx.save(); ctx.translate(w / 2, h / 2 - 14);
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
-            ctx.beginPath(); ctx.arc(0, 0, 48, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
-            ctx.restore();
-
-            ctx.fillStyle = 'rgba(6, 7, 17, 0.88)';
-            ctx.fillRect(12, h - 58, w - 24, 26);
-            ctx.strokeStyle = '#38bdf8'; ctx.strokeRect(12, h - 58, w - 24, 26);
-            ctx.fillStyle = '#38bdf8'; ctx.font = '600 10px Cinzel, serif'; ctx.textAlign = 'center';
-            ctx.fillText(code, w / 2, h - 41);
-        }
-
-        function drawZenTarot(canvasId, code, cardObj = {}) {
-            const cvs = document.getElementById(canvasId);
-            if (!cvs) return;
-            const ctx = cvs.getContext('2d');
-            const w = cvs.width; const h = cvs.height;
-            const suit = cardObj.suit || 'major';
-            const palettes = {
-                major:    { c1: '#818cf8', c2: '#311042', border: '#c084fc', label: 'MAJOR' },
-                fire:     { c1: '#6366f1', c2: '#3b0764', border: '#a855f7', label: 'FIRE' },
-                water:    { c1: '#38bdf8', c2: '#0c4a6e', border: '#7dd3fc', label: 'WATER' },
-                clouds:   { c1: '#a78bfa', c2: '#1e1b4b', border: '#c4b5fd', label: 'CLOUDS' },
-                rainbows: { c1: '#60a5fa', c2: '#2e1065', border: '#a78bfa', label: 'RAINBOWS' }
-            };
-            const pal = palettes[suit] || palettes.major;
-
-            const grad = ctx.createRadialGradient(w/2, h/2 - 10, 8, w/2, h/2, w * 0.95);
-            grad.addColorStop(0, pal.c1);
-            grad.addColorStop(0.45, pal.c2);
-            grad.addColorStop(1, '#060711');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, w, h);
-
-            ctx.strokeStyle = pal.border;
-            ctx.lineWidth = 2.5;
-            ctx.strokeRect(6, 6, w - 12, h - 12);
-
-            ctx.fillStyle = 'rgba(6, 7, 17, 0.78)';
-            ctx.fillRect(14, 14, w - 28, 20);
-            ctx.fillStyle = pal.border;
-            ctx.font = '700 9px Orbitron, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(`#${cardObj.id || '00'} • ${pal.label}`, w / 2, 27);
-
-            ctx.save();
-            ctx.translate(w / 2, h / 2 - 12);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-            ctx.lineWidth = 2.5;
-            ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 1.65); ctx.stroke();
-            ctx.fillStyle = '#ffffff';
-            ctx.beginPath(); ctx.arc(0, 0, 9, 0, Math.PI * 2); ctx.fill();
-            ctx.restore();
-
-            ctx.fillStyle = 'rgba(6, 7, 17, 0.88)';
-            ctx.fillRect(12, h - 60, w - 24, 28);
-            ctx.strokeStyle = pal.border;
-            ctx.strokeRect(12, h - 60, w - 24, 28);
-            ctx.fillStyle = pal.border;
-            ctx.font = '700 9.5px Orbitron, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(code.slice(0, 20), w / 2, h - 42);
-        }
-
-        // ==================== THREE.JS 64-NODE HYPERCUBE (SLOW PRESENCE RHYTHM) ====================
-        let scene, camera, renderer;
-        let hypercubeGroup, heroOrbitalRing, laserBeam;
-
-        function init3D() {
-            const container = document.getElementById('canvas-container');
-            scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(0, 0, 18);
-
-            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            container.appendChild(renderer.domElement);
-
-            scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-            const bluePoint = new THREE.PointLight(0x38bdf8, 2, 50);
-            bluePoint.position.set(10, 10, 10);
-            scene.add(bluePoint);
-
-            hypercubeGroup = new THREE.Group();
-            const outerGeo = new THREE.BoxGeometry(5.5, 5.5, 5.5);
-            const outerEdges = new THREE.EdgesGeometry(outerGeo);
-            const outerMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45 });
-            hypercubeGroup.add(new THREE.LineSegments(outerEdges, outerMat));
-
-            const innerGeo = new THREE.BoxGeometry(2.5, 2.5, 2.5);
-            const innerEdges = new THREE.EdgesGeometry(innerGeo);
-            const innerMat = new THREE.LineBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0.55 });
-            hypercubeGroup.add(new THREE.LineSegments(innerEdges, innerMat));
-            scene.add(hypercubeGroup);
-
-            heroOrbitalRing = new THREE.Group();
-            const ringGeo = new THREE.RingGeometry(9.2, 9.4, 64);
-            const ringMat = new THREE.MeshBasicMaterial({ color: 0x6366f1, side: THREE.DoubleSide, transparent: true, opacity: 0.2 });
-            heroOrbitalRing.add(new THREE.Mesh(ringGeo, ringMat));
-
-            for (let i = 0; i < 12; i++) {
-                const angle = (i / 12) * Math.PI * 2;
-                const nodeGeo = new THREE.SphereGeometry(0.2, 16, 16);
-                const nodeMat = new THREE.MeshBasicMaterial({ color: i === 3 ? 0xc084fc : 0x38bdf8 });
-                const node = new THREE.Mesh(nodeGeo, nodeMat);
-                node.position.set(Math.cos(angle) * 9.3, Math.sin(angle) * 9.3, 0);
-                heroOrbitalRing.add(node);
+            if (openModal) {
+                openPhaseDetailModal(idx);
             }
-            scene.add(heroOrbitalRing);
-
-            const laserGeo = new THREE.CylinderGeometry(0.04, 0.04, 10, 8);
-            const laserMat = new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0 });
-            laserBeam = new THREE.Mesh(laserGeo, laserMat);
-            laserBeam.rotation.z = Math.PI / 3;
-            scene.add(laserBeam);
-
-            window.addEventListener('resize', onWindowResize);
-            animate3D();
         }
 
-        function trigger3DCameraZoomAndLaser() {
-            if (!laserBeam) return;
-            laserBeam.material.opacity = 1;
-            let op = 1;
-            const flash = setInterval(() => {
-                op -= 0.025;
-                laserBeam.material.opacity = op;
-                if (op <= 0) {
-                    laserBeam.material.opacity = 0;
-                    clearInterval(flash);
+        function openPhaseDetailModal(idx) {
+            hapticImpact('light');
+            const safeIdx = (idx >= 0 && idx < 12) ? idx : 0;
+            const isRu = currentLang === 'RU';
+            const dict = I18N[currentLang];
+            const p = HERO_CLOCK_PHASES[safeIdx];
+
+            document.getElementById('phase-modal-badge').innerText = isRu
+                ? `ФАЗА ${p.num} / 12 • ${p.zoneRu.toUpperCase()}`
+                : `PHASE ${p.num} / 12 • ${p.zoneEn.toUpperCase()}`;
+            document.getElementById('phase-modal-title').innerText = `${p.icon} ${dict.heroStages[safeIdx]}`;
+            document.getElementById('phase-modal-archetype').innerText = isRu ? p.archRu : p.archEn;
+            document.getElementById('phase-modal-deep').innerText = isRu ? p.deepRu : p.deepEn;
+            document.getElementById('phase-modal-shadow').innerText = isRu ? p.shadowRu : p.shadowEn;
+            document.getElementById('phase-modal-key').innerText = isRu ? p.keyRu : p.keyEn;
+
+            const modal = document.getElementById('phase-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closePhaseDetailModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('phase-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function openJournalModal() {
+            hapticImpact('light');
+            renderJournalView();
+            const modal = document.getElementById('journal-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closeJournalModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('journal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function selectChronicleClockPhase(idx) {
+            selectedClockPhaseIdx = idx;
+            renderJournalView();
+            openPhaseDetailModal(idx);
+        }
+
+        function renderJournalView() {
+            const isRu = currentLang === 'RU';
+            const dict = I18N[currentLang];
+            const entries = loadJournal();
+            const analyticsBox = document.getElementById('journal-analytics-box');
+            const listBox = document.getElementById('journal-entries-list');
+
+            document.getElementById('journal-modal-title').innerText = isRu
+                ? `Хроника Пути (${entries.length})`
+                : `Hero Chronicle (${entries.length})`;
+
+            if (entries.length === 0) {
+                analyticsBox.innerHTML = `
+                    <p class="text-xs text-gray-300 text-center py-2">
+                        ${isRu
+                            ? 'Твоя хроника пока пуста. Пройди первый чек-ин до точки бифуркации, чтобы открыть 1-ю главу.'
+                            : 'Your chronicle is empty. Complete a bifurcation check-in to unlock Chapter 1.'}
+                    </p>
+                `;
+                listBox.innerHTML = '';
+                return;
+            }
+
+            const visitedSet = new Set(entries.map(e => e.stageIndex ?? 4));
+            const latestIdx = selectedClockPhaseIdx !== null ? selectedClockPhaseIdx : (entries[0].stageIndex ?? 4);
+            const phaseObj = HERO_CLOCK_PHASES[latestIdx];
+
+            analyticsBox.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center gap-3">
+                    <div class="w-40 h-40 shrink-0">${buildHeroClockSVG(latestIdx, visitedSet, 'chronicle')}</div>
+                    <div class="flex-1 space-y-1 text-center sm:text-left">
+                        <span class="text-[10px] font-orbitron uppercase tracking-wider text-sky-300">
+                            ${isRu ? `Открыто фаз круга: ${visitedSet.size} из 12` : `Wheel phases explored: ${visitedSet.size} of 12`}
+                        </span>
+                        <h4 class="font-orbitron text-sm font-bold text-white">${phaseObj.icon} ${dict.heroStages[latestIdx]}</h4>
+                        <p class="text-xs text-gray-300 leading-snug">${isRu ? phaseObj.descRu : phaseObj.descEn}</p>
+                    </div>
+                </div>
+            `;
+
+            listBox.innerHTML = entries.map((e, idx) => {
+                const dateStr = new Date(e.ts).toLocaleDateString(isRu ? 'ru-RU' : 'en-US', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+                const stIdx = e.stageIndex ?? 4;
+                return `
+                    <div class="bg-cyber-bg/85 p-3 rounded-xl border border-indigo-400/20 space-y-1">
+                        <div class="flex items-center justify-between text-[10px] font-orbitron text-gray-400">
+                            <span class="text-sky-300 font-bold">#${entries.length - idx} • ${HERO_CLOCK_PHASES[stIdx].icon} ${dict.heroStages[stIdx]}</span>
+                            <span>${dateStr}</span>
+                        </div>
+                        <div class="text-xs text-white font-semibold">
+                            ${e.moodIcon} ${isRu ? e.moodTitleRu.split('/')[0].trim() : e.moodTitleEn.split('/')[0].trim()} ➔ <span class="text-violet-300">${e.hexMut}</span>
+                        </div>
+                        ${e.prompt ? `<p class="text-[11px] text-gray-400 italic truncate">«${e.prompt}»</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearJournal() {
+            hapticImpact('medium');
+            try { localStorage.removeItem(JOURNAL_STORAGE_KEY); } catch (_) {}
+            selectedClockPhaseIdx = null;
+            updateJournalCounterBadge();
+            renderJournalView();
+        }
+
+        // ==================== NAVIGATION & SCREEN 1 / SCREEN 2 BUILDERS ====================
+        function showScreen(idx) {
+            currentScreen = idx;
+            for (let i = 0; i <= 5; i++) {
+                const sec = document.getElementById(`screen-${i}`);
+                if (!sec) continue;
+                if (i === idx) {
+                    sec.classList.remove('hidden-screen');
+                    sec.classList.add('active-screen');
+                } else {
+                    sec.classList.remove('active-screen');
+                    sec.classList.add('hidden-screen');
                 }
-            }, 45);
+            }
+            const ind = document.getElementById('step-indicator');
+            if (ind) ind.innerText = idx === 0 ? '64' : `${idx}/5`;
+            syncTelegramBackButton(idx);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function onWindowResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
+        function startJourneyFromLanding() {
+            hapticImpact('medium');
+            showScreen(1);
         }
 
-        function animate3D() {
-            requestAnimationFrame(animate3D);
-            if (document.hidden) return;
-            if (hypercubeGroup) {
-                hypercubeGroup.rotation.x += 0.0018 * threeSpeedMultiplier;
-                hypercubeGroup.rotation.y += 0.0032 * threeSpeedMultiplier;
-            }
-            if (heroOrbitalRing) {
-                heroOrbitalRing.rotation.z -= 0.0007 * threeSpeedMultiplier;
-            }
-            renderer.render(scene, camera);
+        function goToScreen2() {
+            hapticImpact('medium');
+            renderScreen2State();
+            showScreen(2);
+        }
+
+        function goToScreen3() {
+            hapticImpact('medium');
+            requestMotionPermissionIfNeeded();
+            setupEntropyRitual();
+            showScreen(3);
         }
 
         function restartApp() {
             hapticImpact('medium');
             cleanupEntropySensors();
-            closeCardModal();
-            closeJournalModal();
-            closeHexagramModal();
-            closeIChingAtlas();
-            closePremiumModal();
-            closePhaseDetailModal();
-            closeHeroLegendModal();
-            closeShareStudio();
-            entropyProgress = 0;
+            activeOutcome = null;
             threeSpeedMultiplier = 1.0;
-            deepNarrativeOpen = false;
-            document.getElementById('custom-prompt').value = "";
-            heroData.prompt = "";
             showScreen(1);
-            updateStaticUI();
         }
 
-        window.onload = function() {
-            init3D();
-            updateStaticUI();
-            updateJournalBadge();
-            updateProUI();
-            initTelegramWebApp();
-        };
+        function toggleRoleDrawer() {
+            hapticImpact('light');
+            roleDrawerOpen = !roleDrawerOpen;
+            const drawer = document.getElementById('s1-role-drawer');
+            const chev = document.getElementById('s1-role-chevron');
+            if (roleDrawerOpen) {
+                drawer.classList.remove('hidden');
+                if (chev) chev.innerText = '▲';
+            } else {
+                drawer.classList.add('hidden');
+                if (chev) chev.innerText = '▼';
+            }
+        }
+
+        function onHeroNameChange(val) {
+            heroData.name = val.trim() || (currentLang === 'RU' ? 'Странник' : 'Wanderer');
+            updateUserGreetingAndAvatar();
+        }
+
+        function updateUserGreetingAndAvatar() {
+            const dict = I18N[currentLang];
+            const greetEl = document.getElementById('s1-greeting');
+            const defaultName = currentLang === 'RU' ? 'Странник' : 'Wanderer';
+            if (greetEl) {
+                greetEl.innerText = (heroData.name && heroData.name !== defaultName)
+                    ? dict.s1GreetingNamed.replace('{name}', heroData.name)
+                    : dict.s1GreetingDefault;
+            }
+
+            const imgEl = document.getElementById('user-avatar-img');
+            const fbEl = document.getElementById('user-avatar-fallback');
+            if (fbEl) {
+                fbEl.innerText = (heroData.name || 'С').charAt(0).toUpperCase();
+            }
+            if (imgEl && heroData.photoUrl) {
+                imgEl.onload = () => {
+                    imgEl.classList.remove('hidden');
+                    if (fbEl) fbEl.classList.add('hidden');
+                };
+                imgEl.onerror = () => {
+                    imgEl.classList.add('hidden');
+                    if (fbEl) fbEl.classList.remove('hidden');
+                };
+                imgEl.src = heroData.photoUrl;
+            }
+        }
+
+        function renderScreen1CheckIn() {
+            const dict = I18N[currentLang];
+            const container = document.getElementById('mood-cards-container');
+            if (container) {
+                container.innerHTML = dict.moods.map((m, idx) => {
+                    const sel = idx === heroData.moodIndex;
+                    return `
+                        <div onclick="selectMood(${idx})" class="glass-card ${sel ? 'selected' : ''} p-3 rounded-xl flex items-center space-x-3 cursor-pointer">
+                            <span class="text-2xl shrink-0">${m.icon}</span>
+                            <div class="min-w-0 flex-1">
+                                <div class="font-orbitron text-xs sm:text-sm font-bold text-white">${m.title}</div>
+                                <div class="text-xs text-gray-400 truncate">${m.desc}</div>
+                            </div>
+                            <span class="text-xs font-orbitron ${sel ? 'text-sky-300' : 'text-gray-600'}">${sel ? '●' : '○'}</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const pills = document.getElementById('archetype-pills');
+            if (pills) {
+                pills.innerHTML = dict.archetypes.map((arch, idx) => {
+                    const sel = idx === heroData.archetypeIndex;
+                    return `
+                        <button type="button" onclick="selectArchetype(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-orbitron border transition-all cursor-pointer ${sel ? 'bg-sky-400/20 border-sky-400 text-sky-200 font-bold' : 'bg-cyber-bg/80 border-indigo-400/20 text-gray-400 hover:text-white'}">
+                            ${arch}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const sum = document.getElementById('s1-role-summary');
+            if (sum) {
+                sum.innerText = currentLang === 'RU'
+                    ? `⚙️ Режим: ${dict.archetypes[heroData.archetypeIndex]}`
+                    : `⚙️ Mode: ${dict.archetypes[heroData.archetypeIndex]}`;
+            }
+            updateUserGreetingAndAvatar();
+        }
+
+        function selectMood(idx) {
+            hapticImpact('selection');
+            heroData.moodIndex = idx;
+            renderScreen1CheckIn();
+        }
+
+        function selectArchetype(idx) {
+            hapticImpact('selection');
+            heroData.archetypeIndex = idx;
+            renderScreen1CheckIn();
+        }
+
+        function renderScreen2State() {
+            const dict = I18N[currentLang];
+            const mood = dict.moods[heroData.moodIndex];
+            document.getElementById('s2-dynamic-question').innerText = mood.nextQuestion;
+            document.getElementById('s2-empathy-reply').innerText = mood.empathy;
+
+            const vBox = document.getElementById('vectors-container');
+            if (vBox) {
+                vBox.innerHTML = dict.vectors.map((v, idx) => {
+                    const sel = idx === heroData.vectorIndex;
+                    return `
+                        <div onclick="selectVector(${idx})" class="glass-card ${sel ? 'selected' : ''} p-3 rounded-xl flex items-start space-x-2.5 cursor-pointer">
+                            <span class="text-xl shrink-0 mt-0.5">${v.icon}</span>
+                            <div class="min-w-0">
+                                <div class="font-orbitron text-xs font-bold text-white">${v.title}</div>
+                                <div class="text-[11px] text-gray-400 leading-tight mt-0.5">${v.sub}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function selectVector(idx) {
+            hapticImpact('selection');
+            heroData.vectorIndex = idx;
+            heroData.stageIndex = I18N[currentLang].vectors[idx].stageIdx;
+            renderScreen2State();
+        }
+
+        function onQuestionInput(val) {
+            heroData.prompt = val;
+            const lower = val.toLowerCase();
+            if (/(выбор|решить|или|сомнен|развилк|choice|decide|either|doubt)/.test(lower)) heroData.nlpVector = 'doubt';
+            else if (/(кризис|страх|больно|рушит|тяжело|тревог|crisis|fear|pain|stuck)/.test(lower)) heroData.nlpVector = 'crisis';
+            else if (/(проект|запуск|хочу|рост|бизнес|сделать|project|launch|start|build)/.test(lower)) heroData.nlpVector = 'action';
+            else if (/(устал|пауза|выдох|сил нет|tired|exhaust|rest|drain)/.test(lower)) heroData.nlpVector = 'tired';
+            else heroData.nlpVector = 'flow';
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = I18N[lang];
+
+            const btnRu = document.getElementById('lang-ru');
+            const btnEn = document.getElementById('lang-en');
+            if (lang === 'RU') {
+                btnRu.className = 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 shadow-glow-cyan';
+                btnEn.className = 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all text-gray-400 hover:text-white';
+            } else {
+                btnEn.className = 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 shadow-glow-cyan';
+                btnRu.className = 'px-1.5 py-1 text-[10px] font-orbitron font-semibold rounded transition-all text-gray-400 hover:text-white';
+            }
+
+            document.getElementById('nav-log-label').innerText = dict.navLog;
+            document.getElementById('s0-badge').innerText = dict.s0Badge;
+            document.getElementById('s0-title').innerHTML = dict.s0TitleHtml;
+            document.getElementById('s0-mission').innerHTML = dict.s0MissionHtml;
+            document.getElementById('s0-chip1-t').innerText = dict.s0Chip1T;
+            document.getElementById('s0-chip1-s').innerText = dict.s0Chip1S;
+            document.getElementById('s0-chip2-t').innerText = dict.s0Chip2T;
+            document.getElementById('s0-chip2-s').innerText = dict.s0Chip2S;
+            document.getElementById('s0-chip3-t').innerText = dict.s0Chip3T;
+            document.getElementById('s0-chip3-s').innerText = dict.s0Chip3S;
+            document.getElementById('s0-btn-start').innerText = dict.s0BtnStart;
+            document.getElementById('s0-iching-guide-btn').innerText = dict.s0GuideBtn;
+            document.getElementById('s0-hero-legend-btn').innerText = dict.s0HeroLegendBtn;
+            document.getElementById('s0-returning-link').innerText = dict.s0ReturningLink;
+
+            document.getElementById('hl-badge').innerText = dict.hlBadge;
+            document.getElementById('hl-title').innerText = dict.hlTitle;
+            document.getElementById('hl-top-prompt').innerText = dict.hlTopPrompt;
+            document.getElementById('hl-sector-open-btn').innerText = dict.hlOpenSectorBtn;
+            document.getElementById('hl-essay-title').innerText = dict.hlEssayTitle;
+            document.getElementById('hl-essay-p1').innerHTML = dict.hlEssayP1;
+            document.getElementById('hl-essay-p2').innerHTML = dict.hlEssayP2;
+
+            document.getElementById('s1-subtitle').innerText = dict.s1Subtitle;
+            document.getElementById('s1-arch-hint').innerText = dict.s1ArchHint;
+            document.getElementById('s1-btn-text').innerText = dict.s1BtnText;
+
+            document.getElementById('s2-prompt-label').innerText = dict.s2PromptLabel;
+            document.getElementById('custom-prompt').placeholder = dict.s2PromptPlaceholder;
+            document.getElementById('s2-btn-text').innerText = dict.s2BtnText;
+
+            document.getElementById('ritual-type-badge').innerText = dict.s3Badge;
+            document.getElementById('s3-title').innerText = dict.s3Title;
+            document.getElementById('s3-prompt-instruction').innerText = dict.s3Prompt;
+            document.getElementById('entropy-sphere-cta').innerText = dict.s3SphereCta;
+            document.getElementById('s3-prog-label').innerText = dict.s3ProgLabel;
+
+            document.getElementById('s4-title').innerText = dict.s4Title;
+            document.getElementById('s4-subtitle').innerText = dict.s4Subtitle;
+            document.getElementById('s4-box1-hdr').innerText = dict.s4Box1Hdr;
+            document.getElementById('s4-atlas-btn').innerText = dict.s4AtlasBtn;
+            document.getElementById('s4-legend-btn').innerText = dict.s4LegendBtn;
+            document.getElementById('s4-att-hdr').innerText = dict.s4AttHdr;
+            document.getElementById('s4-box2-hdr').innerText = dict.s4Box2Hdr;
+            document.getElementById('s4-next-phase-lbl').innerText = dict.s4NextPhaseLbl;
+            document.getElementById('s4-share-btn').innerText = dict.s4ShareBtn;
+            document.getElementById('s4-btn-text').innerText = dict.s4BtnText;
+
+            document.getElementById('s5-title').innerText = dict.s5Title;
+            document.getElementById('s5-subtitle').innerText = dict.s5Subtitle;
+            document.getElementById('l1-tag').innerText = dict.l1Tag;
+            document.getElementById('l2-tag').innerText = dict.l2Tag;
+            document.getElementById('l3-tag').innerText = dict.l3Tag;
+            document.getElementById('showcase-classic-hdr').innerText = dict.showcaseClassicHdr;
+            document.getElementById('showcase-zen-hdr').innerText = dict.showcaseZenHdr;
+            document.getElementById('classic-tap-hint').innerText = dict.tapHint;
+            document.getElementById('zen-tap-hint').innerText = dict.tapHint;
+            document.getElementById('modal-hex-hdr').innerText = dict.modalHexHdr;
+            document.getElementById('s5-log-btn').innerText = dict.s5LogBtn;
+            document.getElementById('s5-send-btn').innerText = dict.s5SendBtn;
+            document.getElementById('s5-reset-btn').innerText = dict.s5ResetBtn;
+            document.getElementById('hex-modal-back-label').innerText = dict.hexBackLabel;
+            document.getElementById('phase-modal-back-label').innerText = dict.hexBackLabel;
+            document.getElementById('hex-modal-atlas-cta').innerText = dict.hexAtlasCta;
+
+            updateGeometryButtonUI();
+            updateJournalCounterBadge();
+            updateProStatusUI();
+            renderScreen1CheckIn();
+            renderScreen2State();
+            if (activeOutcome) {
+                renderScreen4Mutation();
+                renderSynthesisData();
+            }
+        }
+
+        // ==================== THREE.JS SACRED GEOMETRY WITH SOFT ADDITIVE GLOW ====================
+        let scene, camera, renderer;
+        let matrix64Group = null;
+        let icosaSphereGroup = null;
+        let activeSacredGroup = null;
+        let threeGeomMode = 'matrix64'; // 'matrix64' | 'icosahedron'
+        let matrixNodeHalos = [];
+        let matrixBitRings = [];
+        let icosaInnerCore = null;
+        let icosaOuterGlow = null;
+
+        function createSoftGlowSpriteTexture() {
+            const c = document.createElement('canvas');
+            c.width = 128;
+            c.height = 128;
+            const ctx = c.getContext('2d');
+            const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+            g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            g.addColorStop(0.22, 'rgba(186, 230, 253, 0.85)');
+            g.addColorStop(0.55, 'rgba(129, 140, 248, 0.28)');
+            g.addColorStop(1, 'rgba(6, 7, 17, 0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 128, 128);
+            const tex = new THREE.CanvasTexture(c);
+            return tex;
+        }
+
+        function buildMatrix64Group(glowTex) {
+            const grp = new THREE.Group();
+            const coords = [];
+            const spacing = 1.18;
+
+            // 4x4x4 = 64 sacred lattice nodes
+            for (let x = 0; x < 4; x++) {
+                for (let y = 0; y < 4; y++) {
+                    for (let z = 0; z < 4; z++) {
+                        coords.push(new THREE.Vector3(
+                            (x - 1.5) * spacing,
+                            (y - 1.5) * spacing,
+                            (z - 1.5) * spacing
+                        ));
+                    }
+                }
+            }
+
+            // Synaptic lattice filaments connecting orthogonal & diagonal neighbors
+            const linePositions = [];
+            const lineColors = [];
+            const cCyan = new THREE.Color(0x38bdf8);
+            const cViolet = new THREE.Color(0xa855f7);
+
+            for (let i = 0; i < coords.length; i++) {
+                for (let j = i + 1; j < coords.length; j++) {
+                    const d = coords[i].distanceTo(coords[j]);
+                    if (d <= spacing * 1.05) {
+                        linePositions.push(coords[i].x, coords[i].y, coords[i].z);
+                        linePositions.push(coords[j].x, coords[j].y, coords[j].z);
+                        const mix = (i + j) / 128;
+                        const col = cCyan.clone().lerp(cViolet, mix);
+                        lineColors.push(col.r, col.g, col.b, col.r, col.g, col.b);
+                    }
+                }
+            }
+
+            const lineGeo = new THREE.BufferGeometry();
+            lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
+            lineGeo.setAttribute('color', new THREE.Float32BufferAttribute(lineColors, 3));
+            const lineMat = new THREE.LineBasicMaterial({
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.22,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            grp.add(new THREE.LineSegments(lineGeo, lineMat));
+
+            // 64 luminous glowing nodes (Sprite halos + core points)
+            matrixNodeHalos = [];
+            coords.forEach((pos, idx) => {
+                const isEven = idx % 2 === 0;
+                const spMat = new THREE.SpriteMaterial({
+                    map: glowTex,
+                    color: isEven ? 0x38bdf8 : 0xc084fc,
+                    transparent: true,
+                    opacity: 0.58,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const sp = new THREE.Sprite(spMat);
+                sp.position.copy(pos);
+                const baseScale = isEven ? 0.34 : 0.30;
+                sp.scale.set(baseScale, baseScale, 1);
+                sp.userData = { phase: idx * 0.37, baseScale };
+                grp.add(sp);
+                matrixNodeHalos.push(sp);
+            });
+
+            // 6 concentric tilted orbital rings representing the 6 lines of a hexagram
+            matrixBitRings = [];
+            for (let r = 0; r < 6; r++) {
+                const radius = 2.65 + r * 0.14;
+                const ringGeo = new THREE.RingGeometry(radius - 0.008, radius + 0.008, 72);
+                const ringMat = new THREE.MeshBasicMaterial({
+                    color: r % 2 === 0 ? 0x38bdf8 : 0xa855f7,
+                    side: THREE.DoubleSide,
+                    transparent: true,
+                    opacity: 0.14,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const ring = new THREE.Mesh(ringGeo, ringMat);
+                ring.rotation.x = (Math.PI / 5) * (r - 2.5);
+                ring.rotation.y = (Math.PI / 6) * r;
+                grp.add(ring);
+                matrixBitRings.push(ring);
+            }
+
+            return grp;
+        }
+
+        function buildIcosahedralSphereGroup(glowTex) {
+            const grp = new THREE.Group();
+
+            // Outer geodesic icosahedron wireframe with soft additive glow
+            const outerGeo = new THREE.IcosahedronGeometry(2.45, 2);
+            const outerMat = new THREE.MeshBasicMaterial({
+                color: 0x38bdf8,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.19,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            icosaOuterGlow = new THREE.Mesh(outerGeo, outerMat);
+            grp.add(icosaOuterGlow);
+
+            // Mid sacred dual polyhedron
+            const midGeo = new THREE.IcosahedronGeometry(1.75, 1);
+            const midMat = new THREE.MeshBasicMaterial({
+                color: 0x818cf8,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.25,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            grp.add(new THREE.Mesh(midGeo, midMat));
+
+            // Inner radiant core
+            const innerGeo = new THREE.OctahedronGeometry(0.95, 1);
+            const innerMat = new THREE.MeshBasicMaterial({
+                color: 0xc084fc,
+                wireframe: true,
+                transparent: true,
+                opacity: 0.36,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            icosaInnerCore = new THREE.Mesh(innerGeo, innerMat);
+            grp.add(icosaInnerCore);
+
+            // Central volumetric light halo sprite
+            const centerHaloMat = new THREE.SpriteMaterial({
+                map: glowTex,
+                color: 0x6366f1,
+                transparent: true,
+                opacity: 0.45,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const centerHalo = new THREE.Sprite(centerHaloMat);
+            centerHalo.scale.set(4.6, 4.6, 1);
+            grp.add(centerHalo);
+
+            // Vertex light nodes on the icosahedron
+            const posAttr = midGeo.attributes.position;
+            const seen = new Set();
+            for (let i = 0; i < posAttr.count; i++) {
+                const vx = posAttr.getX(i);
+                const vy = posAttr.getY(i);
+                const vz = posAttr.getZ(i);
+                const key = `${vx.toFixed(2)}_${vy.toFixed(2)}_${vz.toFixed(2)}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
+
+                const nodeMat = new THREE.SpriteMaterial({
+                    map: glowTex,
+                    color: seen.size % 2 === 0 ? 0x38bdf8 : 0xe879f9,
+                    transparent: true,
+                    opacity: 0.65,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const node = new THREE.Sprite(nodeMat);
+                node.position.set(vx, vy, vz);
+                node.scale.set(0.28, 0.28, 1);
+                grp.add(node);
+            }
+
+            return grp;
+        }
+
+        function updateGeometryButtonUI() {
+            const iconEl = document.getElementById('nav-geom-icon');
+            const lblEl = document.getElementById('nav-geom-label');
+            const isRu = currentLang === 'RU';
+            if (!iconEl || !lblEl) return;
+
+            if (threeGeomMode === 'matrix64') {
+                iconEl.innerText = '🧬';
+                lblEl.innerText = '64';
+            } else {
+                iconEl.innerText = '🔮';
+                lblEl.innerText = isRu ? 'СФЕРА' : 'SPHERE';
+            }
+        }
+
+        function toggleThreeGeometryMode() {
+            hapticImpact('light');
+            threeGeomMode = threeGeomMode === 'matrix64' ? 'icosahedron' : 'matrix64';
+            try { localStorage.setItem(GEOM_STORAGE_KEY, threeGeomMode); } catch (_) {}
+
+            if (matrix64Group && icosaSphereGroup) {
+                matrix64Group.visible = threeGeomMode === 'matrix64';
+                icosaSphereGroup.visible = threeGeomMode === 'icosahedron';
+                activeSacredGroup = threeGeomMode === 'matrix64' ? matrix64Group : icosaSphereGroup;
+            }
+            updateGeometryButtonUI();
+        }
+
+        function initThreeJS() {
+            const container = document.getElementById('canvas-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            try {
+                const savedMode = localStorage.getItem(GEOM_STORAGE_KEY);
+                if (savedMode === 'matrix64' || savedMode === 'icosahedron') {
+                    threeGeomMode = savedMode;
+                }
+            } catch (_) {}
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.z = 7.4;
+
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            container.appendChild(renderer.domElement);
+
+            const glowTex = createSoftGlowSpriteTexture();
+            matrix64Group = buildMatrix64Group(glowTex);
+            icosaSphereGroup = buildIcosahedralSphereGroup(glowTex);
+
+            matrix64Group.visible = threeGeomMode === 'matrix64';
+            icosaSphereGroup.visible = threeGeomMode === 'icosahedron';
+            activeSacredGroup = threeGeomMode === 'matrix64' ? matrix64Group : icosaSphereGroup;
+
+            scene.add(matrix64Group);
+            scene.add(icosaSphereGroup);
+            updateGeometryButtonUI();
+
+            window.addEventListener('resize', () => {
+                if (!camera || !renderer) return;
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            const clock = new THREE.Clock();
+            const animate = () => {
+                requestAnimationFrame(animate);
+                const t = clock.getElapsedTime();
+                const entRatio = currentScreen === 3 ? (entropyProgress / 100) : 0;
+
+                if (matrix64Group && matrix64Group.visible) {
+                    matrix64Group.rotation.y += 0.0024 * threeSpeedMultiplier;
+                    matrix64Group.rotation.x += 0.0012 * threeSpeedMultiplier;
+
+                    const breathe = 1 + Math.sin(t * 1.15) * 0.03 + entRatio * 0.08;
+                    matrix64Group.scale.set(breathe, breathe, breathe);
+
+                    for (let i = 0; i < matrixNodeHalos.length; i++) {
+                        const sp = matrixNodeHalos[i];
+                        const pulse = 0.78 + 0.28 * Math.sin(t * 2.1 + sp.userData.phase);
+                        const s = sp.userData.baseScale * pulse * (1 + entRatio * 0.25);
+                        sp.scale.set(s, s, 1);
+                    }
+
+                    const lockedRings = Math.floor(entRatio * 6);
+                    for (let r = 0; r < matrixBitRings.length; r++) {
+                        const ring = matrixBitRings[r];
+                        ring.rotation.z += (r % 2 === 0 ? 0.003 : -0.003) * threeSpeedMultiplier;
+                        ring.material.opacity = (currentScreen === 3 && r < lockedRings) ? 0.44 : 0.14;
+                    }
+                }
+
+                if (icosaSphereGroup && icosaSphereGroup.visible) {
+                    icosaSphereGroup.rotation.y += 0.0025 * threeSpeedMultiplier;
+                    icosaSphereGroup.rotation.x += 0.0013 * threeSpeedMultiplier;
+
+                    const breathe = 1 + Math.sin(t * 1.25) * 0.04 + entRatio * 0.1;
+                    icosaSphereGroup.scale.set(breathe, breathe, breathe);
+
+                    if (icosaInnerCore) {
+                        icosaInnerCore.rotation.y -= 0.005 * threeSpeedMultiplier;
+                        icosaInnerCore.rotation.z += 0.004 * threeSpeedMultiplier;
+                        icosaInnerCore.material.opacity = 0.34 + 0.14 * Math.sin(t * 2.2) + entRatio * 0.22;
+                    }
+                    if (icosaOuterGlow) {
+                        icosaOuterGlow.material.opacity = 0.18 + 0.06 * Math.cos(t * 1.6) + entRatio * 0.15;
+                    }
+                }
+
+                renderer.render(scene, camera);
+            };
+            animate();
+        }
+
+        // ==================== BOOTSTRAP ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            if (tg) {
+                try {
+                    tg.ready();
+                    tg.expand();
+                    if (tg.setHeaderColor) tg.setHeaderColor('#060711');
+                    if (tg.setBackgroundColor) tg.setBackgroundColor('#060711');
+
+                    const u = tg.initDataUnsafe?.user;
+                    if (u) {
+                        heroData.tgId = u.id;
+                        heroData.name = u.first_name || u.username || "Странник";
+                        heroData.photoUrl = u.photo_url || "";
+                        const nameInput = document.getElementById('hero-name-input');
+                        if (nameInput) nameInput.value = heroData.name;
+                    }
+
+                    if (tg.BackButton) {
+                        tgBackHandler = () => handleGlobalBack();
+                        tg.BackButton.onClick(tgBackHandler);
+                    }
+                } catch (_) {}
+            }
+
+            initThreeJS();
+            setLanguage('RU');
+            showScreen(0);
+        });
     </script>
 </body>
 </html>
