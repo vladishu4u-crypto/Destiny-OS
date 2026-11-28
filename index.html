@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Destiny OS v1.3.0 — Telegram Mini App</title>
+    <title>Destiny OS v1.4.0 — Telegram Mini App</title>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <!-- Tailwind CSS -->
@@ -90,7 +90,7 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(129, 140, 248, 0.14);
-            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .glass-card:hover, .glass-card.selected {
             border-color: rgba(56, 189, 248, 0.72);
@@ -102,18 +102,18 @@
             border-color: #818cf8;
         }
 
-        /* CONTEMPLATIVE, SLOW CINEMATIC SCREEN TRANSITIONS (SPEED -> PRESENCE) */
+        /* CONTEMPLATIVE 1.8s BLURRED SCREEN TRANSITIONS (FROM SPEED TO PRESENCE) */
         .screen-view {
-            transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                        filter 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                        visibility 1.15s;
+            transition: opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 1.8s;
         }
         .screen-view.hidden-screen {
             opacity: 0;
             pointer-events: none !important;
-            transform: translateY(18px) scale(0.975);
-            filter: blur(10px);
+            transform: translateY(22px) scale(0.97);
+            filter: blur(14px);
             position: absolute;
             top: 0; left: 0; right: 0;
             visibility: hidden;
@@ -126,26 +126,27 @@
             visibility: visible;
         }
 
-        /* DEEP, EXTENDED QUANTUM COLLAPSE FLASH (~3.2s BREATHING DISSOLVE) */
+        /* 5-SECOND DEEP QUANTUM COLLAPSE FLASH ("ENTERING PRESENCE") */
         #quantum-flash-overlay {
             background: radial-gradient(circle at center,
-                rgba(240, 249, 255, 0.96) 0%,
-                rgba(186, 230, 253, 0.85) 28%,
-                rgba(129, 140, 248, 0.65) 58%,
-                rgba(6, 7, 17, 0.92) 100%);
+                rgba(240, 249, 255, 0.98) 0%,
+                rgba(186, 230, 253, 0.90) 30%,
+                rgba(129, 140, 248, 0.74) 60%,
+                rgba(6, 7, 17, 0.95) 100%);
             opacity: 0;
             pointer-events: none;
             backdrop-filter: blur(0px);
             -webkit-backdrop-filter: blur(0px);
-            transition: opacity 2.6s cubic-bezier(0.16, 1, 0.3, 1),
-                        backdrop-filter 2.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 2.2s cubic-bezier(0.16, 1, 0.3, 1),
+                        backdrop-filter 2.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
         #quantum-flash-overlay.flash-burst {
             opacity: 1;
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-                        backdrop-filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: auto;
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        backdrop-filter 1.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         @keyframes pulseCore {
@@ -153,7 +154,7 @@
             50% { transform: scale(1.055); box-shadow: 0 0 46px rgba(168, 85, 247, 0.45); }
         }
         .core-breathe {
-            animation: pulseCore var(--pulse-speed, 4.8s) ease-in-out infinite;
+            animation: pulseCore var(--pulse-speed, 5.2s) ease-in-out infinite;
         }
         @keyframes shakeSphere {
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
@@ -168,7 +169,7 @@
             50% { transform: translate3d(22px, -18px, 0) scale(1.08); }
         }
         .aurora-orb {
-            animation: ambientFloat 26s ease-in-out infinite;
+            animation: ambientFloat 28s ease-in-out infinite;
         }
     </style>
 </head>
@@ -181,11 +182,14 @@
         <div class="aurora-orb absolute -bottom-28 left-1/4 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl" style="animation-delay: -17s;"></div>
     </div>
 
-    <!-- EXTENDED QUANTUM COLLAPSE FLASH OVERLAY (PRESENCE TRANSITION) -->
+    <!-- 5-SECOND QUANTUM COLLAPSE FLASH OVERLAY (PRESENCE TRANSITION) -->
     <div id="quantum-flash-overlay" class="fixed inset-0 z-50 pointer-events-none flex items-center justify-center">
-        <div id="quantum-flash-caption" class="opacity-0 transition-opacity duration-700 text-center px-6">
-            <span class="font-orbitron text-xs sm:text-sm tracking-[0.28em] uppercase text-slate-900 font-black drop-shadow">
-                КОЛЛАПС ВОЛНЫ • ПРИСУТСТВИЕ
+        <div id="quantum-flash-caption" class="opacity-0 transition-opacity duration-1000 text-center px-6 space-y-2">
+            <span id="quantum-flash-main-text" class="block font-orbitron text-xs sm:text-base tracking-[0.26em] uppercase text-slate-950 font-black drop-shadow">
+                КОЛЛАПС ВОЛНЫ • ВХОД В ПРИСУТСТВИЕ
+            </span>
+            <span id="quantum-flash-sub-text" class="block font-rajdhani text-xs sm:text-sm tracking-wider text-slate-800 font-semibold">
+                Отбеливание фон Неймана ➔ 6D-массив ➔ SHA-256
             </span>
         </div>
     </div>
@@ -194,21 +198,26 @@
     <div id="canvas-container" class="fixed inset-0 z-0 pointer-events-none"></div>
 
     <!-- FIXED TOP NAVBAR -->
-    <header class="fixed top-0 left-0 right-0 z-40 h-14 glass-panel border-b border-indigo-500/25 px-3 md:px-6 flex items-center justify-between pointer-events-auto">
-        <div onclick="showScreen(0)" class="flex items-center space-x-1.5 sm:space-x-2 cursor-pointer group min-w-0" title="О проекте">
+    <header class="fixed top-0 left-0 right-0 z-40 h-14 glass-panel border-b border-indigo-500/25 px-2.5 md:px-6 flex items-center justify-between pointer-events-auto">
+        <div onclick="showScreen(0)" class="flex items-center space-x-1.5 cursor-pointer group min-w-0" title="О проекте">
             <div id="core-status-dot" class="w-2 h-2 rounded-full bg-sky-400 animate-pulse shrink-0"></div>
             <h1 class="font-orbitron font-extrabold text-xs sm:text-base md:text-lg tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-violet-400 group-hover:brightness-125 transition-all truncate">
                 DESTINY OS
             </h1>
             <span id="app-revision-badge" class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-sky-400/10 text-sky-300 border border-sky-400/30 font-orbitron font-bold shrink-0">
-                v1.3.0
+                v1.4.0
             </span>
-            <span id="step-indicator" class="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded bg-indigo-950/70 text-indigo-200 border border-indigo-400/25 font-orbitron shrink-0">
+            <span id="step-indicator" class="hidden md:inline-block text-[9px] px-1.5 py-0.5 rounded bg-indigo-950/70 text-indigo-200 border border-indigo-400/25 font-orbitron shrink-0">
                 64
             </span>
         </div>
 
-        <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+        <div class="flex items-center space-x-1 sm:space-x-1.5 shrink-0">
+            <!-- TACTILE SOUND TUNING FORK TOGGLE (WEB AUDIO API) -->
+            <button onclick="toggleAudioAmbient()" id="nav-sound-btn" title="Акустический камертон (Web Audio)" class="px-2 py-1 text-[10px] font-orbitron font-bold rounded-lg bg-indigo-500/15 text-indigo-200 border border-indigo-400/35 hover:bg-indigo-500/25 transition-all flex items-center justify-center cursor-pointer">
+                <span id="nav-sound-icon">🔇</span>
+            </button>
+
             <!-- 3D SACRED GEOMETRY SWITCHER (64-NODES MATRIX <-> ICOSAHEDRAL SPHERE) -->
             <button onclick="toggleThreeGeometryMode()" id="nav-geom-btn" title="Переключить 3D-матрицу фона" class="px-2 py-1 text-[10px] font-orbitron font-bold rounded-lg bg-sky-500/15 text-sky-200 border border-sky-400/35 hover:bg-sky-500/25 transition-all flex items-center space-x-1 cursor-pointer">
                 <span id="nav-geom-icon">🧬</span>
@@ -222,7 +231,7 @@
             </button>
 
             <!-- HISTORY / HERO MYTH BUTTON -->
-            <button onclick="openJournalModal()" class="px-2.5 py-1 text-xs font-orbitron font-semibold rounded-lg bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-500/30 transition-all flex items-center space-x-1.5">
+            <button onclick="openJournalModal()" class="px-2 py-1 text-xs font-orbitron font-semibold rounded-lg bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-500/30 transition-all flex items-center space-x-1">
                 <span>🧭</span>
                 <span id="nav-log-label" class="hidden sm:inline">ИСТОРИЯ</span>
                 <span id="nav-log-count" class="px-1.5 py-0.2 rounded-full bg-gradient-to-r from-sky-400 to-violet-500 text-slate-950 text-[10px] font-black">0</span>
@@ -391,26 +400,26 @@
             </div>
         </section>
 
-        <!-- ==================== SCREEN 3: MULTIMODAL ENTROPY CORE ==================== -->
+        <!-- ==================== SCREEN 3: HONEST VON NEUMANN ENTROPY CORE ==================== -->
         <section id="screen-3" class="screen-view hidden-screen w-full min-h-[calc(100dvh-4.5rem)] flex flex-col items-center justify-center py-2 pointer-events-auto">
             <div class="w-full max-w-md mx-auto flex flex-col items-center justify-center text-center space-y-4">
                 
                 <div class="space-y-1">
                     <span id="ritual-type-badge" class="inline-block text-[10px] font-orbitron uppercase tracking-widest text-violet-300 bg-violet-500/15 px-3 py-1 rounded-full border border-violet-400/30">
-                        Квантовая Энтропия • От Скорости к Присутствию
+                        Экстрактор фон Неймана • 6D-Массив • SHA-256
                     </span>
                     <h2 id="s3-title" class="font-orbitron text-xl md:text-2xl font-bold tracking-wide text-white">
                         Встряхни девайс или зажми ядро
                     </h2>
                     <p id="s3-prompt-instruction" class="text-xs text-gray-300 px-3">
-                        Твоё физическое движение (встряска телефона, удержание или росчерк) мягко замедляет бег и схлопывает неопределённость в 6-битный код.
+                        Сырые импульсы (XYZ-акселерометр, джиттер и касания) отбеливаются по фон Нейману в несмещённый 6D-вектор и хешируются SHA-256.
                     </p>
                 </div>
 
                 <div id="ritual-ui-container"
                      onmousedown="startHoldEntropy(event)" onmouseup="stopHoldEntropy(event)" onmouseleave="stopHoldEntropy(event)"
                      ontouchstart="onCoreTouchStart(event)" ontouchmove="onCoreTouchMove(event)" ontouchend="onCoreTouchEnd(event)"
-                     class="w-full glass-panel p-5 rounded-3xl border-2 border-indigo-400/45 shadow-glow-cyan min-h-[260px] flex flex-col items-center justify-center relative overflow-hidden cursor-pointer select-none">
+                     class="w-full glass-panel p-5 rounded-3xl border-2 border-indigo-400/45 shadow-glow-cyan min-h-[270px] flex flex-col items-center justify-center relative overflow-hidden cursor-pointer select-none">
                     
                     <div id="live-hex-bits" class="flex flex-col space-y-1.5 mb-3 opacity-90">
                     </div>
@@ -422,9 +431,13 @@
                         </span>
                     </div>
 
-                    <div class="mt-3 flex items-center justify-center gap-2 text-[10px] font-orbitron">
+                    <!-- VON NEUMANN TELEMETRY BADGES -->
+                    <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-orbitron">
                         <span id="entropy-bits-badge" class="px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">
-                            0 БИТ ЭНТРОПИИ
+                            0 БИТ VN
+                        </span>
+                        <span id="entropy-discarded-badge" class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-200 border border-indigo-400/30">
+                            ОТСЕЯНО ШУМА: 0
                         </span>
                         <span id="entropy-source-badge" class="px-2 py-0.5 rounded bg-violet-500/15 text-violet-200 border border-violet-400/30">
                             ОЖИДАНИЕ ИМПУЛЬСА
@@ -499,6 +512,9 @@
                     </div>
 
                     <p id="s4-mutation-desc" class="text-xs text-gray-200 leading-relaxed bg-cyber-bg/65 p-2.5 rounded-xl border border-indigo-400/15"></p>
+                    <div id="s4-vn-proof-line" class="text-[10px] font-orbitron text-sky-300/80 bg-cyber-bg/80 px-2.5 py-1.5 rounded-lg border border-sky-400/20 truncate">
+                        VN-6D ➔ SHA-256: ...
+                    </div>
                 </div>
 
                 <!-- 2. ATTENTION BEACON -->
@@ -701,7 +717,6 @@
 
             <!-- SCROLLABLE PREVIEW & CUSTOMIZATION -->
             <div class="space-y-3 overflow-y-auto pr-1 flex-1">
-                <!-- GENERATED HIGH-RES VISUAL ARTIFACT CARD PREVIEW -->
                 <div class="bg-cyber-bg/95 p-3 rounded-2xl border border-indigo-400/30 flex flex-col items-center space-y-2">
                     <canvas id="share-card-canvas" width="540" height="675" class="w-full max-w-[270px] h-auto rounded-xl border border-sky-400/40 shadow-glow-cyan"></canvas>
                     <span id="sh-card-hint" class="text-[10px] font-orbitron text-gray-400 text-center">
@@ -709,13 +724,11 @@
                     </span>
                 </div>
 
-                <!-- PRIVACY TOGGLE FOR PERSONAL PROMPT -->
                 <label class="flex items-center justify-between bg-cyber-bg/80 px-3 py-2 rounded-xl border border-indigo-400/20 cursor-pointer">
                     <span id="sh-privacy-label" class="text-xs text-gray-300">Показывать мой личный запрос в тексте</span>
                     <input type="checkbox" id="sh-include-prompt" onchange="updateSharePreview()" class="w-4 h-4 accent-sky-400 rounded cursor-pointer">
                 </label>
 
-                <!-- SOCIAL HOOK / MESSAGE PREVIEW -->
                 <div class="bg-cyber-bg/85 p-3 rounded-xl border border-indigo-400/25 space-y-1">
                     <div class="flex items-center justify-between">
                         <span id="sh-msg-hdr" class="text-[10px] font-orbitron uppercase tracking-wider text-violet-300">
@@ -727,7 +740,6 @@
                 </div>
             </div>
 
-            <!-- PRIMARY SHARE ACTIONS -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-indigo-400/20 shrink-0">
                 <button onclick="downloadOrShareVisualCard()" class="py-3 px-4 bg-indigo-500/20 hover:bg-indigo-500/35 border border-sky-400/50 text-sky-200 font-orbitron font-bold text-xs rounded-xl transition-all flex items-center justify-center space-x-1.5">
                     <span>🖼️</span>
@@ -738,6 +750,25 @@
                     <span id="sh-btn-tg">Отправить в Telegram</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- ANDROID TELEGRAM NATIVE IMAGE LONG-PRESS FALLBACK MODAL (z-[68]) -->
+    <div id="android-image-modal" onclick="closeAndroidImageModal()" class="fixed inset-0 z-[68] hidden items-center justify-center bg-slate-950/95 backdrop-blur-xl p-4">
+        <div onclick="event.stopPropagation()" class="glass-panel max-w-sm w-full rounded-2xl border border-sky-400/60 p-4 space-y-3 text-center shadow-glow-cyan max-h-[92dvh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <span class="text-[10px] font-orbitron uppercase tracking-wider text-sky-300">Готовая карточка PNG</span>
+                <button onclick="closeAndroidImageModal()" class="w-8 h-8 rounded-lg bg-indigo-500/25 hover:bg-indigo-500/40 text-white font-orbitron text-sm flex items-center justify-center cursor-pointer">
+                    ✕
+                </button>
+            </div>
+            <div class="bg-sky-400/10 border border-sky-400/35 rounded-xl px-3 py-2 text-xs text-sky-100 leading-snug">
+                👆 <strong>Зажми картинку пальцем</strong> на 1 секунду ➔ выбери <strong>«Сохранить в галерею»</strong> или <strong>«Поделиться»</strong>.
+            </div>
+            <img id="android-preview-img" src="" alt="Destiny OS Card" class="w-full max-w-[280px] mx-auto rounded-xl border border-indigo-400/45 shadow-glow-magenta select-auto" style="user-select: auto; -webkit-touch-callout: default;">
+            <button onclick="executeTelegramShare()" class="w-full py-3 px-4 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500 text-slate-950 font-orbitron font-black text-xs rounded-xl shadow-glow-cyan hover:brightness-110 transition-all">
+                📡 Отправить текстом в чат Telegram
+            </button>
         </div>
     </div>
 
@@ -848,7 +879,7 @@
 
             <div class="text-center space-y-2 pt-1">
                 <span class="inline-block text-[10px] font-orbitron uppercase tracking-widest px-3 py-1 rounded-full bg-violet-500/20 text-violet-200 border border-violet-400/40">
-                    ✦ DESTINY OS v1.3.0 • ГЛУБОКАЯ НАВИГАЦИЯ
+                    ✦ DESTINY OS v1.4.0 • ГЛУБОКАЯ НАВИГАЦИЯ
                 </span>
                 <h3 class="font-orbitron text-xl font-black text-white">
                     Расширенный Режим и Поддержка Автора
@@ -921,8 +952,8 @@
                     <p>Вся живая материя и динамика событий подчиняются одной комбинаторной архитектуре: <strong>2⁶ = 64 базовых состояния</strong>. В биологии это 64 кодона ДНК, из которых строится любой организм; в информатике — 6-битное слово; в Книге Перемен — 64 гексаграммы, описывающие все возможные конфигурации жизненного момента.</p>
                 </div>
                 <div class="bg-cyber-bg/85 p-3.5 rounded-xl border border-indigo-400/20 space-y-1.5">
-                    <h4 class="font-orbitron text-xs font-bold text-indigo-300 uppercase">2. Квантовая энтропия Фейнмана</h4>
-                    <p>До момента наблюдения система находится в суперпозиции траекторий. Встряхивая смартфон или касаясь ядра на Экране 3, ты вносишь реальную физическую энтропию в конкретную миллисекунду, схлопывая волну в свой текущий 6-битный узел.</p>
+                    <h4 class="font-orbitron text-xs font-bold text-indigo-300 uppercase">2. Экстрактор фон Неймана и SHA-256</h4>
+                    <p>Живые сенсоры человека имеют физический перекос ритма и инерции. Алгоритм <strong>Джона фон Неймана (1951)</strong> отбрасывает симметричные повторы (<code>00</code> и <code>11</code>) и извлекает только чистые фазовые переходы (<code>01 ➔ 0</code>, <code>10 ➔ 1</code>), формируя 6-мерный координатный массив, который хешируется через <strong>SHA-256</strong> в один из 64 узлов.</p>
                 </div>
                 <div class="bg-cyber-bg/85 p-3.5 rounded-xl border border-violet-400/25 space-y-1.5">
                     <h4 class="font-orbitron text-xs font-bold text-violet-300 uppercase">3. Личный Миф и 12-фазный Цикл Героя</h4>
@@ -1051,9 +1082,9 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC & ENGINE -->
+    <!-- JAVASCRIPT LOGIC & VON NEUMANN ENTROPY ENGINE -->
     <script>
-        const APP_VERSION = 'v1.3.0';
+        const APP_VERSION = 'v1.4.0';
         const JOURNAL_STORAGE_KEY = 'destiny_os_user_journal_v2';
         const PRO_STORAGE_KEY = 'destiny_os_pro_state_v1';
         const GEOM_STORAGE_KEY = 'destiny_os_three_geom_v1';
@@ -1401,12 +1432,13 @@
                     "10. Путь назад", "11. Возрождение", "12. Возвращение с эликсиром"
                 ],
 
-                s3Badge: "Квантовая Энтропия • От Скорости к Присутствию",
+                s3Badge: "Экстрактор фон Неймана • 6D-Массив • SHA-256",
                 s3Title: "Встряхни девайс или зажми ядро",
-                s3Prompt: "Твоё физическое движение (встряска телефона, удержание или росчерк) мягко замедляет бег и схлопывает неопределённость в 6-битный код.",
+                s3Prompt: "Сырые импульсы (XYZ-акселерометр, джиттер и касания) отбеливаются по фон Нейману в несмещённый 6D-вектор и хешируются SHA-256.",
                 s3SphereCta: "ТРЯСИ / ЖМИ",
                 s3ProgLabel: "КОЛЛАПС ВОЛНЫ",
                 s3FlashCaption: "КОЛЛАПС ВОЛНЫ • ВХОД В ПРИСУТСТВИЕ",
+                s3FlashSub: "Отбеливание фон Неймана ➔ 6D-массив ➔ SHA-256",
 
                 s4Title: "Вектор Сдвига Зафиксирован",
                 s4Subtitle: "Нажимай на гексаграммы или фазы круга для глубокого разбора.",
@@ -1543,12 +1575,13 @@
                     "10. The Road Back", "11. Resurrection", "12. Return with Elixir"
                 ],
 
-                s3Badge: "Quantum Entropy • From Speed to Presence",
+                s3Badge: "Von Neumann Extractor • 6D Array • SHA-256",
                 s3Title: "Shake Device or Hold the Core",
-                s3Prompt: "Your physical motion (shaking your phone, holding, or swiping) gently slows the rush and collapses uncertainty into a 6-bit node.",
+                s3Prompt: "Raw sensor pulses (XYZ accelerometer, jitter & touch) are whitened via Von Neumann extraction into an unbiased 6D vector and hashed with SHA-256.",
                 s3SphereCta: "SHAKE / HOLD",
                 s3ProgLabel: "WAVE COLLAPSE",
                 s3FlashCaption: "WAVE COLLAPSE • ENTERING PRESENCE",
+                s3FlashSub: "Von Neumann Whitening ➔ 6D Array ➔ SHA-256",
 
                 s4Title: "Shift Vector Locked",
                 s4Subtitle: "Tap any hexagram or phase on the dial for deep details.",
@@ -1665,6 +1698,51 @@
             nlpVector: "flow"
         };
 
+        // ==================== TACTILE SOUND TUNING FORK (WEB AUDIO API) ====================
+        let audioCtx = null;
+        let soundEnabled = false;
+
+        function toggleAudioAmbient() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('nav-sound-icon');
+            if (icon) icon.innerText = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) audioCtx = new AudioContextClass();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+                playHarmonicTone(432, 0.35, 0.06);
+            }
+        }
+
+        function playHarmonicTone(freq = 432, duration = 0.45, gainPeak = 0.05) {
+            if (!soundEnabled || !audioCtx) return;
+            try {
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.03);
+            } catch (_) {}
+        }
+
+        function playCollapseChord() {
+            if (!soundEnabled) return;
+            [216, 324, 432, 528].forEach((f, idx) => {
+                setTimeout(() => playHarmonicTone(f, 2.8, 0.04), idx * 140);
+            });
+        }
+
         // ==================== HAPTICS & TELEGRAM BACK BUTTON ====================
         function hapticImpact(style = 'light') {
             try { tg?.HapticFeedback?.impactOccurred(style); } catch (_) {}
@@ -1681,7 +1759,8 @@
 
         function syncTelegramBackButton(screenIdx) {
             if (!tg?.BackButton) return;
-            const anyModal = isModalOpen('phase-detail-modal') ||
+            const anyModal = isModalOpen('android-image-modal') ||
+                             isModalOpen('phase-detail-modal') ||
                              isModalOpen('hex-modal') ||
                              isModalOpen('share-studio-modal') ||
                              isModalOpen('hero-legend-modal') ||
@@ -1698,6 +1777,7 @@
         }
 
         function handleGlobalBack() {
+            if (isModalOpen('android-image-modal')) { closeAndroidImageModal(); return; }
             if (isModalOpen('phase-detail-modal')) { closePhaseDetailModal(); return; }
             if (isModalOpen('hex-modal')) { closeHexagramModal(); return; }
             if (isModalOpen('share-studio-modal')) { closeShareStudio(); return; }
@@ -1831,7 +1911,7 @@
             }
         }
 
-        // ==================== SHARE STUDIO: MOMENT SNAPSHOT & HERO CHRONICLE ARC ====================
+        // ==================== SHARE STUDIO + ANDROID TELEGRAM NATIVE IMAGE FALLBACK ====================
         function openShareStudio(mode = 'moment') {
             hapticImpact('medium');
             const entries = loadJournal();
@@ -1849,6 +1929,14 @@
         function closeShareStudio() {
             hapticImpact('light');
             const modal = document.getElementById('share-studio-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            syncTelegramBackButton(currentScreen);
+        }
+
+        function closeAndroidImageModal() {
+            hapticImpact('light');
+            const modal = document.getElementById('android-image-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             syncTelegramBackButton(currentScreen);
@@ -2137,10 +2225,12 @@
             const cvs = document.getElementById('share-card-canvas');
             if (!cvs) return;
             const shareText = buildSharePayloadText();
+            const dataUrl = cvs.toDataURL('image/png');
+            const isAndroidOrTgWebView = /Android/i.test(navigator.userAgent) || Boolean(tg);
 
             try {
                 const blob = await new Promise(resolve => cvs.toBlob(resolve, 'image/png'));
-                if (blob && navigator.canShare && navigator.share) {
+                if (blob && navigator.canShare && navigator.share && !/Android/i.test(navigator.userAgent)) {
                     const file = new File([blob], `destiny_os_${currentShareMode}.png`, { type: 'image/png' });
                     if (navigator.canShare({ files: [file] })) {
                         await navigator.share({
@@ -2151,9 +2241,23 @@
                         return;
                     }
                 }
-                const url = cvs.toDataURL('image/png');
+            } catch (_) {}
+
+            if (isAndroidOrTgWebView) {
+                const prevImg = document.getElementById('android-preview-img');
+                const modal = document.getElementById('android-image-modal');
+                if (prevImg && modal) {
+                    prevImg.src = dataUrl;
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    syncTelegramBackButton(currentScreen);
+                    return;
+                }
+            }
+
+            try {
                 const a = document.createElement('a');
-                a.href = url;
+                a.href = dataUrl;
                 a.download = `destiny_os_${currentShareMode}.png`;
                 document.body.appendChild(a);
                 a.click();
@@ -2181,7 +2285,7 @@
                     const mood = dict.moods[heroData.moodIndex];
                     const phNum = HERO_CLOCK_PHASES[heroData.stageIndex]?.num || "05";
                     const bigDataPayload = {
-                        event: "destiny_bifurcation_v13",
+                        event: "destiny_bifurcation_v14",
                         app_version: APP_VERSION,
                         ts: Date.now(),
                         tg_user_id: heroData.tgId,
@@ -2193,7 +2297,9 @@
                         hex_from: activeOutcome.fromNum,
                         hex_to: activeOutcome.toNum,
                         hexagram: activeOutcome.hexMut,
-                        zen_tarot: activeOutcome.zen.title
+                        zen_tarot: activeOutcome.zen.title,
+                        vn_bits: activeOutcome.entropyBits,
+                        sha256_prefix: activeOutcome.sha256Prefix || ""
                     };
                     try { tg.sendData(JSON.stringify(bigDataPayload)); } catch (_) {}
                 }
@@ -2207,22 +2313,57 @@
             }
         }
 
-        // ==================== MULTIMODAL PHYSICAL ENTROPY ENGINE ====================
+        // ==================== HONEST JOHN VON NEUMANN ENTROPY EXTRACTOR + 6D ARRAY + SHA-256 ====================
         let entropyProgress = 0;
-        let entropyPool = [];
-        let entropyBitsAccumulated = 0;
+        let vnRawBitBuffer = [];
+        let vnWhitenedBits = [];
+        let vnDiscardedPairs = 0;
+        let vn6DArray = [0, 0, 0, 0, 0, 0];
         let lastEntropySource = "";
         let holdInterval = null;
         let shakeListenerAttached = false;
         let lastShakeAccel = { x: 0, y: 0, z: 0 };
         let lastShakeTs = 0;
+        let lastEventPerfTs = performance.now();
         let lastTouchPos = null;
         let hexFlickerInterval = null;
+        let lastLockedLineCount = 0;
+
+        /**
+         * Layer 1 -> Layer 2: Von Neumann Debiasing Extractor (1951)
+         * Reads non-overlapping bit pairs from raw LSB sensor streams:
+         * - 00 and 11 (biased/symmetric inertia) -> DISCARDED
+         * - 01 -> unbiased bit 0
+         * - 10 -> unbiased bit 1
+         */
+        function feedVonNeumannRawWord(word32) {
+            for (let b = 0; b < 16; b++) {
+                vnRawBitBuffer.push((word32 >>> b) & 1);
+            }
+            while (vnRawBitBuffer.length >= 2) {
+                const b1 = vnRawBitBuffer.shift();
+                const b2 = vnRawBitBuffer.shift();
+                if (b1 === b2) {
+                    vnDiscardedPairs++;
+                } else {
+                    const unbiasedBit = (b1 === 0 && b2 === 1) ? 0 : 1;
+                    vnWhitenedBits.push(unbiasedBit);
+                    const axis = (vnWhitenedBits.length - 1) % 6;
+                    vn6DArray[axis] = ((vn6DArray[axis] << 1) | unbiasedBit) >>> 0;
+                }
+            }
+            if (vnWhitenedBits.length > 512) {
+                vnWhitenedBits.splice(0, vnWhitenedBits.length - 512);
+            }
+        }
 
         function harvestPhysicalEntropy(sourceTag, val1 = 0, val2 = 0, progressDelta = 2.6) {
             if (currentScreen !== 3 || entropyProgress >= 100) return;
 
             const nowUs = performance.now();
+            const deltaUs = Math.floor((nowUs - lastEventPerfTs) * 1000);
+            lastEventPerfTs = nowUs;
+
             const cryptoBuf = new Uint32Array(1);
             if (window.crypto?.getRandomValues) {
                 window.crypto.getRandomValues(cryptoBuf);
@@ -2230,16 +2371,15 @@
                 cryptoBuf[0] = Math.floor(Math.random() * 0xffffffff);
             }
 
-            const sample = ((Math.floor(nowUs * 1000) ^ Math.floor(val1 * 997) ^ Math.floor(val2 * 613) ^ cryptoBuf[0]) >>> 0);
-            entropyPool.push(sample);
-            if (entropyPool.length > 64) entropyPool.shift();
+            // Combine raw LSBs from microsecond jitter, sensor coordinates, and hardware noise
+            const rawWord = ((deltaUs & 0xffff) ^ ((Math.floor(val1 * 1013) & 0xff) << 4) ^ ((Math.floor(val2 * 617) & 0xff) << 8) ^ (cryptoBuf[0] & 0xffff)) >>> 0;
+            feedVonNeumannRawWord(rawWord);
 
-            entropyBitsAccumulated += Math.max(4, Math.round(progressDelta * 3.6));
             lastEntropySource = sourceTag;
             entropyProgress = Math.min(100, entropyProgress + progressDelta);
 
-            // Gradually decelerate 3D sacred geometry from speed into calm presence
-            threeSpeedMultiplier = Math.max(0.22, 1 - (entropyProgress / 100) * 0.78);
+            // Decelerate 3D sacred geometry from speed into calm presence
+            threeSpeedMultiplier = Math.max(0.20, 1 - (entropyProgress / 100) * 0.80);
 
             updateEntropyVisuals();
 
@@ -2249,40 +2389,79 @@
             }
         }
 
-        function computeEntropyHash() {
+        /**
+         * Layer 3: Fold 6D Von Neumann phase array + SHA-256 cryptographic digest
+         * Produces collision-free indices for the 64-matrix and 79 state deck.
+         */
+        async function computeVonNeumannSha256Projection() {
+            const payload = new Uint32Array(10);
+            for (let i = 0; i < 6; i++) payload[i] = vn6DArray[i] >>> 0;
+            payload[6] = vnWhitenedBits.length >>> 0;
+            payload[7] = vnDiscardedPairs >>> 0;
+            payload[8] = Math.floor(performance.now() * 1000) >>> 0;
+            if (window.crypto?.getRandomValues) {
+                const salt = new Uint32Array(1);
+                window.crypto.getRandomValues(salt);
+                payload[9] = salt[0];
+            } else {
+                payload[9] = Date.now() >>> 0;
+            }
+
+            if (window.crypto?.subtle?.digest) {
+                try {
+                    const hashBuf = await window.crypto.subtle.digest('SHA-256', payload.buffer);
+                    const view = new DataView(hashBuf);
+                    const u32_0 = view.getUint32(0, false);
+                    const u32_1 = view.getUint32(4, false);
+                    const hexStr = Array.from(new Uint8Array(hashBuf))
+                        .slice(0, 6)
+                        .map(b => b.toString(16).padStart(2, '0'))
+                        .join('');
+                    return { u32_0, u32_1, hexPrefix: hexStr };
+                } catch (_) {}
+            }
+
+            // Fallback Murmur-style avalanche if subtle crypto is unavailable in an older WebView
             let h = 2166136261 >>> 0;
-            for (let i = 0; i < entropyPool.length; i++) {
-                h ^= entropyPool[i];
+            for (let i = 0; i < payload.length; i++) {
+                h ^= payload[i];
                 h = Math.imul(h, 16777619) >>> 0;
             }
-            return h >>> 0;
+            return { u32_0: h >>> 0, u32_1: ((h ^ 0x9e3779b9) >>> 0), hexPrefix: (h >>> 0).toString(16).padStart(8, '0') };
         }
 
         function updateEntropyVisuals() {
             updateEntropyBar(entropyProgress);
             const isRu = currentLang === 'RU';
             const bitsEl = document.getElementById('entropy-bits-badge');
+            const discEl = document.getElementById('entropy-discarded-badge');
             const srcEl = document.getElementById('entropy-source-badge');
-            if (bitsEl) bitsEl.innerText = `${entropyBitsAccumulated} ${isRu ? 'БИТ ЭНТРОПИИ' : 'BITS ENTROPY'}`;
+
+            if (bitsEl) bitsEl.innerText = `${vnWhitenedBits.length} ${isRu ? 'БИТ VN' : 'VN BITS'}`;
+            if (discEl) discEl.innerText = `${isRu ? 'ОТСЕЯНО ШУМА:' : 'BIAS DROPPED:'} ${vnDiscardedPairs}`;
             if (srcEl && lastEntropySource) srcEl.innerText = lastEntropySource;
 
             const lockedLinesCount = Math.floor((entropyProgress / 100) * 6);
+            if (lockedLinesCount > lastLockedLineCount) {
+                const scaleFreqs = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
+                playHarmonicTone(scaleFreqs[Math.min(5, lockedLinesCount - 1)], 0.55, 0.045);
+                lastLockedLineCount = lockedLinesCount;
+            }
             renderLiveHexStabilizer(lockedLinesCount);
 
             if (activeSacredGroup) {
-                activeSacredGroup.rotation.y += 0.042 * threeSpeedMultiplier;
-                activeSacredGroup.rotation.x += 0.028 * threeSpeedMultiplier;
+                activeSacredGroup.rotation.y += 0.04 * threeSpeedMultiplier;
+                activeSacredGroup.rotation.x += 0.025 * threeSpeedMultiplier;
             }
         }
 
         function renderLiveHexStabilizer(lockedCount) {
             const box = document.getElementById('live-hex-bits');
             if (!box) return;
-            const hash = computeEntropyHash();
             let html = '';
             for (let line = 5; line >= 0; line--) {
                 const isLocked = (5 - line) < lockedCount;
-                const bit = isLocked ? ((hash >> line) & 1) : (Math.random() > 0.5 ? 1 : 0);
+                const bit = isLocked ? (vn6DArray[line] & 1) : (Math.random() > 0.5 ? 1 : 0);
                 const colorCls = isLocked ? 'bg-sky-300 shadow-glow-cyan' : 'bg-indigo-400/35';
                 if (bit === 1) {
                     html += `<div class="w-16 h-1.5 rounded-full ${colorCls} transition-all duration-500"></div>`;
@@ -2317,8 +2496,8 @@
                 const gain = Math.min(13, Math.max(4.5, delta * 0.4));
                 harvestPhysicalEntropy(
                     currentLang === 'RU' ? '📳 ВСТРЯСКА (XYZ)' : '📳 SHAKE (XYZ)',
-                    delta * 100,
-                    now % 10000,
+                    dx * 100 + dz * 17,
+                    dy * 100 + (now % 997),
                     gain
                 );
             }
@@ -2327,16 +2506,21 @@
         function setupEntropyRitual() {
             cleanupEntropySensors();
             entropyProgress = 0;
-            entropyPool = [];
-            entropyBitsAccumulated = 0;
+            vnRawBitBuffer = [];
+            vnWhitenedBits = [];
+            vnDiscardedPairs = 0;
+            vn6DArray = [0, 0, 0, 0, 0, 0];
             lastEntropySource = "";
+            lastLockedLineCount = 0;
             threeSpeedMultiplier = 1.0;
 
             updateEntropyBar(0);
             const isRu = currentLang === 'RU';
             const bitsEl = document.getElementById('entropy-bits-badge');
+            const discEl = document.getElementById('entropy-discarded-badge');
             const srcEl = document.getElementById('entropy-source-badge');
-            if (bitsEl) bitsEl.innerText = isRu ? '0 БИТ ЭНТРОПИИ' : '0 BITS ENTROPY';
+            if (bitsEl) bitsEl.innerText = isRu ? '0 БИТ VN' : '0 VN BITS';
+            if (discEl) discEl.innerText = isRu ? 'ОТСЕЯНО ШУМА: 0' : 'BIAS DROPPED: 0';
             if (srcEl) srcEl.innerText = isRu ? 'ОЖИДАНИЕ ИМПУЛЬСА' : 'AWAITING IMPULSE';
             renderLiveHexStabilizer(0);
 
@@ -2398,7 +2582,7 @@
                     harvestPhysicalEntropy(
                         currentLang === 'RU' ? '🌊 УДЕРЖАНИЕ ПОЛЯ' : '🌊 FIELD HOLD',
                         performance.now(),
-                        entropyBitsAccumulated,
+                        vnWhitenedBits.length,
                         3.4
                     );
                 } else {
@@ -2451,10 +2635,11 @@
             if (txt) txt.innerText = `${clamped}%`;
         }
 
-        function onEntropyComplete() {
+        async function onEntropyComplete() {
             hapticNotify('success');
+            playCollapseChord();
 
-            const hash = computeEntropyHash();
+            const proj = await computeVonNeumannSha256Projection();
             const dict = I18N[currentLang];
             const mood = dict.moods[heroData.moodIndex];
             const vector = dict.vectors[heroData.vectorIndex];
@@ -2466,25 +2651,31 @@
 
             const matchingOutcomes = RITUAL_OUTCOMES.filter(o => o.domain === domainKey);
             const basePool = matchingOutcomes.length > 0 ? matchingOutcomes : RITUAL_OUTCOMES;
-            const chosenBase = basePool[hash % basePool.length];
+            const chosenBase = basePool[proj.u32_0 % basePool.length];
+
+            // Use unbiased Von Neumann 6D coordinate + SHA-256 to avoid short-term cycles across all 64 hexagrams
+            const shiftedToNum = ((proj.u32_0 >>> 8) % 64) + 1;
+            const finalToNum = shiftedToNum === chosenBase.fromNum ? chosenBase.toNum : shiftedToNum;
 
             const zenPool = (typeof OSHO_ZEN_DECK !== 'undefined' && Array.isArray(OSHO_ZEN_DECK) && OSHO_ZEN_DECK.length > 0)
                 ? OSHO_ZEN_DECK
                 : FALLBACK_ZEN_CARDS;
-            const chosenZen = zenPool[(hash >>> 5) % zenPool.length];
+            const chosenZen = zenPool[proj.u32_1 % zenPool.length];
 
             const fromDetails = getHexagramDetails(chosenBase.fromNum);
-            const toDetails = getHexagramDetails(chosenBase.toNum);
+            const toDetails = getHexagramDetails(finalToNum);
             const hexMutString = `${fromDetails.titleRu} ➔ ${toDetails.titleRu}`;
 
             activeOutcome = {
                 fromNum: chosenBase.fromNum,
-                toNum: chosenBase.toNum,
+                toNum: finalToNum,
                 hexMut: hexMutString,
                 hexDesc: chosenBase.hexDesc,
                 classic: chosenBase.classic,
                 zen: chosenZen,
-                entropyBits: entropyBitsAccumulated
+                entropyBits: vnWhitenedBits.length,
+                discardedPairs: vnDiscardedPairs,
+                sha256Prefix: proj.hexPrefix
             };
 
             const proSt = loadProState();
@@ -2505,34 +2696,44 @@
                 stageIndex: heroData.stageIndex,
                 phaseNum: phNum,
                 hexFrom: chosenBase.fromNum,
-                hexTo: chosenBase.toNum,
+                hexTo: finalToNum,
                 hexMut: hexMutString,
                 zenTitleRu: chosenZen.nameRu || chosenZen.title,
                 zenTitleEn: chosenZen.nameEn || chosenZen.title,
                 prompt: heroData.prompt
             });
 
-            // Trigger 3.2-second contemplative collapse flash (Speed -> Presence)
+            // 5.0-SECOND CONTEMPLATIVE COLLAPSE FLASH ("ENTERING PRESENCE")
             const flash = document.getElementById('quantum-flash-overlay');
             const caption = document.getElementById('quantum-flash-caption');
-            if (caption) {
-                caption.querySelector('span').innerText = dict.s3FlashCaption;
-            }
+            const mainTxt = document.getElementById('quantum-flash-main-text');
+            const subTxt = document.getElementById('quantum-flash-sub-text');
+
+            if (mainTxt) mainTxt.innerText = dict.s3FlashCaption;
+            if (subTxt) subTxt.innerText = `${dict.s3FlashSub} • ${vnWhitenedBits.length} bit`;
+
             if (flash) {
                 flash.classList.add('flash-burst');
-                if (caption) caption.classList.remove('opacity-0');
+                setTimeout(() => {
+                    if (caption) caption.classList.remove('opacity-0');
+                }, 400);
             }
 
+            // Switch to Screen 4 gently while held in luminous presence (~2.7s in)
             setTimeout(() => {
                 renderScreen4Mutation();
                 showScreen(4);
-            }, 950);
+            }, 2700);
 
+            // Fade caption & dissolve the 5-second light veil smoothly
             setTimeout(() => {
                 if (caption) caption.classList.add('opacity-0');
+            }, 3900);
+
+            setTimeout(() => {
                 if (flash) flash.classList.remove('flash-burst');
-                threeSpeedMultiplier = 0.55;
-            }, 1700);
+                threeSpeedMultiplier = 0.52;
+            }, 4700);
         }
 
         // ==================== HEXAGRAM & CARD CANVAS RENDERERS ====================
@@ -2654,7 +2855,14 @@
 
             document.getElementById('hex-from-label').innerText = isRu ? fromHex.titleRu : fromHex.titleEn;
             document.getElementById('hex-to-label').innerText = isRu ? toHex.titleRu : toHex.titleEn;
-            document.getElementById('s4-mutation-desc').innerText = isRu ? activeOutcome.hexDesc.ru : activeOutcome.hexDesc.en;
+            document.getElementById('s4-mutation-desc').innerText = isRu
+                ? `Переход из узла «${fromHex.titleRu}» в узел «${toHex.titleRu}»: ${toHex.adviceRu}`
+                : `Transition from "${fromHex.titleEn}" to "${toHex.titleEn}": ${toHex.adviceEn}`;
+
+            const vnLine = document.getElementById('s4-vn-proof-line');
+            if (vnLine) {
+                vnLine.innerText = `VN-6D (${activeOutcome.entropyBits} bit, -${activeOutcome.discardedPairs} bias) ➔ SHA-256: ${activeOutcome.sha256Prefix}…`;
+            }
 
             const mood = dict.moods[heroData.moodIndex];
             document.getElementById('s4-att-pace').innerText = isRu ? mood.paceRu : mood.paceEn;
@@ -2770,6 +2978,7 @@
             const isRu = currentLang === 'RU';
             const isClassic = deckType === 'classic';
             const card = isClassic ? activeOutcome.classic : activeOutcome.zen;
+            const toHex = getHexagramDetails(activeOutcome.toNum);
 
             document.getElementById('modal-deck-badge').innerText = isClassic
                 ? (isRu ? 'АРХЕТИП ВЕКТОРА' : 'VECTOR ARCHETYPE')
@@ -2778,8 +2987,8 @@
             document.getElementById('modal-card-keywords').innerText = isRu ? (card.keywordsRu || '') : (card.keywordsEn || '');
             document.getElementById('modal-card-meaning').innerText = isRu ? (card.meaningRu || '') : (card.meaningEn || '');
             document.getElementById('modal-hex-link').innerText = isRu
-                ? `${activeOutcome.hexMut} — ${activeOutcome.hexDesc.ru}`
-                : `${activeOutcome.hexMut} — ${activeOutcome.hexDesc.en}`;
+                ? `${activeOutcome.hexMut} — ${toHex.adviceRu}`
+                : `${activeOutcome.hexMut} — ${toHex.adviceEn}`;
 
             const img = document.getElementById('modal-card-img');
             if (card.img) {
@@ -3111,17 +3320,20 @@
 
         function startJourneyFromLanding() {
             hapticImpact('medium');
+            playHarmonicTone(396, 0.4, 0.04);
             showScreen(1);
         }
 
         function goToScreen2() {
             hapticImpact('medium');
+            playHarmonicTone(417, 0.4, 0.04);
             renderScreen2State();
             showScreen(2);
         }
 
         function goToScreen3() {
             hapticImpact('medium');
+            playHarmonicTone(528, 0.45, 0.045);
             requestMotionPermissionIfNeeded();
             setupEntropyRitual();
             showScreen(3);
@@ -3369,7 +3581,7 @@
         let matrix64Group = null;
         let icosaSphereGroup = null;
         let activeSacredGroup = null;
-        let threeGeomMode = 'matrix64'; // 'matrix64' | 'icosahedron'
+        let threeGeomMode = 'matrix64';
         let matrixNodeHalos = [];
         let matrixBitRings = [];
         let icosaInnerCore = null;
@@ -3387,8 +3599,7 @@
             g.addColorStop(1, 'rgba(6, 7, 17, 0)');
             ctx.fillStyle = g;
             ctx.fillRect(0, 0, 128, 128);
-            const tex = new THREE.CanvasTexture(c);
-            return tex;
+            return new THREE.CanvasTexture(c);
         }
 
         function buildMatrix64Group(glowTex) {
@@ -3396,7 +3607,6 @@
             const coords = [];
             const spacing = 1.18;
 
-            // 4x4x4 = 64 sacred lattice nodes
             for (let x = 0; x < 4; x++) {
                 for (let y = 0; y < 4; y++) {
                     for (let z = 0; z < 4; z++) {
@@ -3409,7 +3619,6 @@
                 }
             }
 
-            // Synaptic lattice filaments connecting orthogonal & diagonal neighbors
             const linePositions = [];
             const lineColors = [];
             const cCyan = new THREE.Color(0x38bdf8);
@@ -3440,7 +3649,6 @@
             });
             grp.add(new THREE.LineSegments(lineGeo, lineMat));
 
-            // 64 luminous glowing nodes (Sprite halos + core points)
             matrixNodeHalos = [];
             coords.forEach((pos, idx) => {
                 const isEven = idx % 2 === 0;
@@ -3461,7 +3669,6 @@
                 matrixNodeHalos.push(sp);
             });
 
-            // 6 concentric tilted orbital rings representing the 6 lines of a hexagram
             matrixBitRings = [];
             for (let r = 0; r < 6; r++) {
                 const radius = 2.65 + r * 0.14;
@@ -3487,7 +3694,6 @@
         function buildIcosahedralSphereGroup(glowTex) {
             const grp = new THREE.Group();
 
-            // Outer geodesic icosahedron wireframe with soft additive glow
             const outerGeo = new THREE.IcosahedronGeometry(2.45, 2);
             const outerMat = new THREE.MeshBasicMaterial({
                 color: 0x38bdf8,
@@ -3500,7 +3706,6 @@
             icosaOuterGlow = new THREE.Mesh(outerGeo, outerMat);
             grp.add(icosaOuterGlow);
 
-            // Mid sacred dual polyhedron
             const midGeo = new THREE.IcosahedronGeometry(1.75, 1);
             const midMat = new THREE.MeshBasicMaterial({
                 color: 0x818cf8,
@@ -3512,7 +3717,6 @@
             });
             grp.add(new THREE.Mesh(midGeo, midMat));
 
-            // Inner radiant core
             const innerGeo = new THREE.OctahedronGeometry(0.95, 1);
             const innerMat = new THREE.MeshBasicMaterial({
                 color: 0xc084fc,
@@ -3525,7 +3729,6 @@
             icosaInnerCore = new THREE.Mesh(innerGeo, innerMat);
             grp.add(icosaInnerCore);
 
-            // Central volumetric light halo sprite
             const centerHaloMat = new THREE.SpriteMaterial({
                 map: glowTex,
                 color: 0x6366f1,
@@ -3538,7 +3741,6 @@
             centerHalo.scale.set(4.6, 4.6, 1);
             grp.add(centerHalo);
 
-            // Vertex light nodes on the icosahedron
             const posAttr = midGeo.attributes.position;
             const seen = new Set();
             for (let i = 0; i < posAttr.count; i++) {
