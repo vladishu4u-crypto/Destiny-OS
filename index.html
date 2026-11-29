@@ -110,20 +110,6 @@
             box-shadow: 0 0 24px rgba(56, 189, 248, 0.26), inset 0 0 14px rgba(129, 140, 248, 0.16) !important;
         }
 
-        @keyframes reactorBreath {
-            0%, 100% {
-                transform: scale(1);
-                box-shadow: 0 0 36px rgba(56, 189, 248, 0.25), 0 0 72px rgba(129, 140, 248, 0.16);
-            }
-            50% {
-                transform: scale(1.045);
-                box-shadow: 0 0 54px rgba(56, 189, 248, 0.44), 0 0 100px rgba(192, 132, 252, 0.28);
-            }
-        }
-        .reactor-orb {
-            animation: reactorBreath 4s ease-in-out infinite;
-        }
-
         @keyframes unpackPulse {
             0%, 100% {
                 transform: scale(0.96);
@@ -184,6 +170,12 @@
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
+        }
+
+        .native-save-img {
+            -webkit-touch-callout: default !important;
+            user-select: auto !important;
+            -webkit-user-select: auto !important;
         }
 
         ::-webkit-scrollbar { width: 5px; }
@@ -412,24 +404,35 @@
         <!-- ==================== SCREEN 3: MULTIMODAL ENTROPY CORE ==================== -->
         <section id="screen-3" class="screen-view hidden-screen space-y-4 text-center">
             <div class="space-y-1">
-                <h2 id="s3-title" class="font-orbitron text-xl font-bold text-white">3. Схлопни неопределённость</h2>
+                <h2 id="s3-title" class="font-orbitron text-xl font-bold text-white">3. Раскрути и встряхни шар</h2>
                 <p id="s3-sub" class="text-xs text-indigo-200/80 max-w-md mx-auto">
-                    <b>Встряхни телефон</b> или <b>удерживай / води пальцем по ядру</b>. Плавный набор даёт больше живых движений для точного сдвига.
+                    <b>Потряси телефон</b> или <b>покрути / потолкай 3D-сферу пальцем</b>. Шар передаёт твоё живое движение в 6 черт гексаграммы.
                 </p>
             </div>
 
-            <!-- Unified Multimodal Quantum Attractor -->
-            <div class="relative flex flex-col items-center justify-center py-2">
-                <div class="absolute w-64 h-64 rounded-full border border-indigo-400/20 animate-spin" style="animation-duration: 24s;"></div>
-                <div class="absolute w-52 h-52 rounded-full border border-dashed border-sky-400/25 animate-spin" style="animation-duration: 15s; animation-direction: reverse;"></div>
+            <!-- Interactive 3D Physics Sphere Arena -->
+            <div class="relative flex flex-col items-center justify-center">
+                <div id="entropy-sphere-arena"
+                     class="orbit-viewport relative w-full max-w-sm h-64 rounded-3xl bg-gradient-to-b from-slate-950/70 via-indigo-950/35 to-slate-950/80 border border-indigo-400/30 shadow-[0_0_40px_rgba(56,189,248,0.14)] overflow-hidden cursor-grab active:cursor-grabbing flex flex-col items-center justify-between p-3">
 
-                <div id="quantum-reactor"
-                     class="reactor-orb relative w-44 h-44 rounded-full bg-gradient-to-br from-sky-400/25 via-indigo-600/30 to-purple-600/30 border-2 border-sky-400/70 flex flex-col items-center justify-center cursor-pointer select-none touch-none transition-transform duration-150">
+                    <!-- Top Telemetry Pill -->
+                    <div class="relative z-10 w-full flex items-center justify-between pointer-events-none">
+                        <span id="reactor-channel-badge" class="px-2.5 py-1 rounded-full bg-slate-950/85 border border-indigo-400/30 text-[9px] font-orbitron text-indigo-200">
+                            ОЖИДАНИЕ ИМПУЛЬСА
+                        </span>
+                        <span id="reactor-percent" class="px-2.5 py-1 rounded-full bg-slate-950/85 border border-sky-400/40 font-orbitron text-xs font-extrabold text-sky-300">
+                            0%
+                        </span>
+                    </div>
 
-                    <div id="reactor-percent" class="font-orbitron text-3xl font-extrabold text-white drop-shadow-[0_0_12px_rgba(56,189,248,0.7)]">0%</div>
-                    <div id="reactor-hint" class="text-[10px] font-orbitron text-sky-200 tracking-widest uppercase mt-1 px-3">ТРЯСИ ИЛИ ЖМИ</div>
-                    <div id="reactor-channel-badge" class="mt-2 px-2.5 py-0.5 rounded-full bg-cyber-bg/85 border border-indigo-400/30 text-[9px] font-orbitron text-indigo-200">
-                        ОЖИДАНИЕ ИМПУЛЬСА
+                    <!-- Bottom Interactive Hint & Motion Permission Button -->
+                    <div class="relative z-10 w-full flex items-center justify-between gap-2">
+                        <span id="reactor-hint" class="text-[9px] font-orbitron text-sky-200/85 tracking-wider uppercase pointer-events-none bg-slate-950/75 px-2.5 py-1 rounded-lg border border-indigo-400/20">
+                            КРУТИ • ТОЛКАЙ • ТРЯСИ
+                        </span>
+                        <button type="button" id="btn-enable-shake" onclick="requestMotionAccess(event)" class="px-2.5 py-1 rounded-lg bg-sky-400/20 border border-sky-400/45 text-[9px] font-orbitron font-bold text-sky-200 hover:bg-sky-400/30 transition cursor-pointer">
+                            📳 ВКЛЮЧИТЬ ТРЯСКУ
+                        </button>
                     </div>
                 </div>
             </div>
@@ -437,16 +440,16 @@
             <!-- Live 6-Line Hexagram Crystallization Preview -->
             <div class="glass-card p-3.5 rounded-2xl max-w-sm mx-auto space-y-2">
                 <div class="flex items-center justify-between text-[10px] font-orbitron text-gray-400">
-                    <span id="s3-bits-label">ПОТОК ЭНТРОПИИ</span>
-                    <span id="s3-bits-value" class="text-sky-300">0 бит • импульс</span>
+                    <span id="s3-bits-label">КРИСТАЛЛИЗАЦИЯ ЧЕРТ</span>
+                    <span id="s3-bits-value" class="text-sky-300">0 / 6 черт • 0 имп.</span>
                 </div>
                 <div id="live-hex-preview" class="flex flex-col-reverse items-center space-y-reverse space-y-1.5 py-1">
-                    <div class="h-1.5 w-24 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-0"></div>
-                    <div class="h-1.5 w-24 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-1"></div>
-                    <div class="h-1.5 w-24 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-2"></div>
-                    <div class="h-1.5 w-24 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-3"></div>
-                    <div class="h-1.5 w-24 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-4"></div>
-                    <div class="h-1.5 w-24 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-5"></div>
+                    <div class="h-1.5 w-28 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-0"></div>
+                    <div class="h-1.5 w-28 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-1"></div>
+                    <div class="h-1.5 w-28 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-2"></div>
+                    <div class="h-1.5 w-28 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-3"></div>
+                    <div class="h-1.5 w-28 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-4"></div>
+                    <div class="h-1.5 w-28 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-5"></div>
                 </div>
             </div>
 
@@ -495,10 +498,10 @@
                         </div>
                     </div>
 
-                    <div id="shift-vector-3d-viewport" class="orbit-viewport w-full h-60 relative cursor-grab active:cursor-grabbing">
+                    <div id="shift-vector-3d-viewport" class="orbit-viewport w-full h-64 relative cursor-grab active:cursor-grabbing">
                         <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none text-[9px] font-orbitron">
                             <span id="shift-vector-axes-badge" class="px-2 py-0.5 rounded bg-slate-950/85 text-indigo-200 border border-indigo-400/25">ИНВЕРСИЯ ЧЕРТ: —</span>
-                            <span id="shift-vector-drag-hint" class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">щипок / вращение</span>
+                            <span id="shift-vector-drag-hint" class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">тап по узлу • щипок</span>
                         </div>
                     </div>
                 </div>
@@ -669,7 +672,7 @@
 
     <!-- Footer -->
     <footer class="relative z-20 w-full max-w-xl mx-auto px-4 py-3 text-center text-[11px] text-indigo-300/60">
-        <span id="footer-text">Destiny OS v1.8.0 • Инструмент самонаблюдения и ясности внимания</span>
+        <span id="footer-text">Destiny OS v1.9.3 • Инструмент самонаблюдения и ясности внимания</span>
     </footer>
 
     <!-- ==================== FULLSCREEN 3D SHIFT REVEAL OVERLAY ==================== -->
@@ -712,17 +715,17 @@
             <button type="button" id="reveal-continue-btn" onclick="dismissShiftRevealOverlay()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-500 text-slate-950 font-orbitron font-bold text-xs sm:text-sm tracking-wider shadow-lg shadow-indigo-500/30 hover:brightness-110 transition cursor-pointer">
                 ОТКРЫТЬ КАРТОЧКИ ГЕКСАГРАММ ➔
             </button>
-            <p id="reveal-auto-hint" class="text-[11px] text-gray-400 text-center">Щипок двумя пальцами — масштаб, одно касание — вращение</p>
+            <p id="reveal-auto-hint" class="text-[11px] text-gray-400 text-center">Нажми на любой светящийся узел или карточку для подсказки</p>
         </div>
     </div>
 
-    <!-- ==================== MODAL: SHARE STUDIO (MOMENT vs STORY) ==================== -->
+    <!-- ==================== MODAL: SHARE STUDIO (MOMENT vs STORY + NATIVE IMAGE + DEEPLINK) ==================== -->
     <div id="share-studio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="glass-card max-w-md w-full max-h-[92vh] rounded-3xl border border-sky-400/40 flex flex-col overflow-hidden">
             <div class="p-4 border-b border-indigo-400/20 flex items-center justify-between">
                 <div>
                     <h3 id="share-modal-title" class="font-orbitron text-sm font-bold text-white">Студия Резонанса</h3>
-                    <p id="share-modal-sub" class="text-[11px] text-gray-400">Визуальная карточка и приглашение для Telegram</p>
+                    <p id="share-modal-sub" class="text-[11px] text-gray-400">Нативная PNG-карточка и deep-link для Telegram</p>
                 </div>
                 <button type="button" onclick="closeShareStudio()" class="w-8 h-8 rounded-full bg-indigo-950 text-gray-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
             </div>
@@ -737,8 +740,22 @@
             </div>
 
             <div class="p-4 overflow-y-auto space-y-3 flex-1">
-                <div class="flex justify-center bg-cyber-bg/90 p-2.5 rounded-2xl border border-indigo-400/25">
-                    <canvas id="share-card-canvas" width="540" height="680" class="w-full max-w-[250px] h-auto rounded-xl shadow-2xl"></canvas>
+                <div class="flex flex-col items-center bg-cyber-bg/90 p-2.5 rounded-2xl border border-indigo-400/25 space-y-1.5">
+                    <canvas id="share-card-canvas" width="540" height="680" class="hidden"></canvas>
+                    <img id="share-card-native-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-w-[245px] h-auto rounded-xl shadow-2xl border border-indigo-400/20">
+                    <span id="share-native-img-tip" class="text-[10px] text-indigo-300/75 text-center">
+                        📱 Android / iOS: зажми картинку пальцем, чтобы сохранить в галерею
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/85 border border-sky-400/25 text-[11px]">
+                    <div class="truncate pr-2">
+                        <span class="text-[9px] font-orbitron text-sky-300 uppercase block">DEEP-LINK СДВИГА:</span>
+                        <span id="share-deeplink-url" class="text-gray-300 font-mono text-[10px] truncate block">https://t.me/DestinyOS_bot/app</span>
+                    </div>
+                    <button type="button" onclick="copyDeepLinkOnly()" id="btn-copy-deeplink" class="px-2.5 py-1.5 rounded-lg bg-sky-400/20 border border-sky-400/40 text-sky-200 font-orbitron text-[9px] font-bold hover:bg-sky-400/30 cursor-pointer shrink-0">
+                        🔗 ССЫЛКА
+                    </button>
                 </div>
 
                 <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-cyber-bg/70 border border-indigo-400/20 text-xs text-gray-300 cursor-pointer">
@@ -755,7 +772,7 @@
             <div class="p-4 border-t border-indigo-400/20 grid grid-cols-2 gap-2.5">
                 <button type="button" onclick="shareVisualArtifact()" id="btn-share-image" class="py-3 px-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-slate-950 font-orbitron font-bold text-[11px] flex items-center justify-center space-x-1.5 hover:brightness-110 transition cursor-pointer">
                     <span>🖼️</span>
-                    <span>КАРТИНКА / СТОРИС</span>
+                    <span>КАРТИНКА / ANDROID</span>
                 </button>
                 <button type="button" onclick="shareToTelegramChat()" id="btn-share-tg" class="py-3 px-3 rounded-xl bg-purple-500/25 border border-purple-400/50 text-purple-200 font-orbitron font-bold text-[11px] flex items-center justify-center space-x-1.5 hover:bg-purple-500/35 transition cursor-pointer">
                     <span>✈️</span>
@@ -768,22 +785,22 @@
     <!-- ==================== MODAL: ANDROID SAFE IMAGE PREVIEW ==================== -->
     <div id="android-image-modal" class="fixed inset-0 z-[70] hidden bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-5">
         <div class="w-full max-w-md flex items-center justify-between">
-            <span class="font-orbitron text-xs font-bold text-sky-300 uppercase">КАРТОЧКА РЕЗОНАНСА</span>
+            <span class="font-orbitron text-xs font-bold text-sky-300 uppercase">КАРТОЧКА РЕЗОНАНСА (PNG)</span>
             <button type="button" onclick="closeAndroidImageModal()" class="w-9 h-9 rounded-full bg-indigo-950 text-white flex items-center justify-center text-lg cursor-pointer">✕</button>
         </div>
 
         <div class="my-auto flex flex-col items-center space-y-3 max-w-sm w-full">
             <div class="p-2 rounded-2xl bg-cyber-card border border-sky-400/40 shadow-2xl">
-                <img id="android-preview-img" src="" alt="Destiny OS Card" class="w-full max-h-[54vh] object-contain rounded-xl">
+                <img id="android-preview-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-h-[54vh] object-contain rounded-xl">
             </div>
             <p id="android-save-hint" class="text-xs text-center text-indigo-100 leading-relaxed bg-indigo-950/80 p-3 rounded-xl border border-indigo-400/30">
-                📱 <b>Удерживай палец на картинке</b> (или сделай скриншот), чтобы сохранить в галерею без подвисаний WebView.
+                📱 <b>Удерживай палец на картинке</b>, чтобы сохранить в галерею или отправить напрямую в Stories / мессенджер без подвисаний WebView.
             </p>
         </div>
 
         <div class="w-full max-w-md grid grid-cols-2 gap-2.5">
             <button type="button" onclick="copyShareCaptionSafe()" id="android-copy-btn" class="py-3 px-3 rounded-xl glass-card border border-sky-400/40 text-sky-200 font-orbitron font-bold text-[11px] text-center cursor-pointer">
-                📋 СКОПИРОВАТЬ ТЕКСТ
+                📋 ТЕКСТ + ССЫЛКА
             </button>
             <button type="button" onclick="executeTelegramShare()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 text-slate-950 font-orbitron font-bold text-[11px] cursor-pointer">
                 ✈️ ОТПРАВИТЬ В TELEGRAM
@@ -806,8 +823,8 @@
     </div>
 
     <!-- ==================== MODAL: HEXAGRAM DETAILS ==================== -->
-    <div id="hex-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-card max-w-md w-full p-6 rounded-3xl border border-sky-400/40 space-y-4 relative">
+    <div id="hex-modal" class="fixed inset-0 z-[65] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full p-6 rounded-3xl border border-sky-400/40 space-y-4 relative shadow-2xl">
             <button type="button" onclick="closeHexagramModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-indigo-950 text-gray-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
             <div class="flex items-center space-x-4">
                 <canvas id="modal-hex-canvas" width="80" height="96" class="bg-cyber-bg p-2 rounded-xl border border-sky-400/40"></canvas>
@@ -882,7 +899,7 @@
                     <div id="history-vector-3d-host" class="orbit-viewport w-full h-60 rounded-2xl border border-indigo-400/25 bg-slate-950/90 relative overflow-hidden cursor-grab active:cursor-grabbing">
                         <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none text-[9px] font-orbitron">
                             <span id="hist-active-step-pill" class="px-2 py-0.5 rounded bg-slate-950/85 text-sky-300 border border-sky-400/30">ПОТОК ВСЕХ ШАГОВ</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">щипок / вращение</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">тап по узлу • щипок</span>
                         </div>
                     </div>
 
@@ -973,6 +990,7 @@
         }
 
         // 1. Telegram WebApp Init & Native Navigation
+        const BOT_APP_LINK = 'https://t.me/DestinyOS_bot/app';
         const tg = window.Telegram?.WebApp;
         if (tg) {
             try {
@@ -1018,6 +1036,7 @@
         let chronicleHistory = [];
         let shareMode = 'moment';
         let unpackTimers = [];
+        let lastRenderedShareDataUrl = '';
 
         // 3. Complete 64 King Wen Hexagrams (1-to-1 Bijection with 0..63 6D Hypercube Vertices)
         const HEXAGRAMS = [
@@ -1090,6 +1109,22 @@
         const HEX_BY_BITS = new Array(64);
         HEXAGRAMS.forEach(h => { HEX_BY_BITS[h.bits] = h; });
 
+        function getBridgeHexagrams(fromBits, toBits) {
+            const bridges = [];
+            let cur = fromBits;
+            for (let b = 0; b < 6; b++) {
+                if (((fromBits ^ toBits) >> b) & 1) {
+                    const next = cur ^ (1 << b);
+                    if (next !== toBits) {
+                        const hex = HEX_BY_BITS[next];
+                        if (hex) bridges.push(hex);
+                    }
+                    cur = next;
+                }
+            }
+            return bridges;
+        }
+
         // 4. 12 Phases of the Hero's Journey
         const HERO_PHASES = [
             { id: 1,  ru: 'Обычный мир', en: 'Ordinary World', descRu: 'Привычный контур восприятия до сигнала перемен.', descEn: 'Familiar loop of perception before the signal of change.' },
@@ -1134,16 +1169,16 @@
                 s2QPlaceholder: 'Например: запускать проект сейчас или сначала дособрать команду...',
                 s2Back: '← НАЗАД',
                 s2Next: 'К ИМПУЛЬСУ ➔',
-                s3Title: '3. Схлопни неопределённость',
-                s3Sub: '<b>Встряхни телефон</b> или <b>удерживай / води пальцем по ядру</b>. Плавный набор даёт больше живых движений для точного сдвига.',
-                reactorHint: 'ТРЯСИ ИЛИ ЖМИ',
+                s3Title: '3. Раскрути и встряхни шар',
+                s3Sub: '<b>Потряси телефон</b> или <b>покрути / потолкай 3D-сферу пальцем</b>. Шар передаёт твоё живое движение в 6 черт гексаграммы.',
+                reactorHint: 'КРУТИ • ТОЛКАЙ • ТРЯСИ',
                 reactorWaiting: 'ОЖИДАНИЕ ИМПУЛЬСА',
-                s3BitsLabel: 'ПОТОК ЭНТРОПИИ',
+                s3BitsLabel: 'КРИСТАЛЛИЗАЦИЯ ЧЕРТ',
                 s3Back: '← НАЗАД',
                 s3Skip: '⚡ МГНОВЕННЫЙ СРЕЗ',
                 s4IchingLabel: 'ПЕРЕКЛЮЧЕНИЕ И-ЦЗИН',
                 shift3DTitle: '3D-ТРАЕКТОРИЯ СДВИГА',
-                dragHint: 'щипок / вращение',
+                dragHint: 'тап по узлу • щипок',
                 fromTag: 'БЫЛО',
                 toTag: 'СДВИГ',
                 s4AttTitle: 'МАЯК ВНИМАНИЯ: КУДА СМОТРЕТЬ',
@@ -1163,7 +1198,7 @@
                 s5ShareStory: 'ПОДЕЛИТЬСЯ ИСТОРИЕЙ ПУТИ (ХРОНИКА)',
                 s5Restart: '↻ НОВЫЙ ЧЕК-ИН',
                 s5SupportBtn: '✦ ПОДДЕРЖАТЬ ПРОЕКТ',
-                footer: 'Destiny OS v1.8.0 • Инструмент самонаблюдения и ясности внимания',
+                footer: 'Destiny OS v1.9.3 • Инструмент самонаблюдения и ясности внимания',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Туман / Расфокус', sub: 'Много шума, сложно ухватить главное' },
                     { id: 'tension', icon: '⚡', name: 'Напряжение / Давление', sub: 'Высокий заряд, есть риск резкого шага' },
@@ -1211,16 +1246,16 @@
                 s2QPlaceholder: 'e.g., Launch the project now or align the core team first...',
                 s2Back: '← BACK',
                 s2Next: 'TO IMPULSE ➔',
-                s3Title: '3. Collapse uncertainty',
-                s3Sub: '<b>Shake your phone</b> or <b>hold / trace the core</b>. Slower gathering captures richer living motion.',
-                reactorHint: 'SHAKE OR HOLD',
+                s3Title: '3. Spin & shake the sphere',
+                s3Sub: '<b>Shake your phone</b> or <b>spin / nudge the 3D sphere</b>. Physical motion crystallizes into the 6 hexagram lines.',
+                reactorHint: 'SPIN • NUDGE • SHAKE',
                 reactorWaiting: 'AWAITING IMPULSE',
-                s3BitsLabel: 'ENTROPY STREAM',
+                s3BitsLabel: 'LINE CRYSTALLIZATION',
                 s3Back: '← BACK',
                 s3Skip: '⚡ INSTANT COLLAPSE',
                 s4IchingLabel: 'I-CHING STATE SHIFT',
                 shift3DTitle: '3D SHIFT TRAJECTORY',
-                dragHint: 'pinch / orbit',
+                dragHint: 'tap node • pinch',
                 fromTag: 'WAS',
                 toTag: 'SHIFT',
                 s4AttTitle: 'ATTENTION BEACON: WHERE TO LOOK',
@@ -1240,7 +1275,7 @@
                 s5ShareStory: 'SHARE JOURNEY STORY (CHRONICLE)',
                 s5Restart: '↻ NEW CHECK-IN',
                 s5SupportBtn: '✦ SUPPORT PROJECT',
-                footer: 'Destiny OS v1.8.0 • Self-observation & attention clarity instrument',
+                footer: 'Destiny OS v1.9.3 • Self-observation & attention clarity instrument',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Fog / Unfocused', sub: 'Too much noise, hard to grip the core' },
                     { id: 'tension', icon: '⚡', name: 'Tension / Charge', sub: 'High pressure, risk of impulsive move' },
@@ -1264,7 +1299,7 @@
             }
         };
 
-        // 6. Harmonic Sound Engine (Safe Web Audio API)
+        // 6. Harmonic Sound Engine
         function toggleSound() {
             soundEnabled = !soundEnabled;
             const btn = document.getElementById('sound-toggle-btn');
@@ -1297,9 +1332,9 @@
         // 7. Navigation & Language Controls
         function handleTelegramBackButton() {
             const modals = [
+                { id: 'hex-modal', close: closeHexagramModal },
                 { id: 'android-image-modal', close: closeAndroidImageModal },
                 { id: 'share-studio-modal', close: closeShareStudio },
-                { id: 'hex-modal', close: closeHexagramModal },
                 { id: 'matrix-modal', close: closeMatrixModal },
                 { id: 'legend-modal', close: closeLegendModal },
                 { id: 'history-modal', close: closeHistoryModal },
@@ -1377,25 +1412,22 @@
                     }
                 }
             }
-
-            if (num === 3) resetEntropyCore();
+            if (num === 3) {
+                resetEntropyCore();
+                requestAnimationFrame(() => initEntropySphere3D());
+                tryAttachPassiveMotionSensors();
+            }
             window.scrollTo({ top: 0, behavior: 'smooth' });
             syncTelegramBackButton();
         }
 
         function startExperience() {
-            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
-                DeviceMotionEvent.requestPermission().catch(() => {});
-            }
+            requestMotionAccess();
             goToScreen(1);
         }
 
         function resetFlow() {
-            clearUnpackTimers();
-            isCollapsing = false;
-            entropyPool = [];
-            entropyProgress = 0;
-            goToScreen(1);
+            goToScreen(0);
         }
 
         function toggleLanguage() {
@@ -1487,7 +1519,7 @@
             renderArchetypeGrid();
             renderVectorGrid();
             updateHistoryBadges();
-            if (lastSessionResult) renderResultScreen(lastSessionResult, false);
+            if (lastSessionResult) renderResultScreen(lastSessionResult, true);
         }
 
         // 8. Screen 1 & Screen 2 UI Renderers
@@ -1567,10 +1599,27 @@
             renderVectorGrid();
         }
 
-        // 9. Multimodal Quantum Entropy Collector (Screen 3) — Slower, Richer Sampling + ~6s Unpacking
-        let holdInterval = null;
-        let isHoldingReactor = false;
+        // 9. Multimodal 3D Physics Sphere Entropy Collector (Screen 3)
+        let isDraggingSphere = false;
+        let lastSampleTimestamp = 0;
         let lastShakeTime = 0;
+        let gravityVec = null;
+        let prevOrientation = null;
+        let lockedHexBits = [null, null, null, null, null, null];
+        let motionListenerAttached = false;
+        let orientationListenerAttached = false;
+        let activeSphereRipples = [];
+
+        let eSphereRenderer = null, eSphereScene = null, eSphereCamera = null;
+        let eSphereRig = null, eCoreMesh = null, eCoreGlowSprite = null, eWireMesh = null, eRing1 = null, eRing2 = null, eParticles = null;
+        const spherePhys = {
+            x: 0, y: 0, z: 0,
+            vx: 0, vy: 0, vz: 0,
+            rotX: 0.35, rotY: 0.5,
+            angVelX: 0.011, angVelY: 0.018,
+            squash: 1.0, squashVel: 0,
+            energyGlow: 0
+        };
 
         function clearUnpackTimers() {
             unpackTimers.forEach(id => clearTimeout(id));
@@ -1580,27 +1629,107 @@
         function resetEntropyCore() {
             clearUnpackTimers();
             isCollapsing = false;
-            isHoldingReactor = false;
-            clearInterval(holdInterval);
+            isDraggingSphere = false;
+            lastSampleTimestamp = 0;
+            gravityVec = null;
+            prevOrientation = null;
             entropyPool = [];
             entropyProgress = 0;
+            lockedHexBits = [null, null, null, null, null, null];
+
+            if (eSphereScene && activeSphereRipples.length > 0) {
+                activeSphereRipples.forEach(r => {
+                    eSphereScene.remove(r.mesh);
+                    if (r.mesh.geometry) r.mesh.geometry.dispose();
+                    if (r.mesh.material) r.mesh.material.dispose();
+                });
+                activeSphereRipples = [];
+            }
+
+            spherePhys.x = 0; spherePhys.y = 0; spherePhys.z = 0;
+            spherePhys.vx = 0; spherePhys.vy = 0; spherePhys.vz = 0;
+            spherePhys.angVelX = 0.011; spherePhys.angVelY = 0.018;
+            spherePhys.squash = 1.0; spherePhys.squashVel = 0;
+            spherePhys.energyGlow = 0;
+
             entropySourceLabel = currentLang === 'RU' ? 'ОЖИДАНИЕ ИМПУЛЬСА' : 'AWAITING IMPULSE';
             updateEntropyUI();
         }
 
-        function injectEntropySample(val, sourceTag, stepGain = 1.65) {
+        function spawnSphereRipple(nx = 0, ny = 0, colorHex = 0x38bdf8, maxScale = 2.4) {
+            if (!eSphereScene || typeof THREE === 'undefined') return;
+            const ringGeo = new THREE.RingGeometry(0.22, 0.31, 48);
+            const ringMat = new THREE.MeshBasicMaterial({
+                color: colorHex,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.92,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const mesh = new THREE.Mesh(ringGeo, ringMat);
+            mesh.position.set(
+                spherePhys.x + nx * 0.42,
+                spherePhys.y + ny * 0.42,
+                spherePhys.z + 0.65
+            );
+            mesh.rotation.x = (Math.random() - 0.5) * 0.45;
+            mesh.rotation.y = (Math.random() - 0.5) * 0.45;
+            eSphereScene.add(mesh);
+
+            activeSphereRipples.push({
+                mesh,
+                life: 0,
+                maxScale
+            });
+
+            if (activeSphereRipples.length > 14) {
+                const oldest = activeSphereRipples.shift();
+                eSphereScene.remove(oldest.mesh);
+                oldest.mesh.geometry.dispose();
+                oldest.mesh.material.dispose();
+            }
+        }
+
+        function applySphereImpulse(dx, dy, dz = 0, spinBoost = 1.0) {
+            spherePhys.vx = Math.max(-0.26, Math.min(0.26, spherePhys.vx + dx));
+            spherePhys.vy = Math.max(-0.26, Math.min(0.26, spherePhys.vy + dy));
+            spherePhys.vz = Math.max(-0.20, Math.min(0.20, spherePhys.vz + dz));
+            spherePhys.angVelY += (dx * 0.48 + (Math.random() - 0.5) * 0.025) * spinBoost;
+            spherePhys.angVelX += (-dy * 0.48 + (Math.random() - 0.5) * 0.025) * spinBoost;
+            spherePhys.squashVel += 0.085;
+            spherePhys.energyGlow = Math.min(1.0, spherePhys.energyGlow + 0.34);
+        }
+
+        function injectEntropySample(val, sourceTag, stepGain = 2.4, forceImmediate = false) {
             if (currentScreen !== 3 || isCollapsing) return;
-            const jitter = performance.now();
+
+            const now = performance.now();
+            if (!forceImmediate && (now - lastSampleTimestamp) < 48) {
+                return;
+            }
+            lastSampleTimestamp = now;
+
             const cryptoByte = new Uint32Array(1);
             if (window.crypto?.getRandomValues) window.crypto.getRandomValues(cryptoByte);
             else cryptoByte[0] = Math.floor(Math.random() * 0xffffffff);
 
-            const mixed = ((Math.floor(jitter * 1000) ^ Math.floor(val * 997) ^ cryptoByte[0]) >>> 0);
+            const mixed = ((Math.floor(now * 1000) ^ Math.floor(val * 997) ^ cryptoByte[0]) >>> 0);
             entropyPool.push(mixed);
             entropySourceLabel = sourceTag;
 
-            // Slower, more tactile accumulation (~3.5-5s of active touch/gesture so rich motion is gathered)
             entropyProgress = Math.min(100, entropyProgress + stepGain);
+
+            const newlyLockedCount = Math.min(6, Math.floor(entropyProgress / 16));
+            for (let i = 0; i < newlyLockedCount; i++) {
+                if (lockedHexBits[i] === null) {
+                    lockedHexBits[i] = ((mixed >> i) ^ (entropyPool.length >> i)) & 1;
+                    hapticImpact('light');
+                    playHarmonicChime(330 + i * 52, 0.16);
+                    spawnSphereRipple(0, 0, i % 2 === 0 ? 0x38bdf8 : 0xe879f9, 2.7);
+                }
+            }
+
             updateEntropyUI();
 
             if (entropyProgress >= 100) {
@@ -1614,25 +1743,24 @@
             const bitsEl = document.getElementById('s3-bits-value');
             if (pctEl) pctEl.innerText = `${Math.round(entropyProgress)}%`;
             if (badgeEl) badgeEl.innerText = entropySourceLabel;
-            const bitCount = Math.min(512, entropyPool.length * 8);
+
+            const lockedCount = lockedHexBits.filter(v => v !== null).length;
             if (bitsEl) {
                 bitsEl.innerText = currentLang === 'RU'
-                    ? `${bitCount} бит • ${entropyPool.length} семплов`
-                    : `${bitCount} bits • ${entropyPool.length} samples`;
+                    ? `${lockedCount} / 6 черт • ${entropyPool.length} имп.`
+                    : `${lockedCount} / 6 lines • ${entropyPool.length} imp.`;
             }
 
-            const sample = entropyPool.length ? entropyPool[entropyPool.length - 1] : 0;
             for (let i = 0; i < 6; i++) {
                 const line = document.getElementById(`live-line-${i}`);
                 if (!line) continue;
-                const locked = entropyProgress >= (i + 1) * 16;
-                const bit = ((sample >> i) ^ (entropyPool.length >> i)) & 1;
-                if (locked) {
-                    line.style.background = bit
+                const lockedBit = lockedHexBits[i];
+                if (lockedBit !== null) {
+                    line.style.background = lockedBit === 1
                         ? 'linear-gradient(90deg, #38bdf8, #818cf8)'
                         : 'transparent';
-                    line.style.borderTop = bit ? 'none' : '4px dashed #c084fc';
-                    line.style.boxShadow = '0 0 10px rgba(56,189,248,0.45)';
+                    line.style.borderTop = lockedBit === 1 ? 'none' : '4px dashed #e879f9';
+                    line.style.boxShadow = '0 0 12px rgba(56,189,248,0.55)';
                 } else {
                     line.style.background = 'rgba(30, 27, 75, 0.9)';
                     line.style.borderTop = 'none';
@@ -1641,68 +1769,432 @@
             }
         }
 
-        function setupMultimodalReactor() {
-            const reactor = document.getElementById('quantum-reactor');
-            if (!reactor) return;
+        function handleDeviceMotionEntropy(e) {
+            const rawAcc = e.acceleration;
+            const gravAcc = e.accelerationIncludingGravity;
+            if (!rawAcc && !gravAcc) return;
 
-            const startHold = (e) => {
-                if (currentScreen !== 3 || isCollapsing) return;
-                isHoldingReactor = true;
-                reactor.style.transform = 'scale(0.95)';
+            let jx = 0, jy = 0, jz = 0;
+            const hasLinear = rawAcc && (rawAcc.x !== null || rawAcc.y !== null || rawAcc.z !== null) &&
+                              (Math.abs(rawAcc.x || 0) + Math.abs(rawAcc.y || 0) + Math.abs(rawAcc.z || 0) > 0.05);
+
+            if (hasLinear) {
+                jx = rawAcc.x || 0;
+                jy = rawAcc.y || 0;
+                jz = rawAcc.z || 0;
+            } else if (gravAcc) {
+                const gx = gravAcc.x || 0;
+                const gy = gravAcc.y || 0;
+                const gz = gravAcc.z || 0;
+                if (!gravityVec) {
+                    gravityVec = { x: gx, y: gy, z: gz };
+                    return;
+                }
+                const alpha = 0.78;
+                gravityVec.x = alpha * gravityVec.x + (1 - alpha) * gx;
+                gravityVec.y = alpha * gravityVec.y + (1 - alpha) * gy;
+                gravityVec.z = alpha * gravityVec.z + (1 - alpha) * gz;
+
+                jx = gx - gravityVec.x;
+                jy = gy - gravityVec.y;
+                jz = gz - gravityVec.z;
+            }
+
+            const shakeMag = Math.hypot(jx, jy, jz);
+            if (currentScreen !== 3 || isCollapsing) return;
+
+            if (shakeMag > 1.35) {
+                const clamp = (v) => Math.max(-0.22, Math.min(0.22, v));
+                applySphereImpulse(clamp(jx * 0.022), clamp(-jy * 0.022), clamp(jz * 0.015), 1.65);
+
+                const now = Date.now();
+                if (now - lastShakeTime > 75) {
+                    lastShakeTime = now;
+                    hapticImpact('medium');
+                    spawnSphereRipple(
+                        (Math.random() - 0.5) * 0.5,
+                        (Math.random() - 0.5) * 0.5,
+                        Math.random() > 0.5 ? 0x38bdf8 : 0xf0abfc,
+                        2.5
+                    );
+                    const gain = Math.min(7.5, 3.2 + shakeMag * 0.55);
+                    injectEntropySample(
+                        shakeMag * 193 + jx * 29 + jy * 41,
+                        currentLang === 'RU' ? 'ТРЯСКА ТЕЛЕФОНА ⚡' : 'PHONE SHAKE ⚡',
+                        gain
+                    );
+                }
+            }
+        }
+
+        function handleDeviceOrientationEntropy(e) {
+            if (currentScreen !== 3 || isCollapsing) return;
+            const b = e.beta;
+            const g = e.gamma;
+            const a = e.alpha;
+            if (b === null && g === null) return;
+
+            if (!prevOrientation) {
+                prevOrientation = { a: a || 0, b: b || 0, g: g || 0 };
+                return;
+            }
+
+            const db = (b || 0) - prevOrientation.b;
+            const dg = (g || 0) - prevOrientation.g;
+            prevOrientation = { a: a || 0, b: b || 0, g: g || 0 };
+
+            const tiltDelta = Math.hypot(db, dg);
+            if (tiltDelta > 4.2) {
+                applySphereImpulse(dg * 0.004, -db * 0.004, 0, 1.25);
+                const now = Date.now();
+                if (now - lastShakeTime > 95) {
+                    lastShakeTime = now;
+                    spawnSphereRipple(dg * 0.01, -db * 0.01, 0x818cf8, 2.2);
+                    injectEntropySample(
+                        tiltDelta * 131 + (b || 0) * 17,
+                        currentLang === 'RU' ? 'НАКЛОН / ГИРОСКОП' : 'TILT / GYRO',
+                        Math.min(5.0, 2.2 + tiltDelta * 0.14)
+                    );
+                }
+            }
+        }
+
+        function markShakeBadgeActive() {
+            const btn = document.getElementById('btn-enable-shake');
+            if (btn) {
+                btn.innerText = currentLang === 'RU' ? '📳 ТРЯСКА АКТИВНА' : '📳 SHAKE READY';
+                btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-[9px] font-orbitron font-bold text-emerald-200 cursor-pointer';
+            }
+        }
+
+        function tryAttachPassiveMotionSensors() {
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission !== 'function') {
+                if (!motionListenerAttached) {
+                    window.addEventListener('devicemotion', handleDeviceMotionEntropy, true);
+                    motionListenerAttached = true;
+                }
+                markShakeBadgeActive();
+            }
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+                if (!orientationListenerAttached) {
+                    window.addEventListener('deviceorientation', handleDeviceOrientationEntropy, true);
+                    orientationListenerAttached = true;
+                }
+            }
+        }
+
+        function requestMotionAccess(ev) {
+            if (ev) ev.stopPropagation();
+            const attachAll = () => {
+                if (!motionListenerAttached) {
+                    window.addEventListener('devicemotion', handleDeviceMotionEntropy, true);
+                    motionListenerAttached = true;
+                }
+                if (!orientationListenerAttached) {
+                    window.addEventListener('deviceorientation', handleDeviceOrientationEntropy, true);
+                    orientationListenerAttached = true;
+                }
+                markShakeBadgeActive();
+                spawnSphereRipple(0, 0, 0x34d399, 2.6);
+            };
+
+            if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+                DeviceMotionEvent.requestPermission()
+                    .then(state => {
+                        if (state === 'granted') {
+                            attachAll();
+                            hapticImpact('success');
+                        }
+                    })
+                    .catch(() => {});
+            } else {
+                attachAll();
                 hapticImpact('light');
-                injectEntropySample(e.clientX || 17, currentLang === 'RU' ? 'КАСАНИЕ + ТАЙМИНГ' : 'TOUCH + TIMING', 1.8);
-                clearInterval(holdInterval);
-                holdInterval = setInterval(() => {
-                    if (isHoldingReactor && currentScreen === 3 && !isCollapsing) {
-                        injectEntropySample(performance.now() % 1000, currentLang === 'RU' ? 'УДЕРЖАНИЕ ПОТОКА' : 'STREAM HOLD', 1.35);
+            }
+
+            if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                DeviceOrientationEvent.requestPermission().catch(() => {});
+            }
+        }
+
+        function initEntropySphere3D() {
+            const arena = document.getElementById('entropy-sphere-arena');
+            if (!arena || typeof THREE === 'undefined') return;
+
+            if (!eSphereRenderer) {
+                eSphereScene = new THREE.Scene();
+                const w = arena.clientWidth || 340;
+                const h = arena.clientHeight || 256;
+                eSphereCamera = new THREE.PerspectiveCamera(46, w / h, 0.1, 50);
+                eSphereCamera.position.z = 4.2;
+
+                eSphereRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+                eSphereRenderer.setSize(w, h);
+                eSphereRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                eSphereRenderer.domElement.style.position = 'absolute';
+                eSphereRenderer.domElement.style.inset = '0';
+                eSphereRenderer.domElement.style.width = '100%';
+                eSphereRenderer.domElement.style.height = '100%';
+                eSphereRenderer.domElement.style.zIndex = '1';
+                arena.insertBefore(eSphereRenderer.domElement, arena.firstChild);
+
+                eSphereRig = new THREE.Group();
+                eSphereScene.add(eSphereRig);
+
+                // Luminous Plasma Core & Halo
+                const coreGlowTex = createSoftGlowSpriteTexture('rgba(255,255,255,1)', 'rgba(56,189,248,0.62)');
+                eCoreGlowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+                    map: coreGlowTex,
+                    color: 0x7dd3fc,
+                    transparent: true,
+                    opacity: 0.85,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                }));
+                eCoreGlowSprite.scale.set(2.1, 2.1, 1);
+                eSphereRig.add(eCoreGlowSprite);
+
+                const coreGeo = new THREE.IcosahedronGeometry(0.72, 2);
+                const coreMat = new THREE.MeshBasicMaterial({
+                    color: 0x7dd3fc,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.68
+                });
+                eCoreMesh = new THREE.Mesh(coreGeo, coreMat);
+                eSphereRig.add(eCoreMesh);
+
+                const wireGeo = new THREE.IcosahedronGeometry(1.06, 1);
+                const wireMat = new THREE.MeshBasicMaterial({
+                    color: 0xe879f9,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.72
+                });
+                eWireMesh = new THREE.Mesh(wireGeo, wireMat);
+                eSphereRig.add(eWireMesh);
+
+                const ringGeo1 = new THREE.TorusGeometry(1.28, 0.018, 10, 64);
+                eRing1 = new THREE.Mesh(ringGeo1, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.62 }));
+                eRing1.rotation.x = Math.PI / 3;
+                eSphereRig.add(eRing1);
+
+                const ringGeo2 = new THREE.TorusGeometry(1.36, 0.015, 10, 64);
+                eRing2 = new THREE.Mesh(ringGeo2, new THREE.MeshBasicMaterial({ color: 0xf0abfc, transparent: true, opacity: 0.52 }));
+                eRing2.rotation.y = Math.PI / 2.6;
+                eSphereRig.add(eRing2);
+
+                const pCount = 64;
+                const pPos = new Float32Array(pCount * 3);
+                for (let i = 0; i < pCount; i++) {
+                    const r = 0.22 + Math.random() * 0.78;
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos(2 * Math.random() - 1);
+                    pPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                    pPos[i * 3 + 1] = r * Math.cos(phi);
+                    pPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+                }
+                const pGeo = new THREE.BufferGeometry();
+                pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+                eParticles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+                    map: createSoftGlowSpriteTexture(),
+                    color: 0xe0f2fe,
+                    size: 0.18,
+                    transparent: true,
+                    opacity: 0.95,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                }));
+                eSphereRig.add(eParticles);
+
+                const animateSphere = () => {
+                    requestAnimationFrame(animateSphere);
+                    if (currentScreen !== 3) return;
+
+                    const tNow = performance.now() * 0.0045;
+                    const shimmer = 0.5 + 0.5 * Math.sin(tNow);
+
+                    const springK = 0.048;
+                    const damping = 0.87;
+                    spherePhys.vx += -spherePhys.x * springK;
+                    spherePhys.vy += -spherePhys.y * springK;
+                    spherePhys.vz += -spherePhys.z * springK;
+
+                    spherePhys.vx *= damping;
+                    spherePhys.vy *= damping;
+                    spherePhys.vz *= damping;
+
+                    spherePhys.x += spherePhys.vx;
+                    spherePhys.y += spherePhys.vy;
+                    spherePhys.z += spherePhys.vz;
+
+                    const maxOffset = 0.68;
+                    if (Math.abs(spherePhys.x) > maxOffset) {
+                        spherePhys.x = Math.sign(spherePhys.x) * maxOffset;
+                        spherePhys.vx *= -0.72;
                     }
-                }, 110);
-            };
-
-            const movePointer = (e) => {
-                if (!isHoldingReactor || currentScreen !== 3 || isCollapsing) return;
-                const coord = (e.clientX || 0) * 31 + (e.clientY || 0) * 17;
-                injectEntropySample(coord, currentLang === 'RU' ? 'КИНЕТИКА ЖЕСТА' : 'GESTURE KINETICS', 1.15);
-            };
-
-            const endHold = () => {
-                isHoldingReactor = false;
-                reactor.style.transform = '';
-                clearInterval(holdInterval);
-            };
-
-            reactor.addEventListener('pointerdown', startHold);
-            reactor.addEventListener('pointermove', movePointer);
-            window.addEventListener('pointerup', endHold);
-            window.addEventListener('pointercancel', endHold);
-
-            window.addEventListener('devicemotion', (e) => {
-                if (currentScreen !== 3 || isCollapsing) return;
-                const acc = e.accelerationIncludingGravity || e.acceleration;
-                if (!acc) return;
-                const mag = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
-                if (mag > 19) {
-                    const now = Date.now();
-                    if (now - lastShakeTime > 110) {
-                        lastShakeTime = now;
-                        hapticImpact('medium');
-                        injectEntropySample(mag * 137, currentLang === 'RU' ? 'АКСЕЛЕРОМЕТР (ВСТРЯСКА)' : 'SHAKE KINETICS', 2.4);
+                    if (Math.abs(spherePhys.y) > 0.45) {
+                        spherePhys.y = Math.sign(spherePhys.y) * 0.45;
+                        spherePhys.vy *= -0.72;
                     }
+
+                    const baseSpin = 0.008 + (entropyProgress / 100) * 0.022;
+                    spherePhys.rotY += spherePhys.angVelY + baseSpin;
+                    spherePhys.rotX += spherePhys.angVelX;
+                    spherePhys.angVelY *= 0.93;
+                    spherePhys.angVelX *= 0.93;
+
+                    spherePhys.squashVel += (1.0 - spherePhys.squash) * 0.18;
+                    spherePhys.squashVel *= 0.76;
+                    spherePhys.squash += spherePhys.squashVel;
+                    spherePhys.energyGlow *= 0.92;
+
+                    eSphereRig.position.set(spherePhys.x, spherePhys.y, spherePhys.z);
+                    eSphereRig.rotation.set(spherePhys.rotX, spherePhys.rotY, 0);
+
+                    const pulseScale = spherePhys.squash + (entropyProgress / 100) * 0.10 + shimmer * 0.03;
+                    eSphereRig.scale.set(pulseScale, 2.0 - pulseScale, pulseScale);
+
+                    if (eCoreGlowSprite) {
+                        const glowScale = 1.95 + shimmer * 0.35 + spherePhys.energyGlow * 0.95 + (entropyProgress / 100) * 0.55;
+                        eCoreGlowSprite.scale.set(glowScale, glowScale, 1);
+                        eCoreGlowSprite.material.opacity = Math.min(1.0, 0.68 + shimmer * 0.22 + spherePhys.energyGlow * 0.4);
+                    }
+                    if (eCoreMesh) {
+                        eCoreMesh.rotation.y -= 0.018;
+                        eCoreMesh.material.opacity = Math.min(1.0, 0.52 + shimmer * 0.22 + spherePhys.energyGlow * 0.45);
+                    }
+                    if (eWireMesh) {
+                        eWireMesh.material.opacity = Math.min(1.0, 0.58 + shimmer * 0.20 + spherePhys.energyGlow * 0.35);
+                    }
+                    if (eRing1) eRing1.rotation.z += 0.015 + spherePhys.energyGlow * 0.045;
+                    if (eRing2) eRing2.rotation.x -= 0.013 + spherePhys.energyGlow * 0.035;
+
+                    // Update expanding luminous ripples
+                    for (let i = activeSphereRipples.length - 1; i >= 0; i--) {
+                        const rp = activeSphereRipples[i];
+                        rp.life += 0.036;
+                        const s = 1 + rp.life * rp.maxScale;
+                        rp.mesh.scale.set(s, s, 1);
+                        rp.mesh.material.opacity = Math.max(0, (1 - rp.life) * 0.88);
+                        if (rp.life >= 1) {
+                            eSphereScene.remove(rp.mesh);
+                            rp.mesh.geometry.dispose();
+                            rp.mesh.material.dispose();
+                            activeSphereRipples.splice(i, 1);
+                        }
+                    }
+
+                    eSphereRenderer.render(eSphereScene, eSphereCamera);
+                };
+                animateSphere();
+            }
+
+            requestAnimationFrame(() => {
+                if (arena.clientWidth > 0 && eSphereRenderer && eSphereCamera) {
+                    eSphereCamera.aspect = arena.clientWidth / arena.clientHeight;
+                    eSphereCamera.updateProjectionMatrix();
+                    eSphereRenderer.setSize(arena.clientWidth, arena.clientHeight);
                 }
             });
         }
 
+        function setupMultimodalReactor() {
+            const arena = document.getElementById('entropy-sphere-arena');
+            if (!arena) return;
+
+            let prevX = 0;
+            let prevY = 0;
+            let lastMoveRippleTime = 0;
+
+            tryAttachPassiveMotionSensors();
+
+            arena.addEventListener('pointerdown', (e) => {
+                if (e.target?.id === 'btn-enable-shake') return;
+                if (currentScreen !== 3 || isCollapsing) return;
+                e.preventDefault();
+
+                // Auto-request motion sensors on iOS/WebView on first user touch inside arena
+                if (!motionListenerAttached) requestMotionAccess();
+
+                isDraggingSphere = true;
+                prevX = e.clientX;
+                prevY = e.clientY;
+
+                const rect = arena.getBoundingClientRect();
+                const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                const ny = -((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                applySphereImpulse(nx * 0.11, ny * 0.11, -0.06, 1.35);
+                spawnSphereRipple(nx, ny, 0x38bdf8, 2.4);
+
+                hapticImpact('light');
+                injectEntropySample(
+                    e.clientX * 19 + e.clientY * 31,
+                    currentLang === 'RU' ? 'ИМПУЛЬС КАСАНИЯ ✨' : 'TOUCH RIPPLE ✨',
+                    3.6
+                );
+
+                if (typeof arena.setPointerCapture === 'function') {
+                    try { arena.setPointerCapture(e.pointerId); } catch (err) {}
+                }
+            }, { passive: false });
+
+            arena.addEventListener('pointermove', (e) => {
+                if (!isDraggingSphere || currentScreen !== 3 || isCollapsing) return;
+                e.preventDefault();
+                const dx = e.clientX - prevX;
+                const dy = e.clientY - prevY;
+                prevX = e.clientX;
+                prevY = e.clientY;
+
+                const dist = Math.hypot(dx, dy);
+                if (dist < 1.2) return;
+
+                spherePhys.angVelY += dx * 0.0038;
+                spherePhys.angVelX += dy * 0.0038;
+                spherePhys.vx += dx * 0.0018;
+                spherePhys.vy -= dy * 0.0018;
+                spherePhys.energyGlow = Math.min(1.0, spherePhys.energyGlow + 0.14);
+
+                const now = performance.now();
+                if (now - lastMoveRippleTime > 110) {
+                    lastMoveRippleTime = now;
+                    const rect = arena.getBoundingClientRect();
+                    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+                    const ny = -((e.clientY - rect.top) / rect.height - 0.5) * 2;
+                    spawnSphereRipple(nx, ny, 0xe879f9, 1.9);
+                }
+
+                const gain = Math.min(4.6, 2.2 + dist * 0.065);
+                injectEntropySample(
+                    dx * 47 + dy * 83 + now,
+                    currentLang === 'RU' ? 'ВРАЩЕНИЕ СФЕРЫ 🌀' : 'SPHERE SPIN 🌀',
+                    gain
+                );
+            }, { passive: false });
+
+            const endDrag = (e) => {
+                isDraggingSphere = false;
+                if (typeof arena.releasePointerCapture === 'function') {
+                    try { arena.releasePointerCapture(e.pointerId); } catch (err) {}
+                }
+            };
+            arena.addEventListener('pointerup', endDrag);
+            arena.addEventListener('pointercancel', endDrag);
+        }
+
         function instantCollapse() {
             if (isCollapsing) return;
-            for (let i = 0; i < 16; i++) {
-                injectEntropySample(performance.now() + i * 73, currentLang === 'RU' ? 'КРИПТО-СРЕЗ' : 'CRYPTO COLLAPSE', 6.5);
-                if (isCollapsing) return;
+            applySphereImpulse(0.12, 0.14, 0.1, 2.0);
+            for (let i = 0; i < 6; i++) {
+                if (lockedHexBits[i] === null) {
+                    lockedHexBits[i] = Math.floor(Math.random() * 2);
+                }
             }
-            if (!isCollapsing) {
-                entropyProgress = 100;
-                updateEntropyUI();
-                triggerWaveCollapse();
-            }
+            entropyPool.push(Math.floor(performance.now() * 1000) >>> 0);
+            entropyProgress = 100;
+            updateEntropyUI();
+            triggerWaveCollapse();
         }
 
         function setUnpackStage(stageNum, totalStages, titleRU, titleEN, subRU, subEN, barPct) {
@@ -1721,8 +2213,7 @@
         function triggerWaveCollapse() {
             if (isCollapsing) return;
             isCollapsing = true;
-            isHoldingReactor = false;
-            clearInterval(holdInterval);
+            isDraggingSphere = false;
             clearUnpackTimers();
 
             hapticImpact('success');
@@ -1735,7 +2226,6 @@
                 requestAnimationFrame(() => { overlay.style.opacity = '1'; });
             }
 
-            // ~6.2 seconds multi-stage entropy unpacking sequence with glowing status updates
             setUnpackStage(
                 1, 4,
                 'Фиксируем живой импульс...',
@@ -1763,8 +2253,8 @@
                     3, 4,
                     'Сверяем узел в 64-матрице...',
                     'Aligning node in 64-matrix...',
-                    'Определяем исходную гексаграмму и инверсию меняющихся черт',
-                    'Resolving origin hexagram and mutating line inversion',
+                    'Определяем исходную гексаграмму и промежуточные узлы-мосты',
+                    'Resolving origin hexagram and intermediate bridge nodes',
                     80
                 );
             }, 3250);
@@ -1803,7 +2293,7 @@
             unpackTimers.push(t1, t2, t3, t4);
         }
 
-        // 10. Mathematical Collapse Engine (6D Hypercube XOR + 12-Phase Hero Dial)
+        // 10. Mathematical Collapse Engine
         function computeCollapseResult() {
             let hash = 0x811c9dc5;
             const rawStr = `${selectedMood}|${selectedVector}|${selectedArchetype}|${Date.now()}|${performance.now()}`;
@@ -1819,7 +2309,12 @@
             if (window.crypto?.getRandomValues) window.crypto.getRandomValues(rnd);
             hash ^= rnd[0];
 
-            const fromBits = hash & 63;
+            let fromBits = 0;
+            for (let i = 0; i < 6; i++) {
+                const bit = lockedHexBits[i] !== null ? lockedHexBits[i] : ((hash >> i) & 1);
+                fromBits |= (bit << i);
+            }
+
             const bitA = (hash >>> 6) % 6;
             const bitB = (hash >>> 10) % 6;
             const xorMask = ((hash >>> 14) & 1) && bitA !== bitB
@@ -1829,6 +2324,7 @@
             const toBits = (fromBits ^ xorMask) & 63;
             const fromHex = HEX_BY_BITS[fromBits] || HEXAGRAMS[0];
             const toHex = HEX_BY_BITS[toBits] || HEXAGRAMS[1];
+            const bridgeHexes = getBridgeHexagrams(fromBits, toBits);
 
             const changingLines = [];
             for (let b = 0; b < 6; b++) {
@@ -1852,6 +2348,7 @@
                 question,
                 fromHex,
                 toHex,
+                bridgeHexes,
                 xorMask,
                 changingLines,
                 curPhase,
@@ -2011,15 +2508,22 @@
             const axesBadge = document.getElementById('shift-vector-axes-badge');
             if (axesBadge) {
                 axesBadge.innerText = isRU
-                    ? `ИНВЕРСИЯ ЧЕРТ: [${linesStr}]`
-                    : `INVERTED LINES: [${linesStr}]`;
+                    ? `ЧЕРТЫ: [${linesStr}]`
+                    : `LINES: [${linesStr}]`;
             }
+
+            const bridges = res.bridgeHexes || getBridgeHexagrams(res.fromHex.bits, res.toHex.bits);
+            const bridgeNote = bridges.length > 0
+                ? (isRU
+                    ? ` Через узел-мост <b>#${bridges[0].num} (${bridges[0].ru.split('•')[0].trim()})</b>.`
+                    : ` Via bridge node <b>#${bridges[0].num} (${bridges[0].en.split('•')[0].trim()})</b>.`)
+                : '';
 
             const summaryEl = document.getElementById('s4-shift-summary');
             if (summaryEl) {
                 summaryEl.innerHTML = isRU
-                    ? `Переход из <b>#${res.fromHex.num} (${res.fromHex.ru})</b> в <b>#${res.toHex.num} (${res.toHex.ru})</b> через сдвиг ${res.changingLines.length > 1 ? 'черт' : 'черты'} <b>${linesStr}</b>.`
-                    : `Shift from <b>#${res.fromHex.num} (${res.fromHex.en})</b> to <b>#${res.toHex.num} (${res.toHex.en})</b> by flipping ${res.changingLines.length > 1 ? 'lines' : 'line'} <b>${linesStr}</b>.`;
+                    ? `Переход из <b>#${res.fromHex.num} (${res.fromHex.ru})</b> в <b>#${res.toHex.num} (${res.toHex.ru})</b> через сдвиг ${res.changingLines.length > 1 ? 'черт' : 'черты'} <b>${linesStr}</b>.${bridgeNote}`
+                    : `Shift from <b>#${res.fromHex.num} (${res.fromHex.en})</b> to <b>#${res.toHex.num} (${res.toHex.en})</b> by flipping ${res.changingLines.length > 1 ? 'lines' : 'line'} <b>${linesStr}</b>.${bridgeNote}`;
             }
 
             const moodObj = I18N[currentLang].moods.find(m => m.id === res.moodId) || I18N[currentLang].moods[0];
@@ -2061,9 +2565,14 @@
                     : `Origin node #${res.fromHex.num} (${res.fromHex.en}, ${res.fromHex.triEn}): ${res.fromHex.descEn} Combined with "${moodObj.name}", this reveals your current vantage point.`;
             }
             if (shiftP) {
+                const bridgeExplain = bridges.length > 0
+                    ? (isRU
+                        ? ` Промежуточный мост перехода — #${bridges[0].num} (${bridges[0].ru}): ${bridges[0].descRu}`
+                        : ` Intermediate transition bridge — #${bridges[0].num} (${bridges[0].en}): ${bridges[0].descEn}`)
+                    : '';
                 shiftP.innerText = isRU
-                    ? `Инверсия ${res.changingLines.length > 1 ? 'уровней' : 'уровня'} [${linesStr}] переводит матрицу в #${res.toHex.num} (${res.toHex.ru}): ${res.toHex.descRu}`
-                    : `Inverting level(s) [${linesStr}] shifts the matrix into #${res.toHex.num} (${res.toHex.en}): ${res.toHex.descEn}`;
+                    ? `Инверсия ${res.changingLines.length > 1 ? 'уровней' : 'уровня'} [${linesStr}] переводит матрицу в #${res.toHex.num} (${res.toHex.ru}): ${res.toHex.descRu}${bridgeExplain}`
+                    : `Inverting level(s) [${linesStr}] shifts the matrix into #${res.toHex.num} (${res.toHex.en}): ${res.toHex.descEn}${bridgeExplain}`;
             }
             if (actionP) {
                 actionP.innerText = isRU
@@ -2152,7 +2661,7 @@
             document.getElementById('modal-hex-desc').innerText = isRU ? hex.descRu : hex.descEn;
             document.getElementById('modal-hex-advice').innerText = isRU ? hex.advRu : hex.advEn;
 
-            drawHexagramCanvas('modal-hex-canvas', hex.bits, '#38bdf8', 0);
+            drawHexagramCanvas('modal-hex-canvas', hex.bits, '#38bdf8', lastSessionResult?.xorMask || 0);
             modal.classList.remove('hidden');
             syncTelegramBackButton();
         }
@@ -2303,7 +2812,454 @@
             renderHistoryTrackerView();
         }
 
-        // 16. Three.js 3D Visualizations (Icosahedron Default, 6D Hypercube, 64-Sphere, Pinch/Wheel Zoom & Field Tracker)
+        // 14. Share Studio, Native Card Renderer (Android Safe), Deep-Links & Support Modal
+        function buildSessionDeepLink() {
+            if (shareMode === 'story' && chronicleHistory.length > 0) {
+                const latest = chronicleHistory[0];
+                return `${BOT_APP_LINK}?startapp=arc_${chronicleHistory.length}_p${latest.phaseId}_h${latest.toNum}`;
+            }
+            if (lastSessionResult) {
+                return `${BOT_APP_LINK}?startapp=shift_${lastSessionResult.fromHex.num}_${lastSessionResult.toHex.num}_p${lastSessionResult.curPhase.id}`;
+            }
+            return BOT_APP_LINK;
+        }
+
+        function buildShareCaption() {
+            const isRU = currentLang === 'RU';
+            const link = buildSessionDeepLink();
+            const includeQ = document.getElementById('share-include-question')?.checked;
+
+            if (shareMode === 'story') {
+                const items = chronicleHistory.slice(0, 6).reverse();
+                if (!items.length && lastSessionResult) {
+                    items.push({
+                        fromNum: lastSessionResult.fromHex.num,
+                        toNum: lastSessionResult.toHex.num,
+                        phaseId: lastSessionResult.curPhase.id
+                    });
+                }
+                if (!items.length) {
+                    return isRU
+                        ? `🌌 Исследую траекторию внимания в Destiny OS — 64 состояния И-Цзин и 12 фаз Пути Героя.\n👉 ${link}`
+                        : `🌌 Exploring attention trajectories in Destiny OS — 64 I-Ching states & 12 Hero phases.\n👉 ${link}`;
+                }
+                const last = items[items.length - 1];
+                const lastPhase = HERO_PHASES.find(p => p.id === last.phaseId) || HERO_PHASES[0];
+                const routeChain = items.map(s => `#${s.fromNum}➔#${s.toNum}`).join(' • ');
+                return isRU
+                    ? `📖 Моя карта пути в Destiny OS (${items.length} ${items.length === 1 ? 'узел' : 'узлов'}):\nМаршрут: ${routeChain}\nТекущий сектор: Фаза ${String(lastPhase.id).padStart(2, '0')} — ${lastPhase.ru}.\n\nПосмотри, в какой точке поля сейчас ты:\n👉 ${link}`
+                    : `📖 My Destiny OS journey map (${items.length} nodes):\nRoute: ${routeChain}\nActive sector: Phase ${String(lastPhase.id).padStart(2, '0')} — ${lastPhase.en}.\n\nCheck where you stand in the 64-field:\n👉 ${link}`;
+            }
+
+            if (!lastSessionResult) {
+                return isRU
+                    ? `⚡ Поймал точку ясного выбора в Destiny OS:\n👉 ${link}`
+                    : `⚡ Caught a lucid choice point in Destiny OS:\n👉 ${link}`;
+            }
+
+            const r = lastSessionResult;
+            const fromName = isRU ? r.fromHex.ru.split('•')[0].trim() : r.fromHex.en.split('•')[0].trim();
+            const toName = isRU ? r.toHex.ru.split('•')[0].trim() : r.toHex.en.split('•')[0].trim();
+            const phaseName = isRU ? r.curPhase.ru : r.curPhase.en;
+            const adv = isRU ? r.toHex.advRu : r.toHex.advEn;
+            const qLine = (includeQ && r.question)
+                ? (isRU ? `\nФокус вопроса: «${r.question}»` : `\nQuestion focus: "${r.question}"`)
+                : '';
+
+            return isRU
+                ? `⚡ Мой срез момента в Destiny OS:\nСдвиг: #${r.fromHex.num} ${fromName} ➔ #${r.toHex.num} ${toName}\nСектор: Фаза ${String(r.curPhase.id).padStart(2, '0')} (${phaseName})${qLine}\nМаяк: ${adv}\n\nЗакинь свой импульс и посмотри свой сдвиг:\n👉 ${link}`
+                : `⚡ My Destiny OS moment slice:\nShift: #${r.fromHex.num} ${fromName} ➔ #${r.toHex.num} ${toName}\nSector: Phase ${String(r.curPhase.id).padStart(2, '0')} (${phaseName})${qLine}\nBeacon: ${adv}\n\nDrop your impulse and see your shift:\n👉 ${link}`;
+        }
+
+        function drawMiniHexOnShareCard(ctx, bits, x, y, w, h, color, mask = 0) {
+            const lineH = 5;
+            const stepY = h / 6;
+            for (let i = 0; i < 6; i++) {
+                const ly = y + h - (i + 0.5) * stepY - lineH / 2;
+                const isYang = ((bits >> i) & 1) === 1;
+                const isMut = ((mask >> i) & 1) === 1;
+                ctx.fillStyle = isMut ? '#f0abfc' : color;
+                if (isYang) {
+                    ctx.beginPath();
+                    ctx.roundRect(x, ly, w, lineH, 2.5);
+                    ctx.fill();
+                } else {
+                    const gap = 10;
+                    const seg = (w - gap) / 2;
+                    ctx.beginPath();
+                    ctx.roundRect(x, ly, seg, lineH, 2.5);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.roundRect(x + seg + gap, ly, seg, lineH, 2.5);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function renderShareCardCanvas() {
+            const canvas = document.getElementById('share-card-canvas');
+            if (!canvas) return '';
+            const ctx = canvas.getContext('2d');
+            const W = canvas.width;
+            const H = canvas.height;
+            const isRU = currentLang === 'RU';
+
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0, '#060917');
+            bgGrad.addColorStop(0.52, '#0d1533');
+            bgGrad.addColorStop(1, '#160d2e');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            const g1 = ctx.createRadialGradient(110, 120, 10, 110, 120, 230);
+            g1.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+            g1.addColorStop(1, 'rgba(56, 189, 248, 0)');
+            ctx.fillStyle = g1;
+            ctx.fillRect(0, 0, W, H);
+
+            const g2 = ctx.createRadialGradient(430, 520, 10, 430, 520, 250);
+            g2.addColorStop(0, 'rgba(192, 132, 252, 0.24)');
+            g2.addColorStop(1, 'rgba(192, 132, 252, 0)');
+            ctx.fillStyle = g2;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.strokeStyle = 'rgba(129, 140, 248, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(22, 22, W - 44, H - 44, 28);
+            ctx.stroke();
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 18px Orbitron, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText('DESTINY OS', 46, 66);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 12px Orbitron, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(shareMode === 'story' ? (isRU ? 'ХРОНИКА ПУТИ' : 'PATH CHRONICLE') : (isRU ? 'СРЕЗ МОМЕНТА' : 'MOMENT SLICE'), W - 46, 66);
+
+            const res = lastSessionResult || {
+                userName: userName || (isRU ? 'Исследователь' : 'Explorer'),
+                fromHex: HEXAGRAMS[23],
+                toHex: HEXAGRAMS[50],
+                xorMask: 8,
+                curPhase: HERO_PHASES[4],
+                nextPhase: HERO_PHASES[5]
+            };
+
+            ctx.fillStyle = '#e2e8f0';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(res.userName, 46, 102);
+
+            const dateLabel = new Date().toLocaleDateString(isRU ? 'ru-RU' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+            ctx.fillStyle = '#a5b4fc';
+            ctx.font = '13px Inter, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText(dateLabel, W - 46, 102);
+
+            const cx = W / 2;
+            const cy = 225;
+            const rOut = 84;
+            const rIn = 52;
+            for (let i = 0; i < 12; i++) {
+                const pNum = i + 1;
+                const aStart = -Math.PI / 2 + (i * Math.PI) / 6;
+                const aEnd = aStart + Math.PI / 6;
+                const isCur = pNum === res.curPhase.id;
+                const isNext = pNum === res.nextPhase.id;
+                ctx.beginPath();
+                ctx.arc(cx, cy, rOut, aStart + 0.03, aEnd - 0.03);
+                ctx.arc(cx, cy, rIn, aEnd - 0.03, aStart + 0.03, true);
+                ctx.closePath();
+                ctx.fillStyle = isCur ? 'rgba(56, 189, 248, 0.42)' : (isNext ? 'rgba(192, 132, 252, 0.32)' : 'rgba(15, 22, 44, 0.85)');
+                ctx.fill();
+                ctx.strokeStyle = isCur ? '#38bdf8' : (isNext ? '#c084fc' : 'rgba(129, 140, 248, 0.25)');
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 15px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${String(res.curPhase.id).padStart(2, '0')} ➔ ${String(res.nextPhase.id).padStart(2, '0')}`, cx, cy - 4);
+            ctx.fillStyle = '#c4b5fd';
+            ctx.font = '600 10px Orbitron, sans-serif';
+            ctx.fillText(isRU ? 'ФАЗА КРУГА' : 'CYCLE PHASE', cx, cy + 14);
+            ctx.textBaseline = 'alphabetic';
+
+            ctx.fillStyle = 'rgba(15, 22, 44, 0.86)';
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(44, 336, W - 88, 136, 20);
+            ctx.fill();
+            ctx.stroke();
+
+            drawMiniHexOnShareCard(ctx, res.fromHex.bits, 78, 358, 66, 68, '#38bdf8', res.xorMask);
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 14px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`#${res.fromHex.num} ${(isRU ? res.fromHex.ru : res.fromHex.en).split('•')[0].trim()}`, 111, 452);
+
+            ctx.fillStyle = '#e879f9';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText('➔', W / 2, 404);
+
+            drawMiniHexOnShareCard(ctx, res.toHex.bits, W - 144, 358, 66, 68, '#e879f9', res.xorMask);
+            ctx.fillStyle = '#f0abfc';
+            ctx.font = 'bold 14px Orbitron, sans-serif';
+            ctx.fillText(`#${res.toHex.num} ${(isRU ? res.toHex.ru : res.toHex.en).split('•')[0].trim()}`, W - 111, 452);
+
+            ctx.fillStyle = 'rgba(30, 27, 75, 0.65)';
+            ctx.strokeStyle = 'rgba(192, 132, 252, 0.32)';
+            ctx.beginPath();
+            ctx.roundRect(44, 492, W - 88, 108, 18);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 11px Orbitron, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(isRU ? '🧭 МАЯК ВНИМАНИЯ' : '🧭 ATTENTION BEACON', 64, 518);
+
+            const advText = isRU ? res.toHex.advRu : res.toHex.advEn;
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '14px Inter, sans-serif';
+            const words = advText.split(' ');
+            let line = '';
+            let ly = 544;
+            for (const word of words) {
+                const test = line + word + ' ';
+                if (ctx.measureText(test).width > W - 132 && line !== '') {
+                    ctx.fillText(line.trim(), 64, ly);
+                    line = word + ' ';
+                    ly += 21;
+                } else {
+                    line = test;
+                }
+            }
+            if (line) ctx.fillText(line.trim(), 64, ly);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 12px Orbitron, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('t.me/DestinyOS_bot/app', W / 2, H - 40);
+
+            try {
+                lastRenderedShareDataUrl = canvas.toDataURL('image/png');
+            } catch (e) {
+                lastRenderedShareDataUrl = '';
+            }
+            return lastRenderedShareDataUrl;
+        }
+
+        function refreshSharePreview() {
+            const dataUrl = renderShareCardCanvas();
+            const nativeImg = document.getElementById('share-card-native-img');
+            if (nativeImg && dataUrl) nativeImg.src = dataUrl;
+
+            const deepLink = buildSessionDeepLink();
+            const linkEl = document.getElementById('share-deeplink-url');
+            if (linkEl) linkEl.innerText = deepLink;
+
+            const captionEl = document.getElementById('share-caption-text');
+            if (captionEl) captionEl.value = buildShareCaption();
+        }
+
+        function openShareStudio(mode = 'moment') {
+            hapticImpact('light');
+            shareMode = mode;
+            const modal = document.getElementById('share-studio-modal');
+            if (!modal) return;
+            switchShareMode(mode);
+            modal.classList.remove('hidden');
+            syncTelegramBackButton();
+        }
+
+        function closeShareStudio() {
+            document.getElementById('share-studio-modal')?.classList.add('hidden');
+            syncTelegramBackButton();
+        }
+
+        function switchShareMode(mode) {
+            shareMode = mode;
+            const tabM = document.getElementById('tab-share-moment');
+            const tabS = document.getElementById('tab-share-story');
+            if (tabM && tabS) {
+                tabM.className = mode === 'moment'
+                    ? 'flex-1 py-2 rounded-xl font-orbitron text-[11px] font-bold bg-sky-400/20 text-sky-300 border border-sky-400/50 cursor-pointer'
+                    : 'flex-1 py-2 rounded-xl font-orbitron text-[11px] font-bold bg-indigo-950/60 text-gray-400 border border-indigo-400/20 cursor-pointer';
+                tabS.className = mode === 'story'
+                    ? 'flex-1 py-2 rounded-xl font-orbitron text-[11px] font-bold bg-purple-500/25 text-purple-200 border border-purple-400/50 cursor-pointer'
+                    : 'flex-1 py-2 rounded-xl font-orbitron text-[11px] font-bold bg-indigo-950/60 text-gray-400 border border-indigo-400/20 cursor-pointer';
+            }
+            refreshSharePreview();
+        }
+
+        async function shareVisualArtifact() {
+            hapticImpact('medium');
+            const dataUrl = lastRenderedShareDataUrl || renderShareCardCanvas();
+            const caption = document.getElementById('share-caption-text')?.value || buildShareCaption();
+
+            try {
+                const canvas = document.getElementById('share-card-canvas');
+                if (canvas && navigator.canShare && navigator.share) {
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                    if (blob) {
+                        const file = new File([blob], 'destiny-os-shift.png', { type: 'image/png' });
+                        if (navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                files: [file],
+                                title: 'Destiny OS',
+                                text: caption
+                            });
+                            return;
+                        }
+                    }
+                }
+            } catch (e) {}
+
+            const previewImg = document.getElementById('android-preview-img');
+            const modal = document.getElementById('android-image-modal');
+            if (previewImg && dataUrl) previewImg.src = dataUrl;
+            if (modal) {
+                modal.classList.remove('hidden');
+                syncTelegramBackButton();
+            }
+        }
+
+        function closeAndroidImageModal() {
+            document.getElementById('android-image-modal')?.classList.add('hidden');
+            syncTelegramBackButton();
+        }
+
+        function copyDeepLinkOnly() {
+            const url = buildSessionDeepLink();
+            copyTextToClipboard(url, 'btn-copy-deeplink', '✓ СКОПИРОВАНО');
+        }
+
+        function copyShareCaptionSafe() {
+            const text = document.getElementById('share-caption-text')?.value || buildShareCaption();
+            copyTextToClipboard(text, 'android-copy-btn', '✓ ТЕКСТ СКОПИРОВАН');
+        }
+
+        function copyTextToClipboard(text, btnId, doneLabel) {
+            hapticImpact('light');
+            const btn = document.getElementById(btnId);
+            const orig = btn ? btn.innerText : '';
+            const finish = () => {
+                if (btn) {
+                    btn.innerText = doneLabel;
+                    setTimeout(() => { btn.innerText = orig; }, 1800);
+                }
+            };
+            if (navigator.clipboard?.writeText) {
+                navigator.clipboard.writeText(text).then(finish).catch(() => {
+                    fallbackCopyTextarea(text);
+                    finish();
+                });
+            } else {
+                fallbackCopyTextarea(text);
+                finish();
+            }
+        }
+
+        function fallbackCopyTextarea(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function shareToTelegramChat() {
+            executeTelegramShare();
+        }
+
+        function executeTelegramShare() {
+            hapticImpact('medium');
+            const link = buildSessionDeepLink();
+            const caption = document.getElementById('share-caption-text')?.value || buildShareCaption();
+            const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(caption)}`;
+            if (tg && typeof tg.openTelegramLink === 'function') {
+                tg.openTelegramLink(shareUrl);
+            } else {
+                window.open(shareUrl, '_blank');
+            }
+        }
+
+        function handleIncomingStartParam() {
+            const rawParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(window.location.search).get('startapp') || '';
+            if (!rawParam) return;
+
+            const shiftMatch = rawParam.match(/^shift_(\d+)_(\d+)(?:_p(\d+))?/);
+            if (shiftMatch) {
+                const fNum = parseInt(shiftMatch[1], 10);
+                const tNum = parseInt(shiftMatch[2], 10);
+                const pId = parseInt(shiftMatch[3] || '1', 10);
+                const fromHex = HEXAGRAMS.find(h => h.num === fNum) || HEXAGRAMS[0];
+                const toHex = HEXAGRAMS.find(h => h.num === tNum) || HEXAGRAMS[1];
+                const xorMask = (fromHex.bits ^ toHex.bits) & 63;
+                const changingLines = [];
+                for (let b = 0; b < 6; b++) {
+                    if ((xorMask >> b) & 1) changingLines.push(b + 1);
+                }
+                const curPhase = HERO_PHASES.find(p => p.id === pId) || HERO_PHASES[0];
+                const nextPhase = HERO_PHASES[curPhase.id % 12];
+                lastSessionResult = {
+                    timestamp: Date.now(),
+                    userName: currentLang === 'RU' ? 'Резонанс друга' : 'Friend Resonance',
+                    moodId: 'calm',
+                    vectorId: 'clarity',
+                    archetypeId: 'seeker',
+                    question: '',
+                    fromHex,
+                    toHex,
+                    bridgeHexes: getBridgeHexagrams(fromHex.bits, toHex.bits),
+                    xorMask,
+                    changingLines: changingLines.length ? changingLines : [1],
+                    curPhase,
+                    nextPhase
+                };
+                renderResultScreen(lastSessionResult, true);
+                goToScreen(4);
+                return;
+            }
+
+            const hexMatch = rawParam.match(/^hex_(\d+)/);
+            if (hexMatch) {
+                openHexagramByNum(parseInt(hexMatch[1], 10));
+            }
+        }
+
+        function openSupportModal() {
+            hapticImpact('light');
+            document.getElementById('support-modal')?.classList.remove('hidden');
+            syncTelegramBackButton();
+        }
+
+        function closeSupportModal() {
+            document.getElementById('support-modal')?.classList.add('hidden');
+            syncTelegramBackButton();
+        }
+
+        function triggerSupportAction(stars) {
+            hapticImpact('success');
+            const msgEl = document.getElementById('sup-status-msg');
+            if (msgEl) {
+                msgEl.classList.remove('hidden');
+                msgEl.innerText = currentLang === 'RU'
+                    ? `✦ Благодарим за поддержку (${stars} Stars)! Импульс принят в развитие Destiny OS.`
+                    : `✦ Thank you for your support (${stars} Stars)! Impulse received for Destiny OS.`;
+            }
+        }
+
+        // 15. Three.js 3D Visualizations (Luminous Star-Bubble Nodes, Bridge Nodes, Clickable Hexagrams)
         function easeInOutCubic(t) {
             return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         }
@@ -2315,7 +3271,7 @@
             return easeInOutCubic(norm);
         }
 
-        function createSoftGlowSpriteTexture() {
+        function createSoftGlowSpriteTexture(coreRgba = 'rgba(255,255,255,1)', midRgba = 'rgba(129,140,248,0.34)') {
             const size = 64;
             const c = document.createElement('canvas');
             c.width = size;
@@ -2323,9 +3279,9 @@
             const ctx = c.getContext('2d');
             const half = size / 2;
             const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-            grad.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
-            grad.addColorStop(0.28, 'rgba(224, 242, 254, 0.85)');
-            grad.addColorStop(0.62, 'rgba(129, 140, 248, 0.28)');
+            grad.addColorStop(0.0, coreRgba);
+            grad.addColorStop(0.24, 'rgba(224, 242, 254, 0.88)');
+            grad.addColorStop(0.58, midRgba);
             grad.addColorStop(1.0, 'rgba(56, 189, 248, 0.0)');
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, size, size);
@@ -2334,26 +3290,62 @@
             return tex;
         }
 
-        function createHexagramNodeSprite(hex, borderHex, bgRgba, xorMask = 0, scaleFactor = 1.0) {
+        function createLuminousStarNode(colorHex, size = 0.052, haloSize = 0.24, phaseOffset = 0) {
+            const nodeGroup = new THREE.Group();
+            const coreMat = new THREE.MeshBasicMaterial({
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.95
+            });
+            const coreMesh = new THREE.Mesh(new THREE.SphereGeometry(size, 14, 14), coreMat);
+            nodeGroup.add(coreMesh);
+
+            const glowTex = createSoftGlowSpriteTexture(
+                'rgba(255, 255, 255, 1.0)',
+                colorHex === 0x38bdf8 ? 'rgba(56, 189, 248, 0.45)'
+                : colorHex === 0xfbbf24 ? 'rgba(251, 191, 36, 0.52)'
+                : 'rgba(232, 121, 249, 0.48)'
+            );
+            const haloMat = new THREE.SpriteMaterial({
+                map: glowTex,
+                color: colorHex,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
+            const haloSprite = new THREE.Sprite(haloMat);
+            haloSprite.scale.set(haloSize, haloSize, 1);
+            nodeGroup.add(haloSprite);
+
+            nodeGroup.userData = {
+                haloSprite,
+                baseHalo: haloSize,
+                phaseOffset
+            };
+            return nodeGroup;
+        }
+
+        function createHexagramNodeSprite(hex, borderHex, bgRgba, xorMask = 0, scaleFactor = 1.0, roleTag = '') {
             const c = document.createElement('canvas');
-            c.width = 220;
-            c.height = 148;
+            c.width = 188;
+            c.height = 118;
             const ctx = c.getContext('2d');
 
             ctx.fillStyle = bgRgba;
             ctx.beginPath();
-            ctx.roundRect(14, 10, 192, 128, 22);
+            ctx.roundRect(10, 8, 168, 102, 20);
             ctx.fill();
 
             ctx.strokeStyle = borderHex;
-            ctx.lineWidth = 4;
+            ctx.lineWidth = 3;
             ctx.stroke();
 
-            const barW = 92;
-            const barH = 9;
-            const startX = 30;
-            const bottomY = 114;
-            const stepY = 17;
+            const barW = 70;
+            const barH = 7;
+            const startX = 24;
+            const bottomY = 90;
+            const stepY = 13.5;
 
             for (let i = 0; i < 6; i++) {
                 const y = bottomY - i * stepY;
@@ -2363,30 +3355,30 @@
                 ctx.fillStyle = isMut ? '#f0abfc' : borderHex;
                 if (isYang) {
                     ctx.beginPath();
-                    ctx.roundRect(startX, y, barW, barH, 4);
+                    ctx.roundRect(startX, y, barW, barH, 3.5);
                     ctx.fill();
                 } else {
-                    const gap = 16;
+                    const gap = 12;
                     const seg = (barW - gap) / 2;
                     ctx.beginPath();
-                    ctx.roundRect(startX, y, seg, barH, 4);
+                    ctx.roundRect(startX, y, seg, barH, 3.5);
                     ctx.fill();
                     ctx.beginPath();
-                    ctx.roundRect(startX + seg + gap, y, seg, barH, 4);
+                    ctx.roundRect(startX + seg + gap, y, seg, barH, 3.5);
                     ctx.fill();
                 }
             }
 
             ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 26px Orbitron, sans-serif';
+            ctx.font = 'bold 23px Orbitron, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(`#${hex.num}`, 162, 62);
+            ctx.fillText(`#${hex.num}`, 136, 48);
 
             const shortName = (currentLang === 'RU' ? hex.ru : hex.en).split('•')[0].trim().slice(0, 8);
             ctx.fillStyle = '#cbd5e1';
-            ctx.font = '600 15px Inter, sans-serif';
-            ctx.fillText(shortName, 162, 92);
+            ctx.font = '600 13px Inter, sans-serif';
+            ctx.fillText(shortName, 136, 74);
 
             const tex = new THREE.CanvasTexture(c);
             tex.needsUpdate = true;
@@ -2395,7 +3387,8 @@
                 transparent: true,
                 depthWrite: false
             }));
-            sprite.scale.set(0.96 * scaleFactor, 0.65 * scaleFactor, 1);
+            sprite.scale.set(0.76 * scaleFactor, 0.48 * scaleFactor, 1);
+            sprite.userData = { hexNum: hex.num, roleTag };
             return sprite;
         }
 
@@ -2519,7 +3512,7 @@
             const mat = new THREE.LineBasicMaterial({
                 color: topology === 'icosa' ? 0xa78bfa : 0x38bdf8,
                 transparent: true,
-                opacity: topology === 'icosa' ? 0.16 : 0.11
+                opacity: topology === 'icosa' ? 0.14 : 0.10
             });
             return new THREE.LineSegments(geo, mat);
         }
@@ -2563,8 +3556,8 @@
             animate();
         }
 
-        // Persistent Orbit + Pinch-to-Zoom / Wheel Zoom Controller
         function createOrbitController(domEl, getTargetGroup, getCamera = null, baseAutoSpeedY = 0.0038, baseZ = 4.35) {
+            const raycaster = new THREE.Raycaster();
             const state = {
                 rotX: 0.24,
                 rotY: 0.42,
@@ -2574,6 +3567,9 @@
                 targetZoomScale: 1.0,
                 baseZ,
                 dragging: false,
+                movedDist: 0,
+                downX: 0,
+                downY: 0,
                 activePointerId: null,
                 prevX: 0,
                 prevY: 0,
@@ -2587,9 +3583,31 @@
             const getTouchPinchDistance = () => {
                 const pts = Array.from(state.activeTouches.values());
                 if (pts.length < 2) return 0;
-                const dx = pts[0].x - pts[1].x;
-                const dy = pts[0].y - pts[1].y;
-                return Math.hypot(dx, dy);
+                return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            };
+
+            const handleTapRaycast = (clientX, clientY) => {
+                const g = getTargetGroup();
+                const cam = getCamera ? getCamera() : null;
+                if (!g || !cam) return;
+                const rect = domEl.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+
+                const ndc = new THREE.Vector2(
+                    ((clientX - rect.left) / rect.width) * 2 - 1,
+                    -((clientY - rect.top) / rect.height) * 2 + 1
+                );
+                raycaster.setFromCamera(ndc, cam);
+
+                const clickables = g.userData?.clickables || [];
+                const hits = raycaster.intersectObjects(clickables, true);
+                if (hits.length > 0) {
+                    let obj = hits[0].object;
+                    while (obj && obj.userData?.hexNum == null) obj = obj.parent;
+                    if (obj?.userData?.hexNum) {
+                        openHexagramByNum(obj.userData.hexNum, obj.userData.roleTag || null);
+                    }
+                }
             };
 
             domEl.addEventListener('pointerdown', (e) => {
@@ -2604,8 +3622,11 @@
                 } else {
                     state.dragging = true;
                     state.activePointerId = e.pointerId;
+                    state.downX = e.clientX;
+                    state.downY = e.clientY;
                     state.prevX = e.clientX;
                     state.prevY = e.clientY;
+                    state.movedDist = 0;
                     state.velX = 0;
                     state.velY = 0;
                 }
@@ -2634,6 +3655,7 @@
                 e.preventDefault();
                 const dx = e.clientX - state.prevX;
                 const dy = e.clientY - state.prevY;
+                state.movedDist += Math.hypot(dx, dy);
                 state.prevX = e.clientX;
                 state.prevY = e.clientY;
 
@@ -2657,8 +3679,12 @@
                     state.pinchStartDist = 0;
                 }
                 if (e.pointerId === state.activePointerId) {
+                    const wasTap = state.movedDist < 9;
                     state.dragging = false;
                     state.activePointerId = null;
+                    if (wasTap) {
+                        handleTapRaycast(e.clientX, e.clientY);
+                    }
                 }
                 if (typeof domEl.releasePointerCapture === 'function') {
                     try { domEl.releasePointerCapture(e.pointerId); } catch (err) {}
@@ -2702,6 +3728,9 @@
         function build64TrajectoryGroup(fromHex, toHex, topology, xorMask = 0) {
             const grp = new THREE.Group();
             const glowTex = createSoftGlowSpriteTexture();
+            const clickables = [];
+            const starNodes = [];
+            const isRU = currentLang === 'RU';
 
             const ptsGeo = new THREE.BufferGeometry();
             const positions = new Float32Array(64 * 3);
@@ -2712,30 +3741,90 @@
                 positions[b * 3 + 2] = v.z;
             }
             ptsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-            const ptsMat = new THREE.PointsMaterial({ color: 0x818cf8, size: 0.075, transparent: true, opacity: 0.72 });
+            const ptsMat = new THREE.PointsMaterial({
+                map: glowTex,
+                color: 0x93c5fd,
+                size: 0.11,
+                transparent: true,
+                opacity: 0.65,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            });
             grp.add(new THREE.Points(ptsGeo, ptsMat));
 
             grp.add(buildLatticeWireframe(topology, 1.35));
 
             const fromVec = get64NodePosition(fromHex.bits, topology, 1.35);
             const toVec = get64NodePosition(toHex.bits, topology, 1.35);
-            const midBase = fromVec.clone().add(toVec).multiplyScalar(0.5);
-            if (midBase.length() < 0.15) midBase.set(0, 0.55, 0.35);
-            else midBase.normalize().multiplyScalar(midBase.length() + 0.48);
+            const bridges = getBridgeHexagrams(fromHex.bits, toHex.bits);
 
-            const curve = new THREE.QuadraticBezierCurve3(fromVec, midBase, toVec);
-            const curvePts = curve.getPoints(56);
+            let curve;
+            if (bridges.length > 0) {
+                const bVec = get64NodePosition(bridges[0].bits, topology, 1.35);
+                const c1 = fromVec.clone().lerp(bVec, 0.5);
+                c1.normalize().multiplyScalar(Math.max(0.45, c1.length() + 0.24));
+                const c2 = bVec.clone().lerp(toVec, 0.5);
+                c2.normalize().multiplyScalar(Math.max(0.45, c2.length() + 0.24));
+                curve = new THREE.CatmullRomCurve3([fromVec, c1, bVec, c2, toVec]);
+
+                const dashGeo = new THREE.BufferGeometry().setFromPoints([fromVec, bVec, toVec]);
+                const dashMat = new THREE.LineDashedMaterial({
+                    color: 0xfbbf24,
+                    dashSize: 0.08,
+                    gapSize: 0.06,
+                    transparent: true,
+                    opacity: 0.42
+                });
+                const dashLine = new THREE.Line(dashGeo, dashMat);
+                dashLine.computeLineDistances();
+                grp.add(dashLine);
+
+                const bridgeOrb = createLuminousStarNode(0xfbbf24, 0.044, 0.28, 1.8);
+                bridgeOrb.position.copy(bVec);
+                bridgeOrb.userData.hexNum = bridges[0].num;
+                bridgeOrb.userData.roleTag = isRU ? 'УЗЕЛ-МОСТ ПЕРЕХОДА' : 'TRANSITION BRIDGE NODE';
+                grp.add(bridgeOrb);
+                starNodes.push(bridgeOrb);
+                clickables.push(bridgeOrb);
+
+                const bridgeTag = createHexagramNodeSprite(
+                    bridges[0],
+                    '#fbbf24',
+                    'rgba(40, 26, 8, 0.88)',
+                    xorMask,
+                    0.74,
+                    isRU ? 'УЗЕЛ-МОСТ ПЕРЕХОДА' : 'TRANSITION BRIDGE NODE'
+                );
+                bridgeTag.position.copy(bVec).add(new THREE.Vector3(0, -0.34, 0));
+                grp.add(bridgeTag);
+                clickables.push(bridgeTag);
+            } else {
+                const midBase = fromVec.clone().add(toVec).multiplyScalar(0.5);
+                if (midBase.length() < 0.15) midBase.set(0, 0.52, 0.32);
+                else midBase.normalize().multiplyScalar(midBase.length() + 0.44);
+                curve = new THREE.QuadraticBezierCurve3(fromVec, midBase, toVec);
+            }
+
+            const curvePts = curve.getPoints(64);
             const curveGeo = new THREE.BufferGeometry().setFromPoints(curvePts);
-            const curveMat = new THREE.LineBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.92 });
+            const curveMat = new THREE.LineBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.88 });
             grp.add(new THREE.Line(curveGeo, curveMat));
 
-            const fromDot = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-            fromDot.position.copy(fromVec);
-            grp.add(fromDot);
+            const fromStar = createLuminousStarNode(0x38bdf8, 0.052, 0.34, 0.0);
+            fromStar.position.copy(fromVec);
+            fromStar.userData.hexNum = fromHex.num;
+            fromStar.userData.roleTag = isRU ? 'ИСХОДНЫЙ УЗЕЛ' : 'ORIGIN NODE';
+            grp.add(fromStar);
+            starNodes.push(fromStar);
+            clickables.push(fromStar);
 
-            const toDot = new THREE.Mesh(new THREE.SphereGeometry(0.125, 16, 16), new THREE.MeshBasicMaterial({ color: 0xe879f9 }));
-            toDot.position.copy(toVec);
-            grp.add(toDot);
+            const toStar = createLuminousStarNode(0xe879f9, 0.058, 0.38, 3.1);
+            toStar.position.copy(toVec);
+            toStar.userData.hexNum = toHex.num;
+            toStar.userData.roleTag = isRU ? 'ТОЧКА СДВИГА' : 'SHIFT TARGET';
+            grp.add(toStar);
+            starNodes.push(toStar);
+            clickables.push(toStar);
 
             const trailSprites = [];
             for (let t = 0; t < 5; t++) {
@@ -2747,32 +3836,56 @@
                     blending: THREE.AdditiveBlending,
                     depthWrite: false
                 }));
-                const sz = 0.34 - t * 0.045;
+                const sz = 0.28 - t * 0.038;
                 sp.scale.set(sz, sz, 1);
                 sp.position.copy(fromVec);
                 grp.add(sp);
                 trailSprites.push(sp);
             }
 
-            const fromTag = createHexagramNodeSprite(fromHex, '#38bdf8', 'rgba(7, 24, 48, 0.90)', xorMask, 0.95);
-            fromTag.position.copy(fromVec).add(new THREE.Vector3(0, 0.44, 0));
+            const fromTag = createHexagramNodeSprite(
+                fromHex,
+                '#38bdf8',
+                'rgba(7, 24, 48, 0.88)',
+                xorMask,
+                0.88,
+                isRU ? 'ИСХОДНЫЙ УЗЕЛ' : 'ORIGIN NODE'
+            );
+            fromTag.position.copy(fromVec).add(new THREE.Vector3(0, 0.36, 0));
             grp.add(fromTag);
+            clickables.push(fromTag);
 
-            const toTag = createHexagramNodeSprite(toHex, '#e879f9', 'rgba(42, 12, 58, 0.92)', xorMask, 1.02);
-            toTag.position.copy(toVec).add(new THREE.Vector3(0, 0.48, 0));
+            const toTag = createHexagramNodeSprite(
+                toHex,
+                '#e879f9',
+                'rgba(42, 12, 58, 0.90)',
+                xorMask,
+                0.94,
+                isRU ? 'ТОЧКА СДВИГА' : 'SHIFT TARGET'
+            );
+            toTag.position.copy(toVec).add(new THREE.Vector3(0, 0.38, 0));
             grp.add(toTag);
+            clickables.push(toTag);
 
-            grp.userData = { curve, trailSprites };
+            grp.userData = { curve, trailSprites, starNodes, clickables };
             return grp;
         }
 
         function updateTrajectoryComet(grp, rawCycle) {
             if (!grp?.userData?.curve || !grp?.userData?.trailSprites) return;
-            const { curve, trailSprites } = grp.userData;
+            const { curve, trailSprites, starNodes } = grp.userData;
             for (let i = 0; i < trailSprites.length; i++) {
                 const lagCycle = Math.max(0, rawCycle - i * 0.022);
                 const eased = getAnimatedTravelProgress(lagCycle);
                 trailSprites[i].position.copy(curve.getPoint(eased));
+            }
+            if (starNodes) {
+                const now = performance.now() * 0.0036;
+                starNodes.forEach(sn => {
+                    const pulse = 1 + 0.18 * Math.sin(now + (sn.userData.phaseOffset || 0));
+                    const s = (sn.userData.baseHalo || 0.3) * pulse;
+                    sn.userData.haloSprite.scale.set(s, s, 1);
+                });
             }
         }
 
@@ -2809,7 +3922,7 @@
             if (!shiftStageRenderer) {
                 shiftStageScene = new THREE.Scene();
                 const w = host.clientWidth || 340;
-                const h = host.clientHeight || 240;
+                const h = host.clientHeight || 256;
                 shiftStageCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 80);
                 shiftStageCamera.position.z = 4.35;
 
@@ -2884,7 +3997,7 @@
             document.getElementById('reveal-3d-heading').innerText = `#${res.fromHex.num} ➔ #${res.toHex.num}`;
             document.getElementById('reveal-from-pill').innerText = `${isRU ? 'БЫЛО' : 'WAS'}: #${res.fromHex.num}`;
             document.getElementById('reveal-to-pill').innerText = `${isRU ? 'СДВИГ' : 'SHIFT'}: #${res.toHex.num}`;
-            document.getElementById('reveal-axes-pill').innerText = `${isRU ? 'ИНВЕРСИЯ ЧЕРТ' : 'INVERTED LINES'}: [${res.changingLines.join(', ')}]`;
+            document.getElementById('reveal-axes-pill').innerText = `${isRU ? 'ЧЕРТЫ' : 'LINES'}: [${res.changingLines.join(', ')}]`;
 
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
@@ -3196,6 +4309,7 @@
             const host = document.getElementById('history-vector-3d-host');
             if (!host || typeof THREE === 'undefined') return;
             const steps = stepsOverride || getFilteredChronicleChronological();
+            const isRU = currentLang === 'RU';
 
             if (!hist3DRenderer) {
                 hist3DScene = new THREE.Scene();
@@ -3215,7 +4329,7 @@
                     requestAnimationFrame(loop);
                     if (hist3DGroup) {
                         if (hist3DOrbit) hist3DOrbit.tick();
-                        const { curves, traveler } = hist3DGroup.userData;
+                        const { curves, traveler, starNodes } = hist3DGroup.userData;
                         if (curves && curves.length > 0 && traveler) {
                             if (historySelectedStepIdx >= 0 && curves[historySelectedStepIdx]) {
                                 historyChainPhase = (historyChainPhase + 0.0045) % 1;
@@ -3230,6 +4344,14 @@
                                 traveler.position.copy(curves[segIdx].getPoint(easeInOutCubic(localT)));
                             }
                         }
+                        if (starNodes) {
+                            const now = performance.now() * 0.0036;
+                            starNodes.forEach(sn => {
+                                const pulse = 1 + 0.18 * Math.sin(now + (sn.userData.phaseOffset || 0));
+                                const s = (sn.userData.baseHalo || 0.24) * pulse;
+                                sn.userData.haloSprite.scale.set(s, s, 1);
+                            });
+                        }
                     }
                     hist3DRenderer.render(hist3DScene, hist3DCamera);
                 };
@@ -3238,6 +4360,9 @@
 
             if (hist3DGroup) hist3DScene.remove(hist3DGroup);
             hist3DGroup = new THREE.Group();
+            const glowTex = createSoftGlowSpriteTexture();
+            const clickables = [];
+            const starNodes = [];
 
             const ptsGeo = new THREE.BufferGeometry();
             const positions = new Float32Array(64 * 3);
@@ -3250,7 +4375,15 @@
             ptsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
             hist3DGroup.add(new THREE.Points(
                 ptsGeo,
-                new THREE.PointsMaterial({ color: 0x6366f1, size: 0.068, transparent: true, opacity: 0.55 })
+                new THREE.PointsMaterial({
+                    map: glowTex,
+                    color: 0x818cf8,
+                    size: 0.10,
+                    transparent: true,
+                    opacity: 0.58,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                })
             ));
 
             hist3DGroup.add(buildLatticeWireframe(historyTopology, 1.35));
@@ -3300,12 +4433,18 @@
                     }
                 }
 
-                const dot = new THREE.Mesh(
-                    new THREE.SphereGeometry(isSelected || isLatest ? 0.095 : 0.06, 12, 12),
-                    new THREE.MeshBasicMaterial({ color: lineColor })
+                const orb = createLuminousStarNode(
+                    lineColor,
+                    isSelected || isLatest ? 0.048 : 0.036,
+                    isSelected || isLatest ? 0.30 : 0.20,
+                    idx * 1.1
                 );
-                dot.position.copy(v2);
-                hist3DGroup.add(dot);
+                orb.position.copy(v2);
+                orb.userData.hexNum = item.toNum;
+                orb.userData.roleTag = `${isRU ? 'ШАГ ХРОНИКИ' : 'CHRONICLE STEP'} #${idx + 1}`;
+                hist3DGroup.add(orb);
+                starNodes.push(orb);
+                clickables.push(orb);
             });
 
             if (steps.length > 0) {
@@ -3319,15 +4458,30 @@
                 const vStart = get64NodePosition(startHex.bits, historyTopology, 1.35);
                 const vEnd = get64NodePosition(endHex.bits, historyTopology, 1.35);
 
-                const startSprite = createHexagramNodeSprite(startHex, '#38bdf8', 'rgba(7, 24, 48, 0.90)', 0, 0.78);
-                startSprite.position.copy(vStart).add(new THREE.Vector3(0, 0.38, 0));
+                const startSprite = createHexagramNodeSprite(
+                    startHex,
+                    '#38bdf8',
+                    'rgba(7, 24, 48, 0.88)',
+                    0,
+                    0.74,
+                    isRU ? 'СТАРТ МАРШРУТА' : 'ROUTE ORIGIN'
+                );
+                startSprite.position.copy(vStart).add(new THREE.Vector3(0, 0.34, 0));
                 hist3DGroup.add(startSprite);
+                clickables.push(startSprite);
 
-                const endSprite = createHexagramNodeSprite(endHex, '#e879f9', 'rgba(42, 12, 58, 0.92)', 0, 0.84);
-                endSprite.position.copy(vEnd).add(new THREE.Vector3(0, 0.42, 0));
+                const endSprite = createHexagramNodeSprite(
+                    endHex,
+                    '#e879f9',
+                    'rgba(42, 12, 58, 0.90)',
+                    0,
+                    0.80,
+                    isRU ? 'АКТИВНЫЙ УЗЕЛ ПУТИ' : 'ACTIVE PATH NODE'
+                );
+                endSprite.position.copy(vEnd).add(new THREE.Vector3(0, 0.38, 0));
                 hist3DGroup.add(endSprite);
+                clickables.push(endSprite);
 
-                const glowTex = createSoftGlowSpriteTexture();
                 const traveler = new THREE.Sprite(new THREE.SpriteMaterial({
                     map: glowTex,
                     color: 0xffffff,
@@ -3335,12 +4489,12 @@
                     blending: THREE.AdditiveBlending,
                     depthWrite: false
                 }));
-                traveler.scale.set(0.32, 0.32, 1);
+                traveler.scale.set(0.26, 0.26, 1);
                 traveler.position.copy(vStart);
                 hist3DGroup.add(traveler);
-                hist3DGroup.userData = { curves, traveler };
+                hist3DGroup.userData = { curves, traveler, starNodes, clickables };
             } else {
-                hist3DGroup.userData = { curves: [], traveler: null };
+                hist3DGroup.userData = { curves: [], traveler: null, starNodes, clickables };
             }
 
             if (hist3DOrbit) {
@@ -3356,7 +4510,7 @@
             }
         }
 
-        // 17. Bootstrap on Load
+        // 16. Bootstrap on Load
         window.addEventListener('DOMContentLoaded', () => {
             if (tg?.initDataUnsafe?.user) {
                 const u = tg.initDataUnsafe.user;
@@ -3369,6 +4523,7 @@
             applyLocalization();
             setupMultimodalReactor();
             initThreeBackground();
+            handleIncomingStartParam();
             syncTelegramBackButton();
         });
     </script>
