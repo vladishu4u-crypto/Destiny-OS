@@ -124,6 +124,20 @@
             animation: reactorBreath 4s ease-in-out infinite;
         }
 
+        @keyframes unpackPulse {
+            0%, 100% {
+                transform: scale(0.96);
+                box-shadow: 0 0 28px rgba(56, 189, 248, 0.28), 0 0 64px rgba(192, 132, 252, 0.18);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 52px rgba(56, 189, 248, 0.52), 0 0 96px rgba(232, 121, 249, 0.32);
+            }
+        }
+        .unpack-core-glow {
+            animation: unpackPulse 2.4s ease-in-out infinite;
+        }
+
         .screen-view {
             transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
                         transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -154,9 +168,9 @@
             position: fixed;
             inset: 0;
             z-index: 60;
-            background: radial-gradient(circle at center, rgba(16, 22, 52, 0.34) 0%, rgba(18, 22, 56, 0.72) 55%, rgba(6, 9, 23, 0.90) 100%);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            background: radial-gradient(circle at center, rgba(15, 23, 56, 0.38) 0%, rgba(18, 22, 58, 0.78) 56%, rgba(6, 9, 23, 0.94) 100%);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.65s ease;
@@ -189,12 +203,28 @@
     <!-- 3D Sacred Geometry Background -->
     <div id="canvas-container"></div>
 
-    <!-- Wave Collapse Luminous Overlay -->
-    <div id="quantum-flash-overlay" class="hidden flex flex-col items-center justify-end pb-16 sm:pb-24 px-6 text-center">
-        <div class="w-full max-w-md px-5 py-3.5 rounded-2xl bg-slate-950/60 border border-indigo-400/25 backdrop-blur-md shadow-xl">
-            <p id="flash-status-text" class="font-orbitron text-xs sm:text-sm tracking-[0.22em] text-sky-200 uppercase drop-shadow-[0_0_14px_rgba(56,189,248,0.65)] transition-all duration-500 ease-out">
-                Считываем живой импульс...
-            </p>
+    <!-- Wave Collapse Luminous Unpacking Overlay -->
+    <div id="quantum-flash-overlay" class="hidden flex flex-col items-center justify-center px-6 text-center">
+        <div class="flex flex-col items-center space-y-5 max-w-md w-full">
+            <div class="relative flex items-center justify-center w-28 h-28">
+                <div class="absolute inset-0 rounded-full border border-sky-400/35 animate-ping" style="animation-duration: 3s;"></div>
+                <div class="absolute inset-2 rounded-full border border-dashed border-fuchsia-400/40 animate-spin" style="animation-duration: 9s;"></div>
+                <div class="unpack-core-glow w-16 h-16 rounded-full bg-gradient-to-br from-sky-400/40 via-indigo-500/40 to-fuchsia-500/40 border border-sky-300/70 flex items-center justify-center">
+                    <span id="flash-stage-code" class="font-orbitron text-[10px] font-bold text-white tracking-wider">01/04</span>
+                </div>
+            </div>
+
+            <div class="w-full px-5 py-4 rounded-2xl bg-slate-950/75 border border-indigo-400/30 backdrop-blur-md shadow-2xl space-y-2.5">
+                <p id="flash-status-text" class="font-orbitron text-xs sm:text-sm tracking-[0.16em] text-sky-200 uppercase drop-shadow-[0_0_14px_rgba(56,189,248,0.65)] transition-all duration-500 ease-out">
+                    Считываем живой импульс...
+                </p>
+                <p id="flash-substatus-text" class="text-xs text-indigo-200/75 leading-relaxed min-h-[2.2rem] transition-opacity duration-500">
+                    Собираем микродвижения и ритм касаний в единый слепок
+                </p>
+                <div class="w-full h-1.5 rounded-full bg-indigo-950 overflow-hidden">
+                    <div id="flash-unpack-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 transition-all duration-700 ease-out"></div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -384,7 +414,7 @@
             <div class="space-y-1">
                 <h2 id="s3-title" class="font-orbitron text-xl font-bold text-white">3. Схлопни неопределённость</h2>
                 <p id="s3-sub" class="text-xs text-indigo-200/80 max-w-md mx-auto">
-                    <b>Встряхни телефон</b> или <b>удерживай / води пальцем по ядру</b>. Твой живой импульс превращается в криптографический сдвиг.
+                    <b>Встряхни телефон</b> или <b>удерживай / води пальцем по ядру</b>. Плавный набор даёт больше живых движений для точного сдвига.
                 </p>
             </div>
 
@@ -439,19 +469,25 @@
                     <span id="s4-iching-label" class="text-[11px] font-orbitron text-indigo-300 uppercase tracking-wider">ПЕРЕКЛЮЧЕНИЕ И-ЦЗИН</span>
                     <button type="button" onclick="openMatrixModal()" class="text-[10px] font-orbitron text-sky-400 hover:underline cursor-pointer">
                         64-МАТРИЦА ↗
-                <!-- Interactive 3D Cube / Hypericosahedron / Sphere Vector Trajectory -->
+                    </button>
+                </div>
+
+                <!-- Interactive 3D Icosahedron / Cube 6D / Sphere Vector Trajectory -->
                 <div class="rounded-2xl bg-cyber-bg/90 border border-indigo-400/25 overflow-hidden relative">
                     <div class="px-3 py-2 border-b border-indigo-400/15 flex flex-wrap items-center justify-between gap-1.5">
-                        <span id="shift-3d-title" class="text-[10px] font-orbitron text-sky-300 uppercase tracking-wider">3D-ТРАЕКТОРИЯ</span>
+                        <span id="shift-3d-title" class="text-[10px] font-orbitron text-sky-300 uppercase tracking-wider">3D-ТРАЕКТОРИЯ СДВИГА</span>
                         <div class="flex items-center space-x-1">
-                            <button type="button" id="shift-3d-mode-cube" onclick="setShift3DTopology('cube')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-sky-400/25 text-sky-200 border border-sky-400/50 cursor-pointer">
-                                КУБ 6D
+                            <button type="button" id="shift-3d-mode-icosa" onclick="setShift3DTopology('icosa')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-sky-400/25 text-sky-200 border border-sky-400/50 cursor-pointer">
+                                ИКОСАЭДР
                             </button>
-                            <button type="button" id="shift-3d-mode-icosa" onclick="setShift3DTopology('icosa')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">
-                                ГИПЕРИКОСАЭДР
+                            <button type="button" id="shift-3d-mode-cube" onclick="setShift3DTopology('cube')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">
+                                КУБ 6D
                             </button>
                             <button type="button" id="shift-3d-mode-sphere" onclick="setShift3DTopology('sphere')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">
                                 СФЕРА
+                            </button>
+                            <button type="button" onclick="resetShift3DZoom()" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-sky-300 border border-indigo-400/25 hover:border-sky-400 cursor-pointer" title="Сбросить масштаб">
+                                1:1
                             </button>
                             <button type="button" onclick="replayShiftVector3D()" class="px-2 py-0.5 rounded text-[9px] font-orbitron font-bold bg-violet-500/20 text-violet-200 border border-violet-400/40 hover:bg-violet-500/35 cursor-pointer" title="Повторить импульс">
                                 ↻
@@ -459,10 +495,10 @@
                         </div>
                     </div>
 
-                    <div id="shift-vector-3d-viewport" class="orbit-viewport w-full h-56 relative cursor-grab active:cursor-grabbing">
+                    <div id="shift-vector-3d-viewport" class="orbit-viewport w-full h-60 relative cursor-grab active:cursor-grabbing">
                         <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none text-[9px] font-orbitron">
                             <span id="shift-vector-axes-badge" class="px-2 py-0.5 rounded bg-slate-950/85 text-indigo-200 border border-indigo-400/25">ИНВЕРСИЯ ЧЕРТ: —</span>
-                            <span id="shift-vector-drag-hint" class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">покрути пальцем</span>
+                            <span id="shift-vector-drag-hint" class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">щипок / вращение</span>
                         </div>
                     </div>
                 </div>
@@ -633,7 +669,7 @@
 
     <!-- Footer -->
     <footer class="relative z-20 w-full max-w-xl mx-auto px-4 py-3 text-center text-[11px] text-indigo-300/60">
-        <span id="footer-text">Destiny OS v1.7.0 • Инструмент самонаблюдения и ясности внимания</span>
+        <span id="footer-text">Destiny OS v1.8.0 • Инструмент самонаблюдения и ясности внимания</span>
     </footer>
 
     <!-- ==================== FULLSCREEN 3D SHIFT REVEAL OVERLAY ==================== -->
@@ -644,14 +680,17 @@
                 <h3 id="reveal-3d-heading" class="font-orbitron text-base sm:text-lg font-bold text-white mt-0.5">#24 ➔ #51</h3>
             </div>
             <div class="flex items-center space-x-1">
-                <button type="button" id="reveal-mode-cube" onclick="setReveal3DTopology('cube')" class="px-2 py-1 rounded-lg text-[9px] font-orbitron font-bold bg-sky-400/25 text-sky-200 border border-sky-400/50 cursor-pointer">
-                    КУБ 6D
+                <button type="button" id="reveal-mode-icosa" onclick="setReveal3DTopology('icosa')" class="px-2 py-1 rounded-lg text-[9px] font-orbitron font-bold bg-sky-400/25 text-sky-200 border border-sky-400/50 cursor-pointer">
+                    ИКОСАЭДР
                 </button>
-                <button type="button" id="reveal-mode-icosa" onclick="setReveal3DTopology('icosa')" class="px-2 py-1 rounded-lg text-[9px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">
-                    ГИПЕРИКОСАЭДР
+                <button type="button" id="reveal-mode-cube" onclick="setReveal3DTopology('cube')" class="px-2 py-1 rounded-lg text-[9px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">
+                    КУБ 6D
                 </button>
                 <button type="button" id="reveal-mode-sphere" onclick="setReveal3DTopology('sphere')" class="px-2 py-1 rounded-lg text-[9px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">
                     СФЕРА
+                </button>
+                <button type="button" onclick="resetReveal3DZoom()" class="px-2 py-1 rounded-lg text-[9px] font-orbitron font-bold bg-indigo-950/80 text-sky-300 border border-indigo-400/25 hover:border-sky-400 cursor-pointer" title="Сбросить масштаб">
+                    1:1
                 </button>
             </div>
         </div>
@@ -673,7 +712,7 @@
             <button type="button" id="reveal-continue-btn" onclick="dismissShiftRevealOverlay()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-indigo-400 to-violet-500 text-slate-950 font-orbitron font-bold text-xs sm:text-sm tracking-wider shadow-lg shadow-indigo-500/30 hover:brightness-110 transition cursor-pointer">
                 ОТКРЫТЬ КАРТОЧКИ ГЕКСАГРАММ ➔
             </button>
-            <p id="reveal-auto-hint" class="text-[11px] text-gray-400 text-center">Покрути 3D-пространство пальцем или нажми кнопку выше</p>
+            <p id="reveal-auto-hint" class="text-[11px] text-gray-400 text-center">Щипок двумя пальцами — масштаб, одно касание — вращение</p>
         </div>
     </div>
 
@@ -833,16 +872,17 @@
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                         <span id="hist-map-caption" class="text-[9px] font-orbitron uppercase tracking-wider text-sky-300">СЕТЬ ПЕРЕХОДОВ В ПОЛЕ 64</span>
                         <div class="flex items-center space-x-1">
-                            <button type="button" id="hist-topo-cube" onclick="setHistoryTopology('cube')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-sky-400/25 text-sky-200 border border-sky-400/50 cursor-pointer">КУБ 6D</button>
-                            <button type="button" id="hist-topo-icosa" onclick="setHistoryTopology('icosa')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">ГИПЕРИКОСАЭДР</button>
+                            <button type="button" id="hist-topo-icosa" onclick="setHistoryTopology('icosa')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-sky-400/25 text-sky-200 border border-sky-400/50 cursor-pointer">ИКОСАЭДР</button>
+                            <button type="button" id="hist-topo-cube" onclick="setHistoryTopology('cube')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">КУБ 6D</button>
                             <button type="button" id="hist-topo-sphere" onclick="setHistoryTopology('sphere')" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer">СФЕРА</button>
+                            <button type="button" onclick="resetHistory3DZoom()" class="px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-sky-300 border border-indigo-400/25 hover:border-sky-400 cursor-pointer" title="Сбросить масштаб">1:1</button>
                         </div>
                     </div>
 
-                    <div id="history-vector-3d-host" class="orbit-viewport w-full h-56 rounded-2xl border border-indigo-400/25 bg-slate-950/90 relative overflow-hidden cursor-grab active:cursor-grabbing">
+                    <div id="history-vector-3d-host" class="orbit-viewport w-full h-60 rounded-2xl border border-indigo-400/25 bg-slate-950/90 relative overflow-hidden cursor-grab active:cursor-grabbing">
                         <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between pointer-events-none text-[9px] font-orbitron">
                             <span id="hist-active-step-pill" class="px-2 py-0.5 rounded bg-slate-950/85 text-sky-300 border border-sky-400/30">ПОТОК ВСЕХ ШАГОВ</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">покрути пальцем</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-950/80 text-gray-400">щипок / вращение</span>
                         </div>
                     </div>
 
@@ -977,6 +1017,7 @@
         let lastSessionResult = null;
         let chronicleHistory = [];
         let shareMode = 'moment';
+        let unpackTimers = [];
 
         // 3. Complete 64 King Wen Hexagrams (1-to-1 Bijection with 0..63 6D Hypercube Vertices)
         const HEXAGRAMS = [
@@ -1094,7 +1135,7 @@
                 s2Back: '← НАЗАД',
                 s2Next: 'К ИМПУЛЬСУ ➔',
                 s3Title: '3. Схлопни неопределённость',
-                s3Sub: '<b>Встряхни телефон</b> или <b>удерживай / води пальцем по ядру</b>. Твой живой импульс превращается в криптографический сдвиг.',
+                s3Sub: '<b>Встряхни телефон</b> или <b>удерживай / води пальцем по ядру</b>. Плавный набор даёт больше живых движений для точного сдвига.',
                 reactorHint: 'ТРЯСИ ИЛИ ЖМИ',
                 reactorWaiting: 'ОЖИДАНИЕ ИМПУЛЬСА',
                 s3BitsLabel: 'ПОТОК ЭНТРОПИИ',
@@ -1102,7 +1143,7 @@
                 s3Skip: '⚡ МГНОВЕННЫЙ СРЕЗ',
                 s4IchingLabel: 'ПЕРЕКЛЮЧЕНИЕ И-ЦЗИН',
                 shift3DTitle: '3D-ТРАЕКТОРИЯ СДВИГА',
-                dragHint: 'покрути пальцем',
+                dragHint: 'щипок / вращение',
                 fromTag: 'БЫЛО',
                 toTag: 'СДВИГ',
                 s4AttTitle: 'МАЯК ВНИМАНИЯ: КУДА СМОТРЕТЬ',
@@ -1122,7 +1163,7 @@
                 s5ShareStory: 'ПОДЕЛИТЬСЯ ИСТОРИЕЙ ПУТИ (ХРОНИКА)',
                 s5Restart: '↻ НОВЫЙ ЧЕК-ИН',
                 s5SupportBtn: '✦ ПОДДЕРЖАТЬ ПРОЕКТ',
-                footer: 'Destiny OS v1.7.0 • Инструмент самонаблюдения и ясности внимания',
+                footer: 'Destiny OS v1.8.0 • Инструмент самонаблюдения и ясности внимания',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Туман / Расфокус', sub: 'Много шума, сложно ухватить главное' },
                     { id: 'tension', icon: '⚡', name: 'Напряжение / Давление', sub: 'Высокий заряд, есть риск резкого шага' },
@@ -1171,7 +1212,7 @@
                 s2Back: '← BACK',
                 s2Next: 'TO IMPULSE ➔',
                 s3Title: '3. Collapse uncertainty',
-                s3Sub: '<b>Shake your phone</b> or <b>hold / trace the core</b>. Your living kinetic impulse becomes a cryptographic shift.',
+                s3Sub: '<b>Shake your phone</b> or <b>hold / trace the core</b>. Slower gathering captures richer living motion.',
                 reactorHint: 'SHAKE OR HOLD',
                 reactorWaiting: 'AWAITING IMPULSE',
                 s3BitsLabel: 'ENTROPY STREAM',
@@ -1179,7 +1220,7 @@
                 s3Skip: '⚡ INSTANT COLLAPSE',
                 s4IchingLabel: 'I-CHING STATE SHIFT',
                 shift3DTitle: '3D SHIFT TRAJECTORY',
-                dragHint: 'drag to orbit',
+                dragHint: 'pinch / orbit',
                 fromTag: 'WAS',
                 toTag: 'SHIFT',
                 s4AttTitle: 'ATTENTION BEACON: WHERE TO LOOK',
@@ -1199,7 +1240,7 @@
                 s5ShareStory: 'SHARE JOURNEY STORY (CHRONICLE)',
                 s5Restart: '↻ NEW CHECK-IN',
                 s5SupportBtn: '✦ SUPPORT PROJECT',
-                footer: 'Destiny OS v1.7.0 • Self-observation & attention clarity instrument',
+                footer: 'Destiny OS v1.8.0 • Self-observation & attention clarity instrument',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Fog / Unfocused', sub: 'Too much noise, hard to grip the core' },
                     { id: 'tension', icon: '⚡', name: 'Tension / Charge', sub: 'High pressure, risk of impulsive move' },
@@ -1350,6 +1391,7 @@
         }
 
         function resetFlow() {
+            clearUnpackTimers();
             isCollapsing = false;
             entropyPool = [];
             entropyProgress = 0;
@@ -1525,20 +1567,28 @@
             renderVectorGrid();
         }
 
-        // 9. Multimodal Quantum Entropy Collector (Screen 3)
+        // 9. Multimodal Quantum Entropy Collector (Screen 3) — Slower, Richer Sampling + ~6s Unpacking
         let holdInterval = null;
         let isHoldingReactor = false;
         let lastShakeTime = 0;
 
+        function clearUnpackTimers() {
+            unpackTimers.forEach(id => clearTimeout(id));
+            unpackTimers = [];
+        }
+
         function resetEntropyCore() {
+            clearUnpackTimers();
             isCollapsing = false;
+            isHoldingReactor = false;
+            clearInterval(holdInterval);
             entropyPool = [];
             entropyProgress = 0;
             entropySourceLabel = currentLang === 'RU' ? 'ОЖИДАНИЕ ИМПУЛЬСА' : 'AWAITING IMPULSE';
             updateEntropyUI();
         }
 
-        function injectEntropySample(val, sourceTag) {
+        function injectEntropySample(val, sourceTag, stepGain = 1.65) {
             if (currentScreen !== 3 || isCollapsing) return;
             const jitter = performance.now();
             const cryptoByte = new Uint32Array(1);
@@ -1549,7 +1599,8 @@
             entropyPool.push(mixed);
             entropySourceLabel = sourceTag;
 
-            entropyProgress = Math.min(100, entropyProgress + 3.8);
+            // Slower, more tactile accumulation (~3.5-5s of active touch/gesture so rich motion is gathered)
+            entropyProgress = Math.min(100, entropyProgress + stepGain);
             updateEntropyUI();
 
             if (entropyProgress >= 100) {
@@ -1563,7 +1614,7 @@
             const bitsEl = document.getElementById('s3-bits-value');
             if (pctEl) pctEl.innerText = `${Math.round(entropyProgress)}%`;
             if (badgeEl) badgeEl.innerText = entropySourceLabel;
-            const bitCount = Math.min(256, entropyPool.length * 8);
+            const bitCount = Math.min(512, entropyPool.length * 8);
             if (bitsEl) {
                 bitsEl.innerText = currentLang === 'RU'
                     ? `${bitCount} бит • ${entropyPool.length} семплов`
@@ -1599,19 +1650,19 @@
                 isHoldingReactor = true;
                 reactor.style.transform = 'scale(0.95)';
                 hapticImpact('light');
-                injectEntropySample(e.clientX || 17, currentLang === 'RU' ? 'КАСАНИЕ + ТАЙМИНГ' : 'TOUCH + TIMING');
+                injectEntropySample(e.clientX || 17, currentLang === 'RU' ? 'КАСАНИЕ + ТАЙМИНГ' : 'TOUCH + TIMING', 1.8);
                 clearInterval(holdInterval);
                 holdInterval = setInterval(() => {
                     if (isHoldingReactor && currentScreen === 3 && !isCollapsing) {
-                        injectEntropySample(performance.now() % 1000, currentLang === 'RU' ? 'УДЕРЖАНИЕ ПОТОКА' : 'STREAM HOLD');
+                        injectEntropySample(performance.now() % 1000, currentLang === 'RU' ? 'УДЕРЖАНИЕ ПОТОКА' : 'STREAM HOLD', 1.35);
                     }
-                }, 75);
+                }, 110);
             };
 
             const movePointer = (e) => {
                 if (!isHoldingReactor || currentScreen !== 3 || isCollapsing) return;
                 const coord = (e.clientX || 0) * 31 + (e.clientY || 0) * 17;
-                injectEntropySample(coord, currentLang === 'RU' ? 'КИНЕТИКА ЖЕСТА' : 'GESTURE KINETICS');
+                injectEntropySample(coord, currentLang === 'RU' ? 'КИНЕТИКА ЖЕСТА' : 'GESTURE KINETICS', 1.15);
             };
 
             const endHold = () => {
@@ -1632,10 +1683,10 @@
                 const mag = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
                 if (mag > 19) {
                     const now = Date.now();
-                    if (now - lastShakeTime > 90) {
+                    if (now - lastShakeTime > 110) {
                         lastShakeTime = now;
                         hapticImpact('medium');
-                        injectEntropySample(mag * 137, currentLang === 'RU' ? 'АКСЕЛЕРОМЕТР (ВСТРЯСКА)' : 'SHAKE KINETICS');
+                        injectEntropySample(mag * 137, currentLang === 'RU' ? 'АКСЕЛЕРОМЕТР (ВСТРЯСКА)' : 'SHAKE KINETICS', 2.4);
                     }
                 }
             });
@@ -1643,10 +1694,28 @@
 
         function instantCollapse() {
             if (isCollapsing) return;
-            for (let i = 0; i < 12; i++) {
-                injectEntropySample(performance.now() + i * 73, currentLang === 'RU' ? 'КРИПТО-СРЕЗ' : 'CRYPTO COLLAPSE');
+            for (let i = 0; i < 16; i++) {
+                injectEntropySample(performance.now() + i * 73, currentLang === 'RU' ? 'КРИПТО-СРЕЗ' : 'CRYPTO COLLAPSE', 6.5);
+                if (isCollapsing) return;
             }
-            if (!isCollapsing) triggerWaveCollapse();
+            if (!isCollapsing) {
+                entropyProgress = 100;
+                updateEntropyUI();
+                triggerWaveCollapse();
+            }
+        }
+
+        function setUnpackStage(stageNum, totalStages, titleRU, titleEN, subRU, subEN, barPct) {
+            const isRU = currentLang === 'RU';
+            const codeEl = document.getElementById('flash-stage-code');
+            const statusText = document.getElementById('flash-status-text');
+            const subText = document.getElementById('flash-substatus-text');
+            const barEl = document.getElementById('flash-unpack-bar');
+
+            if (codeEl) codeEl.innerText = `0${stageNum}/0${totalStages}`;
+            if (statusText) statusText.innerText = isRU ? titleRU : titleEN;
+            if (subText) subText.innerText = isRU ? subRU : subEN;
+            if (barEl) barEl.style.width = `${barPct}%`;
         }
 
         function triggerWaveCollapse() {
@@ -1654,31 +1723,65 @@
             isCollapsing = true;
             isHoldingReactor = false;
             clearInterval(holdInterval);
+            clearUnpackTimers();
 
             hapticImpact('success');
             playHarmonicChime(528, 0.7);
 
             const overlay = document.getElementById('quantum-flash-overlay');
-            const statusText = document.getElementById('flash-status-text');
             if (overlay) {
                 overlay.classList.remove('hidden');
+                overlay.classList.add('flex');
                 requestAnimationFrame(() => { overlay.style.opacity = '1'; });
             }
-            if (statusText) {
-                statusText.innerText = currentLang === 'RU'
-                    ? 'Считываем живой импульс...'
-                    : 'Reading living impulse...';
-            }
 
-            setTimeout(() => {
-                if (statusText) {
-                    statusText.innerText = currentLang === 'RU'
-                        ? 'Прокладываем вектор в 64-матрице...'
-                        : 'Plotting vector in 64-matrix...';
-                }
-            }, 650);
+            // ~6.2 seconds multi-stage entropy unpacking sequence with glowing status updates
+            setUnpackStage(
+                1, 4,
+                'Фиксируем живой импульс...',
+                'Anchoring living impulse...',
+                'Сводим микродвижения, тайминг и вибрацию в единый вектор',
+                'Binding micro-motion, timing, and vibration into one vector',
+                22
+            );
 
-            setTimeout(() => {
+            const t1 = setTimeout(() => {
+                playHarmonicChime(432, 0.45);
+                setUnpackStage(
+                    2, 4,
+                    'Распаковываем спектр энтропии...',
+                    'Unpacking entropy spectrum...',
+                    'Считываем амплитуду жестов и формируем 6-битный код поля',
+                    'Reading gesture amplitude and resolving the 6-bit field code',
+                    52
+                );
+            }, 1550);
+
+            const t2 = setTimeout(() => {
+                playHarmonicChime(587, 0.5);
+                setUnpackStage(
+                    3, 4,
+                    'Сверяем узел в 64-матрице...',
+                    'Aligning node in 64-matrix...',
+                    'Определяем исходную гексаграмму и инверсию меняющихся черт',
+                    'Resolving origin hexagram and mutating line inversion',
+                    80
+                );
+            }, 3250);
+
+            const t3 = setTimeout(() => {
+                playHarmonicChime(660, 0.65);
+                setUnpackStage(
+                    4, 4,
+                    'Прокладываем траекторию сдвига...',
+                    'Tracing shift trajectory...',
+                    'Собираем маяк внимания и фазу на 12-шаговом циферблате',
+                    'Assembling attention beacon and 12-phase dial position',
+                    100
+                );
+            }, 4850);
+
+            const t4 = setTimeout(() => {
                 const result = computeCollapseResult();
                 lastSessionResult = result;
                 saveSessionToChronicle(result);
@@ -1686,12 +1789,18 @@
 
                 if (overlay) {
                     overlay.style.opacity = '0';
-                    setTimeout(() => overlay.classList.add('hidden'), 500);
+                    const hideTimer = setTimeout(() => {
+                        overlay.classList.add('hidden');
+                        overlay.classList.remove('flex');
+                    }, 550);
+                    unpackTimers.push(hideTimer);
                 }
 
                 goToScreen(4);
                 openShiftRevealOverlay(result);
-            }, 1350);
+            }, 6250);
+
+            unpackTimers.push(t1, t2, t3, t4);
         }
 
         // 10. Mathematical Collapse Engine (6D Hypercube XOR + 12-Phase Hero Dial)
@@ -2193,15 +2302,13 @@
             updateHistoryBadges();
             renderHistoryTrackerView();
         }
-        // 16. Three.js 3D Visualizations (6D Hypercube, Hypericosahedron, 64-Sphere & Field Tracker)
+
+        // 16. Three.js 3D Visualizations (Icosahedron Default, 6D Hypercube, 64-Sphere, Pinch/Wheel Zoom & Field Tracker)
         function easeInOutCubic(t) {
             return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         }
 
         function getAnimatedTravelProgress(rawCycle) {
-            // 0.00..0.12: gentle glow pulse at origin hexagram
-            // 0.12..0.86: slow, meditative cubic flight along the Bezier trajectory
-            // 0.86..1.00: arrival resonance pulse at destination hexagram
             if (rawCycle < 0.12) return 0;
             if (rawCycle > 0.86) return 1;
             const norm = (rawCycle - 0.12) / (0.86 - 0.12);
@@ -2233,7 +2340,6 @@
             c.height = 148;
             const ctx = c.getContext('2d');
 
-            // Glass card pill
             ctx.fillStyle = bgRgba;
             ctx.beginPath();
             ctx.roundRect(14, 10, 192, 128, 22);
@@ -2243,7 +2349,6 @@
             ctx.lineWidth = 4;
             ctx.stroke();
 
-            // Draw actual 6-line hexagram glyph (bottom to top)
             const barW = 92;
             const barH = 9;
             const startX = 30;
@@ -2272,7 +2377,6 @@
                 }
             }
 
-            // Hexagram number & short code on the right of the glyph
             ctx.fillStyle = '#ffffff';
             ctx.font = 'bold 26px Orbitron, sans-serif';
             ctx.textAlign = 'center';
@@ -2295,10 +2399,6 @@
             return sprite;
         }
 
-        // Precompute 64 vertices for 3 topologies:
-        // 1) 'cube': 6D Hypercube (Hexeract) orthographically projected to 3D
-        // 2) 'icosa': Hypericosahedron / 600-cell sacred golden-ratio 64-vertex polytope projection
-        // 3) 'sphere': Fibonacci 64-Sphere
         const HYPERICOSA_POINTS = (() => {
             const phi = (1 + Math.sqrt(5)) / 2;
             const pts = [];
@@ -2308,7 +2408,6 @@
                 pts.push(v);
             };
 
-            // Shell 1: Outer Icosahedron (12 vertices) at R = 1.00
             const ico = [
                 [0, 1, phi], [0, -1, phi], [0, 1, -phi], [0, -1, -phi],
                 [1, phi, 0], [-1, phi, 0], [1, -phi, 0], [-1, -phi, 0],
@@ -2316,7 +2415,6 @@
             ];
             ico.forEach(([x, y, z]) => addNorm(x, y, z, 1.0));
 
-            // Shell 2: Dual Dodecahedron (20 vertices) at R = 0.78
             const invPhi = 1 / phi;
             const dod = [];
             for (const sx of [-1, 1]) {
@@ -2333,7 +2431,6 @@
             }
             dod.forEach(([x, y, z]) => addNorm(x, y, z, 0.78));
 
-            // Shell 3: Icosidodecahedron mid-edge shell (30 vertices) at R = 0.56
             const idod = [
                 [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]
             ];
@@ -2351,15 +2448,13 @@
             }
             idod.forEach(([x, y, z]) => addNorm(x, y, z, 0.56));
 
-            // Shell 4: Twin Inner Polar Singularity Nodes (2 vertices) -> 12 + 20 + 30 + 2 = 64 exact vertices!
             pts.push(new THREE.Vector3(0, 0.26, 0));
             pts.push(new THREE.Vector3(0, -0.26, 0));
 
-            // Sort deterministically by spherical angle so adjacent bit-states distribute harmoniously
             return pts.slice(0, 64);
         })();
 
-        function get64NodePosition(bits, topology = 'cube', radius = 1.45) {
+        function get64NodePosition(bits, topology = 'icosa', radius = 1.45) {
             const idx = ((bits % 64) + 64) % 64;
             if (topology === 'sphere') {
                 const phi = Math.acos(1 - (2 * (idx + 0.5)) / 64);
@@ -2371,12 +2466,10 @@
                 );
             }
             if (topology === 'icosa') {
-                // Map 6-bit Gray-like index into the 64-vertex Hypericosahedron projection
                 const grayIdx = idx ^ (idx >> 1);
                 const p = HYPERICOSA_POINTS[grayIdx % 64];
                 return p.clone().multiplyScalar(radius * 1.05);
             }
-            // 'cube': 6D Hypercube (Hexeract) orthographic 3D projection
             const b0 = ((idx >> 0) & 1) ? 1 : -1;
             const b1 = ((idx >> 1) & 1) ? 1 : -1;
             const b2 = ((idx >> 2) & 1) ? 1 : -1;
@@ -2393,7 +2486,6 @@
         function buildLatticeWireframe(topology, radius = 1.35) {
             const positions = [];
             if (topology === 'cube') {
-                // All 192 edges of the 6D Hypercube (states differing by 1 bit)
                 for (let b = 0; b < 64; b++) {
                     const v1 = get64NodePosition(b, 'cube', radius);
                     for (let bit = 0; bit < 6; bit++) {
@@ -2405,7 +2497,6 @@
                     }
                 }
             } else if (topology === 'icosa') {
-                // Golden-ratio geodesic chords connecting nearest neighbors in the 64-vertex Hypericosahedron
                 const pts = [];
                 for (let b = 0; b < 64; b++) pts.push(get64NodePosition(b, 'icosa', radius));
                 for (let i = 0; i < 64; i++) {
@@ -2417,7 +2508,6 @@
                     }
                 }
             } else {
-                // Sphere geodesic wireframe
                 const sGeo = new THREE.SphereGeometry(radius, 14, 10);
                 return new THREE.Mesh(
                     sGeo,
@@ -2429,7 +2519,7 @@
             const mat = new THREE.LineBasicMaterial({
                 color: topology === 'icosa' ? 0xa78bfa : 0x38bdf8,
                 transparent: true,
-                opacity: topology === 'icosa' ? 0.14 : 0.11
+                opacity: topology === 'icosa' ? 0.16 : 0.11
             });
             return new THREE.LineSegments(geo, mat);
         }
@@ -2450,11 +2540,11 @@
             scene.add(group);
 
             const outerGeo = new THREE.IcosahedronGeometry(2.1, 1);
-            const outerMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.12 });
+            const outerMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.13 });
             group.add(new THREE.Mesh(outerGeo, outerMat));
 
-            const innerGeo = new THREE.OctahedronGeometry(1.15, 0);
-            const innerMat = new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true, transparent: true, opacity: 0.16 });
+            const innerGeo = new THREE.IcosahedronGeometry(1.15, 0);
+            const innerMat = new THREE.MeshBasicMaterial({ color: 0xc084fc, wireframe: true, transparent: true, opacity: 0.18 });
             group.add(new THREE.Mesh(innerGeo, innerMat));
 
             window.addEventListener('resize', () => {
@@ -2473,34 +2563,73 @@
             animate();
         }
 
-        // Persistent Orbit Controller (prevents resetting angle on tap/drag or topology switch)
-        function createOrbitController(domEl, getTargetGroup, baseAutoSpeedY = 0.0038) {
+        // Persistent Orbit + Pinch-to-Zoom / Wheel Zoom Controller
+        function createOrbitController(domEl, getTargetGroup, getCamera = null, baseAutoSpeedY = 0.0038, baseZ = 4.35) {
             const state = {
                 rotX: 0.24,
                 rotY: 0.42,
                 velX: 0,
                 velY: 0,
+                zoomScale: 1.0,
+                targetZoomScale: 1.0,
+                baseZ,
                 dragging: false,
                 activePointerId: null,
                 prevX: 0,
-                prevY: 0
+                prevY: 0,
+                activeTouches: new Map(),
+                pinchStartDist: 0,
+                pinchStartZoom: 1.0
+            };
+
+            const clampZoom = (z) => Math.max(0.55, Math.min(2.1, z));
+
+            const getTouchPinchDistance = () => {
+                const pts = Array.from(state.activeTouches.values());
+                if (pts.length < 2) return 0;
+                const dx = pts[0].x - pts[1].x;
+                const dy = pts[0].y - pts[1].y;
+                return Math.hypot(dx, dy);
             };
 
             domEl.addEventListener('pointerdown', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                state.dragging = true;
-                state.activePointerId = e.pointerId;
-                state.prevX = e.clientX;
-                state.prevY = e.clientY;
-                state.velX = 0;
-                state.velY = 0;
+                state.activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+                if (state.activeTouches.size >= 2) {
+                    state.dragging = false;
+                    state.pinchStartDist = getTouchPinchDistance();
+                    state.pinchStartZoom = state.targetZoomScale;
+                } else {
+                    state.dragging = true;
+                    state.activePointerId = e.pointerId;
+                    state.prevX = e.clientX;
+                    state.prevY = e.clientY;
+                    state.velX = 0;
+                    state.velY = 0;
+                }
+
                 if (typeof domEl.setPointerCapture === 'function') {
                     try { domEl.setPointerCapture(e.pointerId); } catch (err) {}
                 }
             }, { passive: false });
 
             domEl.addEventListener('pointermove', (e) => {
+                if (state.activeTouches.has(e.pointerId)) {
+                    state.activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                }
+
+                if (state.activeTouches.size >= 2) {
+                    e.preventDefault();
+                    const dist = getTouchPinchDistance();
+                    if (state.pinchStartDist > 8 && dist > 8) {
+                        const ratio = state.pinchStartDist / dist;
+                        state.targetZoomScale = clampZoom(state.pinchStartZoom * ratio);
+                    }
+                    return;
+                }
+
                 if (!state.dragging || e.pointerId !== state.activePointerId) return;
                 e.preventDefault();
                 const dx = e.clientX - state.prevX;
@@ -2523,9 +2652,14 @@
             }, { passive: false });
 
             const releasePointer = (e) => {
-                if (e.pointerId !== state.activePointerId) return;
-                state.dragging = false;
-                state.activePointerId = null;
+                state.activeTouches.delete(e.pointerId);
+                if (state.activeTouches.size < 2) {
+                    state.pinchStartDist = 0;
+                }
+                if (e.pointerId === state.activePointerId) {
+                    state.dragging = false;
+                    state.activePointerId = null;
+                }
                 if (typeof domEl.releasePointerCapture === 'function') {
                     try { domEl.releasePointerCapture(e.pointerId); } catch (err) {}
                 }
@@ -2533,11 +2667,20 @@
             domEl.addEventListener('pointerup', releasePointer);
             domEl.addEventListener('pointercancel', releasePointer);
 
+            domEl.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const delta = e.deltaY * 0.0012;
+                state.targetZoomScale = clampZoom(state.targetZoomScale + delta);
+            }, { passive: false });
+
+            state.resetZoom = () => {
+                state.targetZoomScale = 1.0;
+            };
+
             state.tick = () => {
                 const g = getTargetGroup();
                 if (!g) return;
                 if (!state.dragging) {
-                    // Apply smooth inertial damping + gentle continuous auto-rotation
                     state.rotY += baseAutoSpeedY + state.velY;
                     state.rotX = Math.max(-1.45, Math.min(1.45, state.rotX + state.velX));
                     state.velY *= 0.92;
@@ -2545,6 +2688,12 @@
                 }
                 g.rotation.y = state.rotY;
                 g.rotation.x = state.rotX;
+
+                state.zoomScale += (state.targetZoomScale - state.zoomScale) * 0.14;
+                const cam = getCamera ? getCamera() : null;
+                if (cam) {
+                    cam.position.z = state.baseZ * state.zoomScale;
+                }
             };
 
             return state;
@@ -2554,7 +2703,6 @@
             const grp = new THREE.Group();
             const glowTex = createSoftGlowSpriteTexture();
 
-            // 64 Lattice Vertices
             const ptsGeo = new THREE.BufferGeometry();
             const positions = new Float32Array(64 * 3);
             for (let b = 0; b < 64; b++) {
@@ -2567,7 +2715,6 @@
             const ptsMat = new THREE.PointsMaterial({ color: 0x818cf8, size: 0.075, transparent: true, opacity: 0.72 });
             grp.add(new THREE.Points(ptsGeo, ptsMat));
 
-            // Projected 6D Hypercube / Hypericosahedron / Sphere Wireframe
             grp.add(buildLatticeWireframe(topology, 1.35));
 
             const fromVec = get64NodePosition(fromHex.bits, topology, 1.35);
@@ -2579,7 +2726,7 @@
             const curve = new THREE.QuadraticBezierCurve3(fromVec, midBase, toVec);
             const curvePts = curve.getPoints(56);
             const curveGeo = new THREE.BufferGeometry().setFromPoints(curvePts);
-            const curveMat = new THREE.LineBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.9 });
+            const curveMat = new THREE.LineBasicMaterial({ color: 0xe879f9, transparent: true, opacity: 0.92 });
             grp.add(new THREE.Line(curveGeo, curveMat));
 
             const fromDot = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 16), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
@@ -2590,7 +2737,6 @@
             toDot.position.copy(toVec);
             grp.add(toDot);
 
-            // Multi-node luminous comet trail along the trajectory
             const trailSprites = [];
             for (let t = 0; t < 5; t++) {
                 const sp = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -2608,7 +2754,6 @@
                 trailSprites.push(sp);
             }
 
-            // Actual 6-line Hexagram Glyphs floating at Origin & Shift Nodes
             const fromTag = createHexagramNodeSprite(fromHex, '#38bdf8', 'rgba(7, 24, 48, 0.90)', xorMask, 0.95);
             fromTag.position.copy(fromVec).add(new THREE.Vector3(0, 0.44, 0));
             grp.add(fromTag);
@@ -2632,13 +2777,12 @@
         }
 
         let shiftStageRenderer = null, shiftStageScene = null, shiftStageCamera = null, shiftStageGroup = null, shiftStageOrbit = null;
-        let shift3DTopology = 'cube';
+        let shift3DTopology = 'icosa';
         let shiftAnimProgress = 0;
 
         function setShift3DTopology(mode) {
             shift3DTopology = mode;
-            const modes = ['cube', 'icosa', 'sphere'];
-            modes.forEach(m => {
+            ['icosa', 'cube', 'sphere'].forEach(m => {
                 const btn = document.getElementById(`shift-3d-mode-${m}`);
                 if (!btn) return;
                 btn.className = mode === m
@@ -2646,6 +2790,11 @@
                     : 'px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer';
             });
             if (lastSessionResult) initOrUpdateShiftVector3D(lastSessionResult, false);
+        }
+
+        function resetShift3DZoom() {
+            if (shiftStageOrbit?.resetZoom) shiftStageOrbit.resetZoom();
+            hapticImpact('selection');
         }
 
         function replayShiftVector3D() {
@@ -2660,8 +2809,8 @@
             if (!shiftStageRenderer) {
                 shiftStageScene = new THREE.Scene();
                 const w = host.clientWidth || 340;
-                const h = host.clientHeight || 224;
-                shiftStageCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 50);
+                const h = host.clientHeight || 240;
+                shiftStageCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 80);
                 shiftStageCamera.position.z = 4.35;
 
                 shiftStageRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -2669,13 +2818,12 @@
                 shiftStageRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 host.insertBefore(shiftStageRenderer.domElement, host.firstChild);
 
-                shiftStageOrbit = createOrbitController(host, () => shiftStageGroup, 0.0038);
+                shiftStageOrbit = createOrbitController(host, () => shiftStageGroup, () => shiftStageCamera, 0.0038, 4.35);
 
                 const loop = () => {
                     requestAnimationFrame(loop);
                     if (shiftStageGroup) {
                         if (shiftStageOrbit) shiftStageOrbit.tick();
-                        // Meditative slow pace (~4.4 sec per cycle)
                         shiftAnimProgress = (shiftAnimProgress + 0.0038) % 1;
                         updateTrajectoryComet(shiftStageGroup, shiftAnimProgress);
                     }
@@ -2703,12 +2851,12 @@
         }
 
         let reveal3DRenderer = null, reveal3DScene = null, reveal3DCamera = null, reveal3DGroup = null, reveal3DOrbit = null;
-        let reveal3DTopology = 'cube';
+        let reveal3DTopology = 'icosa';
         let reveal3DProgress = 0;
 
         function setReveal3DTopology(mode) {
             reveal3DTopology = mode;
-            ['cube', 'icosa', 'sphere'].forEach(m => {
+            ['icosa', 'cube', 'sphere'].forEach(m => {
                 const btn = document.getElementById(`reveal-mode-${m}`);
                 if (!btn) return;
                 btn.className = mode === m
@@ -2716,6 +2864,11 @@
                     : 'px-2 py-1 rounded-lg text-[9px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer';
             });
             if (lastSessionResult) renderReveal3DScene(lastSessionResult, false);
+        }
+
+        function resetReveal3DZoom() {
+            if (reveal3DOrbit?.resetZoom) reveal3DOrbit.resetZoom();
+            hapticImpact('selection');
         }
 
         function replayReveal3D() {
@@ -2761,7 +2914,7 @@
                 reveal3DScene = new THREE.Scene();
                 const w = host.clientWidth || 360;
                 const h = host.clientHeight || 340;
-                reveal3DCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 50);
+                reveal3DCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 80);
                 reveal3DCamera.position.z = 4.25;
 
                 reveal3DRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -2769,7 +2922,7 @@
                 reveal3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 host.insertBefore(reveal3DRenderer.domElement, host.firstChild);
 
-                reveal3DOrbit = createOrbitController(host, () => reveal3DGroup, 0.0042);
+                reveal3DOrbit = createOrbitController(host, () => reveal3DGroup, () => reveal3DCamera, 0.0042, 4.25);
 
                 const loop = () => {
                     requestAnimationFrame(loop);
@@ -2802,10 +2955,10 @@
         // ==================== HISTORICAL FIELD MAP & TIME-RANGE TRACKER ====================
         let hist3DRenderer = null, hist3DScene = null, hist3DCamera = null, hist3DGroup = null, hist3DOrbit = null;
         let historyTimeRange = 'all';
-        let historyTopology = 'cube';
+        let historyTopology = 'icosa';
         let historyDemoMode = false;
         let historyAutoPlay = true;
-        let historySelectedStepIdx = -1; // -1 = play full sequential chain
+        let historySelectedStepIdx = -1;
         let historyChainPhase = 0;
 
         function toggleHistoryVectorMap() {
@@ -2834,7 +2987,7 @@
         function setHistoryTopology(mode) {
             hapticImpact('selection');
             historyTopology = mode;
-            ['cube', 'icosa', 'sphere'].forEach(m => {
+            ['icosa', 'cube', 'sphere'].forEach(m => {
                 const btn = document.getElementById(`hist-topo-${m}`);
                 if (!btn) return;
                 btn.className = mode === m
@@ -2842,6 +2995,11 @@
                     : 'px-1.5 py-0.5 rounded text-[8px] font-orbitron font-bold bg-indigo-950/80 text-gray-400 border border-indigo-400/25 cursor-pointer';
             });
             renderHistoryVectorConstellation();
+        }
+
+        function resetHistory3DZoom() {
+            if (hist3DOrbit?.resetZoom) hist3DOrbit.resetZoom();
+            hapticImpact('selection');
         }
 
         function toggleDemoFieldPreview() {
@@ -2886,7 +3044,6 @@
 
             let sourceList = chronicleHistory;
             if (historyDemoMode) {
-                // Sample multi-day trajectory across the 64-field for exploration
                 const demoPairs = [
                     [24, 51, 2, 3, now - 5 * 86400000],
                     [51, 30, 4, 5, now - 3 * 86400000],
@@ -2907,7 +3064,6 @@
                 }).reverse();
             }
 
-            // Filter by range and sort chronologically (oldest -> newest) so the route flows forward in time
             return sourceList
                 .filter(item => (now - (item.timestamp || now)) <= maxAge)
                 .slice()
@@ -3029,7 +3185,6 @@
                 }).join('')}
             `;
 
-            // Draw mini hexagram glyphs on each step row
             steps.forEach((item, idx) => {
                 const mask = (item.fromBits ^ item.toBits) & 63;
                 drawHexagramCanvas(`hist-hex-from-${idx}`, item.fromBits ?? 0, '#38bdf8', mask);
@@ -3045,8 +3200,8 @@
             if (!hist3DRenderer) {
                 hist3DScene = new THREE.Scene();
                 const w = host.clientWidth || 340;
-                const h = host.clientHeight || 224;
-                hist3DCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 50);
+                const h = host.clientHeight || 240;
+                hist3DCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 80);
                 hist3DCamera.position.z = 4.35;
 
                 hist3DRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
@@ -3054,7 +3209,7 @@
                 hist3DRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
                 host.insertBefore(hist3DRenderer.domElement, host.firstChild);
 
-                hist3DOrbit = createOrbitController(host, () => hist3DGroup, 0.0032);
+                hist3DOrbit = createOrbitController(host, () => hist3DGroup, () => hist3DCamera, 0.0032, 4.35);
 
                 const loop = () => {
                     requestAnimationFrame(loop);
@@ -3063,12 +3218,10 @@
                         const { curves, traveler } = hist3DGroup.userData;
                         if (curves && curves.length > 0 && traveler) {
                             if (historySelectedStepIdx >= 0 && curves[historySelectedStepIdx]) {
-                                // Animate pulse specifically along the selected step
                                 historyChainPhase = (historyChainPhase + 0.0045) % 1;
                                 const eased = getAnimatedTravelProgress(historyChainPhase);
                                 traveler.position.copy(curves[historySelectedStepIdx].getPoint(eased));
                             } else if (historyAutoPlay) {
-                                // Sequential pulse flowing chronologically from Step 1 -> Step N
                                 const speed = Math.max(0.0022, 0.0055 / Math.sqrt(curves.length));
                                 historyChainPhase = (historyChainPhase + speed) % 1;
                                 const scaled = historyChainPhase * curves.length;
@@ -3086,7 +3239,6 @@
             if (hist3DGroup) hist3DScene.remove(hist3DGroup);
             hist3DGroup = new THREE.Group();
 
-            // 1. All 64 Field Lattice Vertices
             const ptsGeo = new THREE.BufferGeometry();
             const positions = new Float32Array(64 * 3);
             for (let b = 0; b < 64; b++) {
@@ -3101,10 +3253,8 @@
                 new THREE.PointsMaterial({ color: 0x6366f1, size: 0.068, transparent: true, opacity: 0.55 })
             ));
 
-            // 2. Selected Polytope Lattice (6D Cube / Hypericosahedron / 64-Sphere)
             hist3DGroup.add(buildLatticeWireframe(historyTopology, 1.35));
 
-            // 3. Chronological Network of Jumps across the Field
             const curves = [];
             steps.forEach((item, idx) => {
                 const v1 = get64NodePosition(item.fromBits ?? 0, historyTopology, 1.35);
@@ -3133,7 +3283,6 @@
                 });
                 hist3DGroup.add(new THREE.Line(curveGeo, curveMat));
 
-                // Subtle inter-session drift connector (from previous target to next origin)
                 if (idx > 0) {
                     const prevEnd = get64NodePosition(steps[idx - 1].toBits ?? 0, historyTopology, 1.35);
                     if (prevEnd.distanceTo(v1) > 0.05) {
@@ -3151,7 +3300,6 @@
                     }
                 }
 
-                // Node spheres
                 const dot = new THREE.Mesh(
                     new THREE.SphereGeometry(isSelected || isLatest ? 0.095 : 0.06, 12, 12),
                     new THREE.MeshBasicMaterial({ color: lineColor })
@@ -3160,7 +3308,6 @@
                 hist3DGroup.add(dot);
             });
 
-            // 4. Floating 3D Hexagram Sprites on Start & End (or Focused Step)
             if (steps.length > 0) {
                 const focusIdx = historySelectedStepIdx >= 0 ? historySelectedStepIdx : steps.length - 1;
                 const startItem = historySelectedStepIdx >= 0 ? steps[focusIdx] : steps[0];
