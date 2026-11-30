@@ -188,8 +188,8 @@
         <div class="relative w-32 h-32 mb-6 flex items-center justify-center">
             <div class="absolute inset-0 rounded-full border border-sky-400/35 animate-ping" style="animation-duration: 2.2s;"></div>
             <div class="absolute inset-3 rounded-full border border-purple-400/50 animate-spin" style="animation-duration: 6s;"></div>
-            <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-sky-400/40 via-indigo-400/40 to-fuchsia-400/50 blur-md animate-pulse"></div>
-            <span id="flash-stage-num" class="relative font-orbitron text-xs font-extrabold text-white tracking-widest">01/04</span>
+            <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-sky-400/40 via-indigo-400/40 to-fuchsia-400/50 blur-md animate-pulse"></div>
+            <span id="flash-stage-num" class="relative z-10 font-orbitron text-xs font-extrabold text-white tracking-widest">01/04</span>
         </div>
 
         <div class="w-full max-w-md px-5 py-4 rounded-2xl bg-slate-950/75 border border-indigo-400/30 backdrop-blur-md shadow-2xl space-y-2.5">
@@ -653,7 +653,7 @@
 
     <!-- Footer -->
     <footer class="relative z-20 w-full max-w-xl mx-auto px-4 py-3 text-center text-[11px] text-indigo-300/60">
-        <span id="footer-text">Destiny OS v2.0.1 • Инструмент самонаблюдения и ясности внимания</span>
+        <span id="footer-text">Destiny OS v2.0.2 • Инструмент самонаблюдения и ясности внимания</span>
     </footer>
 
     <!-- ==================== FULLSCREEN 3D SHIFT REVEAL OVERLAY ==================== -->
@@ -727,23 +727,23 @@
                     <canvas id="share-card-canvas" width="540" height="680" class="hidden"></canvas>
                     <img id="share-card-preview-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-w-[240px] h-auto rounded-xl shadow-2xl border border-sky-400/25">
                     <span id="share-img-hint" class="text-[10px] text-sky-300/85 text-center leading-tight">
-                        📱 Для Android: нажми «🌐 В браузер» или «📤 Файл» для отправки картинки
+                        📱 Для Android: нажми «💾 Сохранить» или «📤 Файл» для отправки PNG
                     </span>
                 </div>
 
-                <!-- 3-Button Export Row: Browser Save + System File + Copy Link -->
+                <!-- 3-Button Export Row: Save PNG + System File + Browser -->
                 <div class="grid grid-cols-3 gap-1.5">
-                    <button type="button" id="btn-save-card-local" onclick="openCardInSystemBrowser()" class="py-2.5 px-2 rounded-xl bg-sky-400/20 border border-sky-400/45 text-sky-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-sky-400/30 transition cursor-pointer">
-                        <span>🌐</span>
-                        <span>В БРАУЗЕР</span>
+                    <button type="button" id="btn-save-card-local" onclick="saveCardPngSmart()" class="py-2.5 px-2 rounded-xl bg-sky-400/20 border border-sky-400/45 text-sky-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-sky-400/30 transition cursor-pointer">
+                        <span>💾</span>
+                        <span>СОХРАНИТЬ</span>
                     </button>
                     <button type="button" onclick="shareVisualArtifact()" id="btn-share-image" class="py-2.5 px-2 rounded-xl bg-indigo-500/25 border border-indigo-400/45 text-indigo-100 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-indigo-500/35 transition cursor-pointer">
                         <span>📤</span>
                         <span>ФАЙЛ</span>
                     </button>
-                    <button type="button" id="btn-copy-deeplink" onclick="copyDeepLinkOnly()" class="py-2.5 px-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-purple-500/30 transition cursor-pointer">
-                        <span>🔗</span>
-                        <span>АДРЕС</span>
+                    <button type="button" id="btn-open-browser-card" onclick="openCardInSystemBrowser()" class="py-2.5 px-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-purple-500/30 transition cursor-pointer">
+                        <span>🌐</span>
+                        <span>БРАУЗЕР</span>
                     </button>
                 </div>
 
@@ -1183,7 +1183,7 @@
                 s5ShareStory: 'ПОДЕЛИТЬСЯ ИСТОРИЕЙ ПУТИ (ХРОНИКА)',
                 s5Restart: '↻ НОВЫЙ ЧЕК-ИН',
                 s5SupportBtn: '✦ ПОДДЕРЖАТЬ ПРОЕКТ',
-                footer: 'Destiny OS v2.0.1 • Инструмент самонаблюдения и ясности внимания',
+                footer: 'Destiny OS v2.0.2 • Инструмент самонаблюдения и ясности внимания',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Туман / Расфокус', sub: 'Много шума, сложно ухватить главное' },
                     { id: 'tension', icon: '⚡', name: 'Напряжение / Давление', sub: 'Высокий заряд, есть риск резкого шага' },
@@ -1260,7 +1260,7 @@
                 s5ShareStory: 'SHARE JOURNEY STORY (CHRONICLE)',
                 s5Restart: '↻ NEW CHECK-IN',
                 s5SupportBtn: '✦ SUPPORT PROJECT',
-                footer: 'Destiny OS v2.0.1 • Self-observation & attention clarity instrument',
+                footer: 'Destiny OS v2.0.2 • Self-observation & attention clarity instrument',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Fog / Unfocused', sub: 'Too much noise, hard to grip the core' },
                     { id: 'tension', icon: '⚡', name: 'Tension / Charge', sub: 'High pressure, risk of impulsive move' },
@@ -1639,7 +1639,7 @@
                 const mag = Math.sqrt(jx * jx + jy * jy + jz * jz);
                 if (mag > 4.2) {
                     const now = performance.now();
-                    if (now - lastShakeTime > 55) {
+                    if (now - lastShakeTime > 85) {
                         lastShakeTime = now;
                         kSphereOffset.vx += (jx * 0.018);
                         kSphereOffset.vy += (jy * 0.018);
@@ -1647,7 +1647,7 @@
                         kSphereVel.x += (jy * 0.008);
                         spawnKSphereRipple(new THREE.Vector3((Math.random() - 0.5) * 1.6, (Math.random() - 0.5) * 1.6, 1.0));
                         hapticImpact('medium');
-                        injectEntropySample(mag * 211 + jx * 37, currentLang === 'RU' ? 'ТРЯСКА ТЕЛЕФОНА' : 'PHONE SHAKE', 5.2, true);
+                        injectEntropySample(mag * 211 + jx * 37, currentLang === 'RU' ? 'ТРЯСКА ТЕЛЕФОНА' : 'PHONE SHAKE', 2.4, true);
                     }
                 }
             });
@@ -1660,7 +1660,7 @@
                     if (delta > 11) {
                         kSphereVel.y += (e.gamma - lastGamma) * 0.0025;
                         kSphereVel.x += (e.beta - lastBeta) * 0.0025;
-                        injectEntropySample(delta * 89, currentLang === 'RU' ? 'НАКЛОН В ПОЛЕ' : 'FIELD TILT', 3.4, false);
+                        injectEntropySample(delta * 89, currentLang === 'RU' ? 'НАКЛОН В ПОЛЕ' : 'FIELD TILT', 1.6, false);
                     }
                 }
                 lastBeta = e.beta;
@@ -1753,7 +1753,7 @@
                 kSphereOffset.vy += ny * 0.04;
                 spawnKSphereRipple(new THREE.Vector3(nx, ny, 1.0));
                 hapticImpact('light');
-                injectEntropySample(e.clientX * 19 + e.clientY * 31, currentLang === 'RU' ? 'КАСАНИЕ СФЕРЫ' : 'SPHERE TOUCH', 4.6, true);
+                injectEntropySample(e.clientX * 19 + e.clientY * 31, currentLang === 'RU' ? 'КАСАНИЕ СФЕРЫ' : 'SPHERE TOUCH', 2.2, true);
             });
 
             arena.addEventListener('pointermove', (e) => {
@@ -1770,7 +1770,7 @@
                     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                     const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
                     if (Math.random() < 0.35) spawnKSphereRipple(new THREE.Vector3(nx, ny, 1.0));
-                    injectEntropySample(dx * 47 + dy * 53, currentLang === 'RU' ? 'ВРАЩЕНИЕ ПОТОКА' : 'FLOW SPIN', 4.2, false);
+                    injectEntropySample(dx * 47 + dy * 53, currentLang === 'RU' ? 'ВРАЩЕНИЕ ПОТОКА' : 'FLOW SPIN', 1.8, false);
                 }
             });
 
@@ -1839,10 +1839,10 @@
             updateEntropyUI();
         }
 
-        function injectEntropySample(val, sourceTag, stepGain = 4.4, bypassThrottle = false) {
+        function injectEntropySample(val, sourceTag, stepGain = 2.0, bypassThrottle = false) {
             if (currentScreen !== 3 || isCollapsing) return;
             const now = performance.now();
-            if (!bypassThrottle && now - kSphereLastSampleTime < 45) return;
+            if (!bypassThrottle && now - kSphereLastSampleTime < 65) return;
             kSphereLastSampleTime = now;
 
             const cryptoByte = new Uint32Array(1);
@@ -2973,19 +2973,25 @@
             const H = canvas.height;
 
             const grad = ctx.createLinearGradient(0, 0, W, H);
-            grad.addColorStop(0, '#060917');
-            grad.addColorStop(0.5, '#0f162c');
-            grad.addColorStop(1, '#16113a');
+            if (mode === 'story') {
+                grad.addColorStop(0, '#07061a');
+                grad.addColorStop(0.5, '#171038');
+                grad.addColorStop(1, '#231042');
+            } else {
+                grad.addColorStop(0, '#060917');
+                grad.addColorStop(0.5, '#0f162c');
+                grad.addColorStop(1, '#16113a');
+            }
             ctx.fillStyle = grad;
             ctx.fillRect(0, 0, W, H);
 
-            ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+            ctx.strokeStyle = mode === 'story' ? 'rgba(192, 132, 252, 0.48)' : 'rgba(56, 189, 248, 0.35)';
             ctx.lineWidth = 3;
             ctx.beginPath();
             ctx.roundRect(18, 18, W - 36, H - 36, 28);
             ctx.stroke();
 
-            ctx.fillStyle = '#38bdf8';
+            ctx.fillStyle = mode === 'story' ? '#c084fc' : '#38bdf8';
             ctx.font = 'bold 20px Orbitron, sans-serif';
             ctx.textAlign = 'left';
             ctx.fillText('DESTINY OS', 44, 62);
@@ -2993,7 +2999,7 @@
             ctx.fillStyle = '#94a3b8';
             ctx.font = '600 13px Orbitron, sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillText(mode === 'moment' ? (isRU ? 'СРЕЗ МОМЕНТА' : 'MOMENT SHIFT') : (isRU ? 'ИСТОРИЯ ПУТИ' : 'PATH CHRONICLE'), W - 44, 62);
+            ctx.fillText(mode === 'moment' ? (isRU ? 'СРЕЗ МОМЕНТА' : 'MOMENT SHIFT') : (isRU ? 'СВИТОК ПУТИ' : 'PATH SCROLL'), W - 44, 62);
 
             ctx.fillStyle = '#e2e8f0';
             ctx.font = '600 14px Inter, sans-serif';
@@ -3005,7 +3011,94 @@
             ctx.textAlign = 'right';
             ctx.fillText(new Date(res.timestamp || Date.now()).toLocaleDateString(isRU ? 'ru-RU' : 'en-US'), W - 44, 92);
 
-            // Mini 12-phase dial
+            if (mode === 'story') {
+                const steps = getFilteredChronicleSteps();
+                const activeSteps = steps.length ? steps : [{
+                    fromNum: res.fromHex.num, fromBits: res.fromHex.bits,
+                    toNum: res.toHex.num, toBits: res.toHex.bits,
+                    phaseId: res.curPhase.id, nextPhaseId: res.nextPhase.id
+                }];
+                const metrics = analyzeTrajectoryQuantumMetrics(activeSteps);
+                const branchNames = {
+                    seeker: isRU ? '🧭 Ветка Странника' : '🧭 Wayfarer Branch',
+                    architect: isRU ? '📐 Ветка Архитектора' : '📐 Architect Branch',
+                    alchemist: isRU ? '⚗️ Ветка Алхимика' : '⚗️ Alchemist Branch'
+                };
+
+                // Top Branch Banner
+                ctx.fillStyle = 'rgba(30, 18, 66, 0.9)';
+                ctx.beginPath();
+                ctx.roundRect(40, 118, W - 80, 92, 20);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(192, 132, 252, 0.4)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#f0abfc';
+                ctx.font = 'bold 16px Orbitron, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(branchNames[metrics.branchId], W / 2, 152);
+
+                ctx.fillStyle = '#cbd5e1';
+                ctx.font = '600 12px Orbitron, sans-serif';
+                ctx.fillText(
+                    isRU
+                        ? `ШАГОВ: ${metrics.stepCount}  •  ЯН +${metrics.yangActivations} / ИНЬ -${metrics.yinDissolutions}  •  dH ${metrics.avgHamming.toFixed(1)}`
+                        : `STEPS: ${metrics.stepCount}  •  YANG +${metrics.yangActivations} / YIN -${metrics.yinDissolutions}  •  dH ${metrics.avgHamming.toFixed(1)}`,
+                    W / 2, 184
+                );
+
+                // Trajectory Chain Box
+                ctx.fillStyle = 'rgba(15, 22, 44, 0.88)';
+                ctx.beginPath();
+                ctx.roundRect(40, 228, W - 80, 210, 22);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
+                ctx.stroke();
+
+                ctx.fillStyle = '#38bdf8';
+                ctx.font = 'bold 12px Orbitron, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(isRU ? 'ТРАЕКТОРИЯ УЗЛОВ ПОЛЯ:' : 'FIELD TRAJECTORY CHAIN:', 64, 260);
+
+                const recentChain = activeSteps.slice(-4);
+                recentChain.forEach((st, idx) => {
+                    const rowY = 294 + idx * 34;
+                    const fh = HEXAGRAMS.find(h => h.num === st.fromNum) || HEXAGRAMS[0];
+                    const th = HEXAGRAMS.find(h => h.num === st.toNum) || HEXAGRAMS[1];
+                    const fName = (isRU ? fh.ru : fh.en).split('•')[0].trim();
+                    const tName = (isRU ? th.ru : th.en).split('•')[0].trim();
+                    ctx.fillStyle = idx === recentChain.length - 1 ? '#f0abfc' : '#e2e8f0';
+                    ctx.font = '600 14px Orbitron, sans-serif';
+                    ctx.fillText(`0${idx + 1}.  #${fh.num} ${fName}  ➔  #${th.num} ${tName}`, 64, rowY);
+                });
+
+                // Myth Key Box
+                ctx.fillStyle = 'rgba(15, 22, 44, 0.9)';
+                ctx.beginPath();
+                ctx.roundRect(40, 456, W - 80, 158, 20);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(192, 132, 252, 0.35)';
+                ctx.stroke();
+
+                ctx.fillStyle = '#c084fc';
+                ctx.font = 'bold 12px Orbitron, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText(isRU ? '📜 КЛЮЧ ТЕКУЩЕЙ ГЛАВЫ' : '📜 CHAPTER KEY', 64, 488);
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = '15px Inter, sans-serif';
+                const adv = isRU ? res.toHex.advRu : res.toHex.advEn;
+                wrapCanvasTextLeft(ctx, adv, 64, 520, W - 128, 22);
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = '12px Orbitron, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('t.me/DestinyOS_bot/app', W / 2, H - 36);
+                return;
+            }
+
+            // Mini 12-phase dial (Moment Mode)
             const cx = W / 2, cy = 195, rOut = 64, rIn = 38;
             for (let i = 0; i < 12; i++) {
                 const ph = i + 1;
@@ -3163,6 +3256,27 @@
                 document.getElementById('android-image-modal')?.classList.remove('hidden');
                 syncTelegramBackButton();
             }
+        }
+
+        function saveCardPngSmart() {
+            hapticImpact('medium');
+            const res = lastSessionResult || computeCollapseResult();
+            const filename = `destiny-os-${shareMode}-${res.fromHex.num}-to-${res.toHex.num}.png`;
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const cardUrl = `${baseUrl}?card=${res.fromHex.num}_${res.toHex.num}_${res.curPhase.id}`;
+
+            if (tg && typeof tg.downloadFile === 'function' && /^https?:\/\//i.test(cardUrl)) {
+                try {
+                    tg.downloadFile({ url: cardUrl, file_name: filename });
+                    return;
+                } catch (e) {}
+            }
+
+            triggerDirectBlobDownload();
+            const imgEl = document.getElementById('android-preview-img');
+            if (imgEl && lastGeneratedCardDataUrl) imgEl.src = lastGeneratedCardDataUrl;
+            document.getElementById('android-image-modal')?.classList.remove('hidden');
+            syncTelegramBackButton();
         }
 
         function closeAndroidImageModal() {
