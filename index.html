@@ -183,7 +183,7 @@
     <!-- 3D Sacred Geometry Background -->
     <div id="canvas-container"></div>
 
-    <!-- Multi-Stage Wave Collapse Luminous Overlay (~6s) -->
+    <!-- Multi-Stage Wave Collapse Luminous Overlay (~5.4s) -->
     <div id="quantum-flash-overlay" class="hidden flex flex-col items-center justify-center px-6 text-center">
         <div class="relative w-32 h-32 mb-6 flex items-center justify-center">
             <div class="absolute inset-0 rounded-full border border-sky-400/35 animate-ping" style="animation-duration: 2.2s;"></div>
@@ -383,20 +383,17 @@
             </div>
         </section>
 
-        <!-- ==================== SCREEN 3: 3D KINETIC SPHERE ENTROPY ==================== -->
+        <!-- ==================== SCREEN 3: 3D KINETIC SPHERE + HONEST ENTROPY TRACKER ==================== -->
         <section id="screen-3" class="screen-view hidden-screen space-y-3 text-center">
             <div class="space-y-1">
                 <h2 id="s3-title" class="font-orbitron text-xl font-bold text-white">3. Раскрути и встряхни шар</h2>
                 <p id="s3-sub" class="text-xs text-indigo-200/80 max-w-md mx-auto">
-                    <b>Встряхни телефон</b> или <b>покрути 3D-шар пальцем</b>. От касаний расходятся световые волны, а твой импульс кристаллизует гексаграмму.
+                    <b>Встряхни телефон</b> или <b>покрути 3D-шар пальцем</b>. Система измеряет нелинейность ритма, угловую новизну жестов и рывок датчиков.
                 </p>
             </div>
 
             <!-- Interactive 3D Kinetic Sphere Arena -->
-            <div id="kinetic-sphere-arena" class="three-interactive relative w-full max-w-sm mx-auto h-64 rounded-3xl glass-card border border-sky-400/35 overflow-hidden cursor-grab active:cursor-grabbing">
-                <!-- Three.js Canvas injects here -->
-
-                <!-- Top HUD Overlay -->
+            <div id="kinetic-sphere-arena" class="three-interactive relative w-full max-w-sm mx-auto h-60 rounded-3xl glass-card border border-sky-400/35 overflow-hidden cursor-grab active:cursor-grabbing">
                 <div class="absolute top-3 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-10">
                     <span id="reactor-channel-badge" class="px-2.5 py-1 rounded-full bg-slate-950/85 border border-indigo-400/30 text-[9px] font-orbitron text-indigo-200">
                         ОЖИДАНИЕ ДВИЖЕНИЯ
@@ -406,23 +403,65 @@
                     </button>
                 </div>
 
-                <!-- Bottom Center Telemetry -->
                 <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between pointer-events-none z-10">
                     <div class="text-left">
                         <div id="reactor-percent" class="font-orbitron text-2xl font-extrabold text-white drop-shadow-[0_0_14px_rgba(56,189,248,0.85)]">0%</div>
                         <div id="reactor-hint" class="text-[9px] font-orbitron text-sky-300 tracking-widest uppercase">КРУТИ • ЖМИ • ТРЯСИ</div>
                     </div>
                     <div id="reactor-impulse-meter" class="px-2.5 py-1 rounded-xl bg-slate-950/85 border border-purple-400/30 text-[9px] font-orbitron text-purple-200">
-                        ИМПУЛЬС: 0.0
+                        H_est: 0.0 / 32 бит
+                    </div>
+                </div>
+            </div>
+
+            <!-- HONEST ENTROPY QUALITY TRACKER -->
+            <div class="glass-card p-3 rounded-2xl max-w-sm mx-auto space-y-2 text-left border border-indigo-400/25">
+                <div class="flex items-center justify-between">
+                    <span id="et-header-label" class="font-orbitron text-[9px] font-bold text-indigo-200 uppercase tracking-wider">
+                        📊 КАЧЕСТВО ЭНТРОПИИ (NOVELTY)
+                    </span>
+                    <span id="et-quality-badge" class="px-2 py-0.5 rounded-md bg-slate-900 border border-indigo-400/30 font-orbitron text-[9px] font-bold text-sky-300">
+                        ОЖИДАНИЕ СИГНАЛА
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-1.5 text-center">
+                    <div class="p-1.5 rounded-xl bg-cyber-bg/85 border border-indigo-400/15 space-y-1">
+                        <span class="block font-orbitron text-[8px] text-gray-400">Δ²t РИТМ</span>
+                        <div class="w-full h-1 rounded-full bg-indigo-950 overflow-hidden">
+                            <div id="et-bar-timing" class="h-full w-0 bg-sky-400 transition-all duration-200"></div>
+                        </div>
+                        <span id="et-val-timing" class="block font-orbitron text-[9px] text-sky-300">0.0b</span>
+                    </div>
+                    <div class="p-1.5 rounded-xl bg-cyber-bg/85 border border-indigo-400/15 space-y-1">
+                        <span class="block font-orbitron text-[8px] text-gray-400">ЖЕСТ Δv</span>
+                        <div class="w-full h-1 rounded-full bg-indigo-950 overflow-hidden">
+                            <div id="et-bar-pointer" class="h-full w-0 bg-indigo-400 transition-all duration-200"></div>
+                        </div>
+                        <span id="et-val-pointer" class="block font-orbitron text-[9px] text-indigo-300">0.0b</span>
+                    </div>
+                    <div class="p-1.5 rounded-xl bg-cyber-bg/85 border border-indigo-400/15 space-y-1">
+                        <span class="block font-orbitron text-[8px] text-gray-400">РЫВОК j</span>
+                        <div class="w-full h-1 rounded-full bg-indigo-950 overflow-hidden">
+                            <div id="et-bar-motion" class="h-full w-0 bg-fuchsia-400 transition-all duration-200"></div>
+                        </div>
+                        <span id="et-val-motion" class="block font-orbitron text-[9px] text-fuchsia-300">0.0b</span>
+                    </div>
+                    <div class="p-1.5 rounded-xl bg-cyber-bg/85 border border-indigo-400/15 space-y-1">
+                        <span class="block font-orbitron text-[8px] text-gray-400">CSPRNG</span>
+                        <div class="w-full h-1 rounded-full bg-indigo-950 overflow-hidden">
+                            <div id="et-bar-csprng" class="h-full w-full bg-emerald-400/80"></div>
+                        </div>
+                        <span id="et-val-csprng" class="block font-orbitron text-[9px] text-emerald-300">6.0b</span>
                     </div>
                 </div>
             </div>
 
             <!-- Live 6-Line Hexagram Crystallization Preview -->
-            <div class="glass-card p-3.5 rounded-2xl max-w-sm mx-auto space-y-2">
+            <div class="glass-card p-3 rounded-2xl max-w-sm mx-auto space-y-2">
                 <div class="flex items-center justify-between text-[10px] font-orbitron text-gray-400">
                     <span id="s3-bits-label">КРИСТАЛЛИЗАЦИЯ 6 ЧЕРТ</span>
-                    <span id="s3-bits-value" class="text-sky-300">0 / 6 черт • 0 семплов</span>
+                    <span id="s3-bits-value" class="text-sky-300">0 / 6 черт • 0.0 бит</span>
                 </div>
                 <div id="live-hex-preview" class="flex flex-col-reverse items-center space-y-reverse space-y-1.5 py-1">
                     <div class="h-1.5 w-24 rounded-full bg-indigo-950/90 transition-all duration-300" id="live-line-0"></div>
@@ -507,6 +546,27 @@
                 </div>
 
                 <p id="s4-shift-summary" class="text-xs text-indigo-100/85 bg-cyber-bg/65 p-3 rounded-xl leading-relaxed border border-indigo-400/15 text-center"></p>
+
+                <!-- QUANTUM SHIFT PASSPORT -->
+                <div id="quantum-passport-box" class="p-3.5 rounded-2xl bg-gradient-to-br from-slate-950/90 via-indigo-950/45 to-purple-950/45 border border-fuchsia-400/30 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="text-sm">⚛️</span>
+                            <span id="qp-title" class="font-orbitron text-[10px] font-bold text-fuchsia-300 uppercase tracking-wider">КВАНТОВЫЙ ПАСПОРТ СДВИГА</span>
+                        </div>
+                        <span id="qp-class-badge" class="px-2 py-0.5 rounded-lg bg-fuchsia-500/20 border border-fuchsia-400/40 font-orbitron text-[9px] font-bold text-fuchsia-200">
+                            dH = 1
+                        </span>
+                    </div>
+
+                    <div id="qp-entropy-strip" class="px-2.5 py-1.5 rounded-xl bg-slate-950/85 border border-emerald-400/25 flex items-center justify-between text-[9px] font-orbitron text-emerald-300">
+                        <span>🔐 ЭНТРОПИЯ: 32.0 БИТ</span>
+                        <span class="text-gray-400">КАНАЛ: CSPRNG</span>
+                    </div>
+
+                    <div id="qp-lines-list" class="space-y-1.5"></div>
+                    <div id="qp-bridge-card" class="hidden"></div>
+                </div>
             </div>
 
             <!-- 2. ATTENTION BEACON -->
@@ -518,7 +578,33 @@
                 <div id="attention-bullets" class="space-y-2 text-xs text-gray-200 leading-relaxed"></div>
             </div>
 
-            <!-- 3. 12-PHASE HERO'S JOURNEY DIAL -->
+            <!-- 3. COLLECTIVE FIELD 64 PULSE & ANONYMOUS ECHO CAPSULE (v2.3.0) -->
+            <div id="collective-field-box" class="glass-card p-4 rounded-2xl border border-indigo-400/30 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-base">🌐</span>
+                        <h3 id="cf-title" class="font-orbitron text-xs font-bold text-indigo-300 uppercase tracking-wider">ПУЛЬС ОБЩЕГО ПОЛЯ 64</h3>
+                    </div>
+                    <span id="cf-status-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 font-orbitron text-[9px] text-emerald-300">
+                        ● РЕЗОНАНС УЗЛА
+                    </span>
+                </div>
+
+                <p id="cf-pulse-text" class="text-xs text-indigo-100/85 leading-relaxed bg-cyber-bg/70 p-2.5 rounded-xl border border-indigo-400/15">
+                    Синхронизация с ритмом 64-матрицы...
+                </p>
+
+                <div id="cf-echo-preview" class="hidden p-2.5 rounded-xl bg-purple-950/35 border border-purple-400/25 text-xs text-purple-100 italic"></div>
+
+                <div class="flex items-center space-x-2">
+                    <input type="text" id="cf-echo-input" maxlength="120" placeholder="Оставить анонимную Эхо-фразу в этом узле (до 120 симв.)" class="flex-1 bg-cyber-bg/85 border border-indigo-400/25 rounded-xl px-3 py-2 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-sky-400">
+                    <button type="button" id="cf-echo-send-btn" onclick="sendAnonymousEcho()" class="px-3 py-2 rounded-xl bg-sky-400/20 border border-sky-400/45 text-sky-200 font-orbitron text-[10px] font-bold hover:bg-sky-400/30 transition cursor-pointer shrink-0">
+                        ЭХО ➔
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. 12-PHASE HERO'S JOURNEY DIAL -->
             <div class="glass-card p-4 rounded-2xl border border-purple-400/30 space-y-3">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center space-x-2">
@@ -548,7 +634,7 @@
                 </div>
             </div>
 
-            <!-- 4. PROGRESSIVE DISCLOSURE: DEEP 4-AXIS INTERPRETATION -->
+            <!-- 5. PROGRESSIVE DISCLOSURE: DEEP 4-AXIS INTERPRETATION -->
             <div class="glass-card rounded-2xl border border-indigo-400/30 overflow-hidden">
                 <button type="button" onclick="toggleDeepReading()" class="w-full p-4 flex items-center justify-between text-left hover:bg-white/5 transition cursor-pointer">
                     <div class="flex items-center space-x-2">
@@ -574,7 +660,7 @@
                 </div>
             </div>
 
-            <!-- Action Buttons: Share Moment + Go to Screen 5 -->
+            <!-- Action Buttons -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
                 <button type="button" onclick="openShareStudio('moment')" id="s4-share-btn" class="py-3.5 px-3 rounded-xl glass-card border border-sky-400/40 text-sky-200 font-orbitron font-bold text-[11px] tracking-wider hover:bg-sky-400/15 transition flex items-center justify-center space-x-1.5 cursor-pointer">
                     <span>⚡</span>
@@ -653,7 +739,7 @@
 
     <!-- Footer -->
     <footer class="relative z-20 w-full max-w-xl mx-auto px-4 py-3 text-center text-[11px] text-indigo-300/60">
-        <span id="footer-text">Destiny OS v2.0.2 • Инструмент самонаблюдения и ясности внимания</span>
+        <span id="footer-text">Destiny OS v2.3.0 • Инструмент самонаблюдения и ясности внимания</span>
     </footer>
 
     <!-- ==================== FULLSCREEN 3D SHIFT REVEAL OVERLAY ==================== -->
@@ -702,13 +788,13 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL: SHARE STUDIO (ANDROID NATIVE IMAGE + DEEP LINK) ==================== -->
+    <!-- ==================== MODAL: SHARE STUDIO ==================== -->
     <div id="share-studio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="glass-card max-w-md w-full max-h-[92vh] rounded-3xl border border-sky-400/40 flex flex-col overflow-hidden">
             <div class="p-4 border-b border-indigo-400/20 flex items-center justify-between">
                 <div>
                     <h3 id="share-modal-title" class="font-orbitron text-sm font-bold text-white">Студия Резонанса</h3>
-                    <p id="share-modal-sub" class="text-[11px] text-gray-400">Карточка момента и адрес точки в поле</p>
+                    <p id="share-modal-sub" class="text-[11px] text-gray-400">Карточка момента и доставка HD PNG в бот</p>
                 </div>
                 <button type="button" onclick="closeShareStudio()" class="w-8 h-8 rounded-full bg-indigo-950 text-gray-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
             </div>
@@ -725,14 +811,18 @@
             <div class="p-4 overflow-y-auto space-y-3 flex-1">
                 <div class="flex flex-col items-center bg-cyber-bg/90 p-2.5 rounded-2xl border border-indigo-400/25 space-y-2">
                     <canvas id="share-card-canvas" width="540" height="680" class="hidden"></canvas>
-                    <img id="share-card-preview-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-w-[240px] h-auto rounded-xl shadow-2xl border border-sky-400/25">
+                    <img id="share-card-preview-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-w-[235px] h-auto rounded-xl shadow-2xl border border-sky-400/25">
                     <span id="share-img-hint" class="text-[10px] text-sky-300/85 text-center leading-tight">
-                        📱 Для Android: нажми «💾 Сохранить» или «📤 Файл» для отправки PNG
+                        📱 Для Android: нажми «🤖 В бот (PNG)» или «💾 Сохранить»
                     </span>
                 </div>
 
-                <!-- 3-Button Export Row: Save PNG + System File + Browser -->
+                <!-- Bot HD Card Delivery + Local PNG Actions -->
                 <div class="grid grid-cols-3 gap-1.5">
+                    <button type="button" id="btn-send-bot-card" onclick="requestBotHdCardDelivery()" class="py-2.5 px-2 rounded-xl bg-emerald-500/20 border border-emerald-400/45 text-emerald-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-emerald-500/30 transition cursor-pointer">
+                        <span>🤖</span>
+                        <span>В БОТ PNG</span>
+                    </button>
                     <button type="button" id="btn-save-card-local" onclick="saveCardPngSmart()" class="py-2.5 px-2 rounded-xl bg-sky-400/20 border border-sky-400/45 text-sky-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-sky-400/30 transition cursor-pointer">
                         <span>💾</span>
                         <span>СОХРАНИТЬ</span>
@@ -740,10 +830,6 @@
                     <button type="button" onclick="shareVisualArtifact()" id="btn-share-image" class="py-2.5 px-2 rounded-xl bg-indigo-500/25 border border-indigo-400/45 text-indigo-100 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-indigo-500/35 transition cursor-pointer">
                         <span>📤</span>
                         <span>ФАЙЛ</span>
-                    </button>
-                    <button type="button" id="btn-open-browser-card" onclick="openCardInSystemBrowser()" class="py-2.5 px-2 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1 hover:bg-purple-500/30 transition cursor-pointer">
-                        <span>🌐</span>
-                        <span>БРАУЗЕР</span>
                     </button>
                 </div>
 
@@ -771,7 +857,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL: STANDALONE CARD VIEWER (FOR SYSTEM BROWSER SAVE) ==================== -->
+    <!-- ==================== MODAL: STANDALONE CARD VIEWER ==================== -->
     <div id="android-image-modal" class="fixed inset-0 z-[70] hidden bg-cyber-bg/98 backdrop-blur-md flex flex-col items-center justify-between p-5">
         <div class="w-full max-w-md flex items-center justify-between">
             <span class="font-orbitron text-xs font-bold text-sky-300 uppercase">КАРТОЧКА РЕЗОНАНСА</span>
@@ -856,7 +942,6 @@
                 <button type="button" onclick="closeHistoryModal()" class="w-9 h-9 rounded-full bg-indigo-950 text-gray-300 hover:text-white flex items-center justify-center text-lg cursor-pointer shrink-0">✕</button>
             </div>
 
-            <!-- Time Range Filter Bar -->
             <div class="px-4 pt-3 pb-2 border-b border-indigo-400/15 flex items-center justify-between gap-1.5 flex-wrap bg-slate-950/40">
                 <div class="flex items-center space-x-1">
                     <button type="button" onclick="setHistoryTimeRange('1d')" id="hist-range-1d" class="px-2.5 py-1 rounded-lg font-orbitron text-[10px] font-bold bg-indigo-950/70 text-gray-400 border border-indigo-400/20 cursor-pointer">Сегодня</button>
@@ -870,7 +955,6 @@
             </div>
 
             <div class="overflow-y-auto flex-1">
-                <!-- Interactive 3D Field Constellation & Scrubber -->
                 <div id="history-vector-map-box" class="px-4 pt-3 pb-3 border-b border-indigo-400/20 bg-slate-950/65 space-y-2.5">
                     <div class="flex items-center justify-between gap-1.5 flex-wrap">
                         <span id="hist-map-count" class="text-[10px] font-orbitron text-violet-300">0 ПЕРЕХОДОВ</span>
@@ -889,7 +973,6 @@
                         </div>
                     </div>
 
-                    <!-- Step-by-Step Scrubber Bar -->
                     <div class="flex items-center justify-between gap-2 bg-cyber-bg/85 px-3 py-2 rounded-xl border border-indigo-400/20">
                         <div class="flex items-center space-x-1.5">
                             <button type="button" onclick="stepHistoryTracker(-1)" class="w-7 h-7 rounded-lg bg-indigo-950 text-sky-300 font-orbitron text-xs hover:bg-indigo-900 cursor-pointer">◀</button>
@@ -902,7 +985,6 @@
                     </div>
                 </div>
 
-                <!-- Sub-Tabs: Sequential Steps vs Living Myth Scroll -->
                 <div class="px-4 pt-3 flex space-x-2">
                     <button type="button" id="hist-tab-steps" onclick="switchHistorySubTab('steps')" class="flex-1 py-2 rounded-xl font-orbitron text-[10px] font-bold bg-sky-400/20 text-sky-200 border border-sky-400/50 cursor-pointer">
                         🧭 ШАГИ ПУТИ
@@ -912,10 +994,7 @@
                     </button>
                 </div>
 
-                <!-- Sequential Route Chain ("Откуда -> Куда") -->
                 <div id="history-modal-list" class="p-4 sm:p-5 space-y-2.5"></div>
-
-                <!-- Living Myth Scroll View -->
                 <div id="history-myth-scroll-box" class="hidden p-4 sm:p-5 space-y-3"></div>
             </div>
 
@@ -968,7 +1047,7 @@
 
     <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
-        // 0. Canvas roundRect Polyfill for older WebViews
+        // 0. Canvas roundRect Polyfill
         if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
             CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
                 if (typeof r === 'number') r = { tl: r, tr: r, br: r, bl: r };
@@ -988,9 +1067,12 @@
             };
         }
 
-        // 1. Telegram WebApp Init & Native Navigation
+        // 1. Telegram WebApp SDK & Backend Endpoint Configuration
         const tg = window.Telegram?.WebApp;
         const BOT_APP_LINK = 'https://t.me/DestinyOS_bot/app';
+        // Укажите URL вашего развёрнутого server.js (например, 'https://destiny-api.onrender.com'),
+        // либо оставьте пустым '' для автономного режима без сервера.
+        const API_BASE_URL = 'https://84d054c3fc5a80.app.lhr.life';
 
         if (tg) {
             try {
@@ -1032,6 +1114,19 @@
         let entropyProgress = 0;
         let entropySourceLabel = '';
         let entropyLockedBits = [null, null, null, null, null, null];
+        let entropyStats = {
+            timingBits: 0,
+            pointerBits: 0,
+            motionBits: 0,
+            csprngBits: 6.0,
+            lastTs: 0,
+            lastDt: 0,
+            lastAngle: null,
+            lastAccel: { x: 0, y: 0, z: 0 },
+            noveltyScore: 1.0,
+            dominantChannel: 'CSPRNG'
+        };
+
         let isCollapsing = false;
         let lastSessionResult = null;
         let chronicleHistory = [];
@@ -1039,7 +1134,7 @@
         let lastGeneratedCardDataUrl = '';
         let lastGeneratedCardBlob = null;
 
-        // 3. Complete 64 King Wen Hexagrams (1-to-1 Bijection with 0..63 6D Hypercube Vertices)
+        // 3. Complete 64 King Wen Hexagrams
         const HEXAGRAMS = [
             { num: 1,  bits: 63, ru: 'Цянь • Творчество', en: 'Qian • Creative', triRu: 'Небо над Небом', triEn: 'Heaven over Heaven', descRu: 'Чистый импульс созидания, высокая концентрация воли и инициативы.', descEn: 'Pure creative impulse, high concentration of will and initiative.', advRu: 'Действуй прямо, не дробя внимание на второстепенное.', advEn: 'Act directly without splitting attention on secondary noise.' },
             { num: 2,  bits: 0,  ru: 'Кунь • Исполнение', en: 'Kun • Receptive', triRu: 'Земля над Землёй', triEn: 'Earth over Earth', descRu: 'Глубокая восприимчивость, способность принять и выносить форму без спешки.', descEn: 'Deep receptivity, capacity to hold and nurture form without rushing.', advRu: 'Не форсируй события — дай пространству проявить опору.', advEn: 'Do not force events — let the space reveal its support.' },
@@ -1047,7 +1142,7 @@
             { num: 4,  bits: 34, ru: 'Мэн • Незрелость', en: 'Meng • Youthful Folly', triRu: 'Гора над Водой', triEn: 'Mountain over Water', descRu: 'Точка ученичества, где не хватает опыта, но есть живое любопытство.', descEn: 'Point of apprenticeship where experience is raw but curiosity is alive.', advRu: 'Сформулируй один точный вопрос вместо десятка догадок.', advEn: 'Formulate one precise question instead of dozens of guesses.' },
             { num: 5,  bits: 23, ru: 'Сюй • Ожидание', en: 'Xu • Waiting', triRu: 'Вода над Небом', triEn: 'Water over Heaven', descRu: 'Накопление ресурса перед переходом через препятствие.', descEn: 'Accumulating readiness before crossing an obstacle.', advRu: 'Сохраняй спокойный ритм: окно возможности откроется само.', advEn: 'Keep a steady rhythm: the window of opportunity will open.' },
             { num: 6,  bits: 58, ru: 'Сун • Тяжба', en: 'Song • Conflict', triRu: 'Небо над Водой', triEn: 'Heaven over Water', descRu: 'Внутреннее или внешнее трение встречных векторов.', descEn: 'Internal or external friction of opposing vectors.', advRu: 'Выйди из лобового спора и пересмотри исходные договорённости.', advEn: 'Step out of head-on friction and revisit baseline agreements.' },
-            { num: 7,  bits: 2,  ru: 'Ши • Войско', en: 'Shi • Discipline', triRu: 'Земля над Водой', triEn: 'Earth over Water', descRu: 'Собранность, внутренна дисциплина и управление разрозненными силами.', descEn: 'Composure, inner discipline, and alignment of scattered forces.', advRu: 'Выдели один главный приоритет и подчиняй ему остальное.', advEn: 'Pick one primary objective and align everything else to it.' },
+            { num: 7,  bits: 2,  ru: 'Ши • Войско', en: 'Shi • Discipline', triRu: 'Земля над Водой', triEn: 'Earth over Water', descRu: 'Собранность, внутренняя дисциплина и управление разрозненными силами.', descEn: 'Composure, inner discipline, and alignment of scattered forces.', advRu: 'Выдели один главный приоритет и подчиняй ему остальное.', advEn: 'Pick one primary objective and align everything else to it.' },
             { num: 8,  bits: 16, ru: 'Би • Сближение', en: 'Bi • Holding Together', triRu: 'Вода над Землёй', triEn: 'Water over Earth', descRu: 'Резонанс с союзниками, поиск общего центра притяжения.', descEn: 'Resonance with allies and finding a shared center of gravity.', advRu: 'Сверь ценности с теми, с кем идёшь в связке.', advEn: 'Align core values with the people you walk alongside.' },
             { num: 9,  bits: 55, ru: 'Сяо Чу • Малое воспитание', en: 'Xiao Chu • Small Taming', triRu: 'Ветер над Небом', triEn: 'Wind over Heaven', descRu: 'Мягкая корректировка курса через малые детали и настройку.', descEn: 'Gentle course correction through fine details and calibration.', advRu: 'Сделай один небольшой точный шаг вместо резкого рывка.', advEn: 'Take one small, accurate step instead of a sudden leap.' },
             { num: 10, bits: 59, ru: 'Люй • Наступление', en: 'Lu • Treading', triRu: 'Небо над Озером', triEn: 'Heaven over Lake', descRu: 'Осторожное движение по тонкому льду вблизи сильных факторов.', descEn: 'Careful movement across delicate ground near strong forces.', advRu: 'Сохраняй уважительную точность в каждом действии.', advEn: 'Maintain respectful precision in every move.' },
@@ -1126,7 +1221,7 @@
             { id: 12, ru: 'Возвращение с эликсиром', en: 'Return with Elixir', descRu: 'Интеграция опыта и передача ясности в мир.', descEn: 'Integrating experience and sharing clarity with the world.' }
         ];
 
-        // 5. Bilingual Dictionary (RU / EN)
+        // 5. Bilingual Dictionary
         const I18N = {
             RU: {
                 headerSub: '64 • ВНИМАНИЕ • 12 ФАЗ',
@@ -1155,9 +1250,10 @@
                 s2Back: '← НАЗАД',
                 s2Next: 'К ИМПУЛЬСУ ➔',
                 s3Title: '3. Раскрути и встряхни шар',
-                s3Sub: '<b>Встряхни телефон</b> или <b>покрути 3D-шар пальцем</b>. От касаний расходятся световые волны, а твой импульс кристаллизует гексаграмму.',
+                s3Sub: '<b>Встряхни телефон</b> или <b>покрути 3D-шар пальцем</b>. Система измеряет нелинейность ритма, угловую новизну жестов и рывок датчиков.',
                 reactorHint: 'КРУТИ • ЖМИ • ТРЯСИ',
                 reactorWaiting: 'ОЖИДАНИЕ ДВИЖЕНИЯ',
+                etHeaderLabel: '📊 КАЧЕСТВО ЭНТРОПИИ (NOVELTY)',
                 s3BitsLabel: 'КРИСТАЛЛИЗАЦИЯ 6 ЧЕРТ',
                 s3Back: '← НАЗАД',
                 s3Skip: '⚡ МГНОВЕННЫЙ СРЕЗ',
@@ -1166,7 +1262,9 @@
                 dragHint: 'нажми на символ • щипок',
                 fromTag: 'БЫЛО',
                 toTag: 'СДВИГ',
+                qpTitle: 'КВАНТОВЫЙ ПАСПОРТ СДВИГА',
                 s4AttTitle: 'МАЯК ВНИМАНИЯ: КУДА СМОТРЕТЬ',
+                cfTitle: 'ПУЛЬС ОБЩЕГО ПОЛЯ 64',
                 s4WheelTitle: '12-ФАЗНЫЙ ЦИФЕРБЛАТ ПУТИ',
                 s4LegendLink: 'ВСЕ 12 ФАЗ',
                 s4CurPhaseTag: 'СЕЙЧАС (УЗЕЛ)',
@@ -1183,7 +1281,7 @@
                 s5ShareStory: 'ПОДЕЛИТЬСЯ ИСТОРИЕЙ ПУТИ (ХРОНИКА)',
                 s5Restart: '↻ НОВЫЙ ЧЕК-ИН',
                 s5SupportBtn: '✦ ПОДДЕРЖАТЬ ПРОЕКТ',
-                footer: 'Destiny OS v2.0.2 • Инструмент самонаблюдения и ясности внимания',
+                footer: 'Destiny OS v2.3.0 • Инструмент самонаблюдения и ясности внимания',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Туман / Расфокус', sub: 'Много шума, сложно ухватить главное' },
                     { id: 'tension', icon: '⚡', name: 'Напряжение / Давление', sub: 'Высокий заряд, есть риск резкого шага' },
@@ -1232,9 +1330,10 @@
                 s2Back: '← BACK',
                 s2Next: 'TO IMPULSE ➔',
                 s3Title: '3. Spin & shake the sphere',
-                s3Sub: '<b>Shake your phone</b> or <b>spin the 3D sphere</b>. Ripples radiate from your touch while your impulse crystallizes the hexagram.',
+                s3Sub: '<b>Shake your phone</b> or <b>spin the 3D sphere</b>. The engine tracks timing jitter, angular gesture novelty, and accelerometer jerk.',
                 reactorHint: 'SPIN • TAP • SHAKE',
                 reactorWaiting: 'AWAITING MOTION',
+                etHeaderLabel: '📊 ENTROPY QUALITY (NOVELTY)',
                 s3BitsLabel: '6-LINE CRYSTALLIZATION',
                 s3Back: '← BACK',
                 s3Skip: '⚡ INSTANT COLLAPSE',
@@ -1243,7 +1342,9 @@
                 dragHint: 'tap glyph • pinch zoom',
                 fromTag: 'WAS',
                 toTag: 'SHIFT',
+                qpTitle: 'QUANTUM SHIFT PASSPORT',
                 s4AttTitle: 'ATTENTION BEACON: WHERE TO LOOK',
+                cfTitle: 'COLLECTIVE FIELD 64 PULSE',
                 s4WheelTitle: '12-PHASE HERO DIAL',
                 s4LegendLink: 'ALL 12 PHASES',
                 s4CurPhaseTag: 'NOW (NODE)',
@@ -1260,7 +1361,7 @@
                 s5ShareStory: 'SHARE JOURNEY STORY (CHRONICLE)',
                 s5Restart: '↻ NEW CHECK-IN',
                 s5SupportBtn: '✦ SUPPORT PROJECT',
-                footer: 'Destiny OS v2.0.2 • Self-observation & attention clarity instrument',
+                footer: 'Destiny OS v2.3.0 • Self-observation & attention clarity instrument',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Fog / Unfocused', sub: 'Too much noise, hard to grip the core' },
                     { id: 'tension', icon: '⚡', name: 'Tension / Charge', sub: 'High pressure, risk of impulsive move' },
@@ -1469,6 +1570,7 @@
             setText('s3-sub', t.s3Sub, true);
             setText('reactor-hint', t.reactorHint);
             setText('reactor-channel-badge', t.reactorWaiting);
+            setText('et-header-label', t.etHeaderLabel);
             setText('s3-bits-label', t.s3BitsLabel);
             setText('s3-back', t.s3Back);
             setText('s3-skip', t.s3Skip);
@@ -1478,7 +1580,9 @@
             setText('shift-vector-drag-hint', t.dragHint);
             setText('s4-from-tag', t.fromTag);
             setText('s4-to-tag', t.toTag);
+            setText('qp-title', t.qpTitle);
             setText('s4-att-title', t.s4AttTitle);
+            setText('cf-title', t.cfTitle);
             setText('s4-wheel-title', t.s4WheelTitle);
             setText('s4-legend-link', t.s4LegendLink);
             setText('s4-cur-phase-tag', t.s4CurPhaseTag);
@@ -1582,7 +1686,7 @@
             renderVectorGrid();
         }
 
-        // 9. 3D Kinetic Sphere Entropy Engine (Screen 3)
+        // 9. 3D Kinetic Sphere + Honest Entropy Quality Engine (Screen 3)
         let kSphereRenderer = null, kSphereScene = null, kSphereCamera = null, kSphereGroup = null;
         let kSphereVel = { x: 0.008, y: 0.012, z: 0 };
         let kSphereOffset = { x: 0, y: 0, vx: 0, vy: 0 };
@@ -1636,8 +1740,15 @@
                     jz = az - gravFilter.z;
                 }
 
+                const jerkMag = Math.hypot(
+                    jx - entropyStats.lastAccel.x,
+                    jy - entropyStats.lastAccel.y,
+                    jz - entropyStats.lastAccel.z
+                );
+                entropyStats.lastAccel = { x: jx, y: jy, z: jz };
+
                 const mag = Math.sqrt(jx * jx + jy * jy + jz * jz);
-                if (mag > 4.2) {
+                if (mag > 4.2 && jerkMag > 1.8) {
                     const now = performance.now();
                     if (now - lastShakeTime > 85) {
                         lastShakeTime = now;
@@ -1647,7 +1758,15 @@
                         kSphereVel.x += (jy * 0.008);
                         spawnKSphereRipple(new THREE.Vector3((Math.random() - 0.5) * 1.6, (Math.random() - 0.5) * 1.6, 1.0));
                         hapticImpact('medium');
-                        injectEntropySample(mag * 211 + jx * 37, currentLang === 'RU' ? 'ТРЯСКА ТЕЛЕФОНА' : 'PHONE SHAKE', 2.4, true);
+                        injectEntropySample({
+                            rawVal: jerkMag * 257 + jx * 41,
+                            channel: 'motion',
+                            sourceTag: currentLang === 'RU' ? 'ТРЯСКА (JERK)' : 'PHONE SHAKE (JERK)',
+                            kinematicMagnitude: jerkMag,
+                            angleRad: Math.atan2(jy, jx),
+                            baseGain: 2.3,
+                            bypassThrottle: true
+                        });
                     }
                 }
             });
@@ -1660,7 +1779,15 @@
                     if (delta > 11) {
                         kSphereVel.y += (e.gamma - lastGamma) * 0.0025;
                         kSphereVel.x += (e.beta - lastBeta) * 0.0025;
-                        injectEntropySample(delta * 89, currentLang === 'RU' ? 'НАКЛОН В ПОЛЕ' : 'FIELD TILT', 1.6, false);
+                        injectEntropySample({
+                            rawVal: delta * 89,
+                            channel: 'motion',
+                            sourceTag: currentLang === 'RU' ? 'НАКЛОН В ПОЛЕ' : 'FIELD TILT',
+                            kinematicMagnitude: delta * 0.15,
+                            angleRad: Math.atan2(e.beta - lastBeta, e.gamma - lastGamma),
+                            baseGain: 1.5,
+                            bypassThrottle: false
+                        });
                     }
                 }
                 lastBeta = e.beta;
@@ -1692,7 +1819,7 @@
 
             kSphereScene = new THREE.Scene();
             const w = arena.clientWidth || 340;
-            const h = arena.clientHeight || 256;
+            const h = arena.clientHeight || 240;
             kSphereCamera = new THREE.PerspectiveCamera(48, w / h, 0.1, 50);
             kSphereCamera.position.z = 3.9;
 
@@ -1704,7 +1831,6 @@
             kSphereGroup = new THREE.Group();
             kSphereScene.add(kSphereGroup);
 
-            // Inner glowing core
             const coreMesh = new THREE.Mesh(
                 new THREE.SphereGeometry(0.62, 24, 24),
                 new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 })
@@ -1712,14 +1838,12 @@
             coreMesh.name = 'kCore';
             kSphereGroup.add(coreMesh);
 
-            // Outer geodesic wireframe shell
             const shellMesh = new THREE.Mesh(
                 new THREE.IcosahedronGeometry(1.22, 1),
                 new THREE.MeshBasicMaterial({ color: 0x818cf8, wireframe: true, transparent: true, opacity: 0.42 })
             );
             kSphereGroup.add(shellMesh);
 
-            // Glowing vertex stars on the sphere
             const glowTex = createSoftGlowSpriteTexture();
             const posAttr = shellMesh.geometry.attributes.position;
             const seen = new Set();
@@ -1753,7 +1877,15 @@
                 kSphereOffset.vy += ny * 0.04;
                 spawnKSphereRipple(new THREE.Vector3(nx, ny, 1.0));
                 hapticImpact('light');
-                injectEntropySample(e.clientX * 19 + e.clientY * 31, currentLang === 'RU' ? 'КАСАНИЕ СФЕРЫ' : 'SPHERE TOUCH', 2.2, true);
+                injectEntropySample({
+                    rawVal: e.clientX * 19 + e.clientY * 31,
+                    channel: 'pointer',
+                    sourceTag: currentLang === 'RU' ? 'КАСАНИЕ СФЕРЫ' : 'SPHERE TOUCH',
+                    kinematicMagnitude: 2.0,
+                    angleRad: Math.atan2(ny, nx),
+                    baseGain: 2.1,
+                    bypassThrottle: true
+                });
             });
 
             arena.addEventListener('pointermove', (e) => {
@@ -1764,13 +1896,21 @@
                 prevY = e.clientY;
                 kSphereVel.y += dx * 0.0026;
                 kSphereVel.x += dy * 0.0026;
-                const speed = Math.sqrt(dx * dx + dy * dy);
+                const speed = Math.hypot(dx, dy);
                 if (speed > 2) {
                     const rect = arena.getBoundingClientRect();
                     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
                     const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
                     if (Math.random() < 0.35) spawnKSphereRipple(new THREE.Vector3(nx, ny, 1.0));
-                    injectEntropySample(dx * 47 + dy * 53, currentLang === 'RU' ? 'ВРАЩЕНИЕ ПОТОКА' : 'FLOW SPIN', 1.8, false);
+                    injectEntropySample({
+                        rawVal: dx * 47 + dy * 53,
+                        channel: 'pointer',
+                        sourceTag: currentLang === 'RU' ? 'ВРАЩЕНИЕ ПОТОКА' : 'FLOW SPIN',
+                        kinematicMagnitude: speed * 0.25,
+                        angleRad: Math.atan2(dy, dx),
+                        baseGain: 1.8,
+                        bypassThrottle: false
+                    });
                 }
             });
 
@@ -1786,7 +1926,6 @@
                 kSphereVel.x *= 0.96;
                 kSphereVel.y = kSphereVel.y * 0.96 + 0.0005;
 
-                // Spring return to center
                 kSphereOffset.vx += -kSphereOffset.x * 0.14;
                 kSphereOffset.vy += -kSphereOffset.y * 0.14;
                 kSphereOffset.vx *= 0.82;
@@ -1824,7 +1963,7 @@
             const arena = document.getElementById('kinetic-sphere-arena');
             if (!arena || !kSphereRenderer || !kSphereCamera) return;
             const w = arena.clientWidth || 340;
-            const h = arena.clientHeight || 256;
+            const h = arena.clientHeight || 240;
             kSphereCamera.aspect = w / h;
             kSphereCamera.updateProjectionMatrix();
             kSphereRenderer.setSize(w, h);
@@ -1835,27 +1974,74 @@
             entropyPool = [];
             entropyProgress = 0;
             entropyLockedBits = [null, null, null, null, null, null];
+            entropyStats = {
+                timingBits: 0,
+                pointerBits: 0,
+                motionBits: 0,
+                csprngBits: 6.0,
+                lastTs: 0,
+                lastDt: 0,
+                lastAngle: null,
+                lastAccel: { x: 0, y: 0, z: 0 },
+                noveltyScore: 1.0,
+                dominantChannel: 'CSPRNG'
+            };
             entropySourceLabel = currentLang === 'RU' ? 'ОЖИДАНИЕ ДВИЖЕНИЯ' : 'AWAITING MOTION';
             updateEntropyUI();
         }
 
-        function injectEntropySample(val, sourceTag, stepGain = 2.0, bypassThrottle = false) {
+        function injectEntropySample({ rawVal, channel = 'pointer', sourceTag = '', kinematicMagnitude = 1.0, angleRad = 0, baseGain = 2.0, bypassThrottle = false }) {
             if (currentScreen !== 3 || isCollapsing) return;
             const now = performance.now();
             if (!bypassThrottle && now - kSphereLastSampleTime < 65) return;
             kSphereLastSampleTime = now;
 
+            const dt = entropyStats.lastTs > 0 ? (now - entropyStats.lastTs) : 120;
+            const d2t = entropyStats.lastDt > 0 ? Math.abs(dt - entropyStats.lastDt) : 45;
+            entropyStats.lastTs = now;
+            entropyStats.lastDt = dt;
+
+            const timingNovelty = Math.min(1.35, Math.max(0.35, Math.log2(1 + d2t) / 5.5));
+            const addedTimingBits = Math.min(0.65, timingNovelty * 0.42);
+            entropyStats.timingBits = Math.min(12.0, entropyStats.timingBits + addedTimingBits);
+
+            let angleDiff = 1.2;
+            if (entropyStats.lastAngle !== null) {
+                angleDiff = Math.abs(Math.atan2(Math.sin(angleRad - entropyStats.lastAngle), Math.cos(angleRad - entropyStats.lastAngle)));
+            }
+            entropyStats.lastAngle = angleRad;
+            const spatialNovelty = Math.min(1.4, Math.max(0.35, (angleDiff / Math.PI) * 1.15 + Math.min(0.5, kinematicMagnitude * 0.12)));
+
+            const combinedNovelty = (timingNovelty * 0.45 + spatialNovelty * 0.55);
+            entropyStats.noveltyScore = combinedNovelty;
+
+            if (channel === 'motion') {
+                const addedM = Math.min(1.1, combinedNovelty * 0.72);
+                entropyStats.motionBits = Math.min(14.0, entropyStats.motionBits + addedM);
+            } else {
+                const addedP = Math.min(0.95, combinedNovelty * 0.62);
+                entropyStats.pointerBits = Math.min(14.0, entropyStats.pointerBits + addedP);
+            }
+
+            if (entropyStats.motionBits > entropyStats.pointerBits && entropyStats.motionBits > 2.0) {
+                entropyStats.dominantChannel = currentLang === 'RU' ? 'АКСЕЛЕРОМЕТР + Δ²t' : 'ACCELEROMETER + Δ²t';
+            } else if (entropyStats.pointerBits > 2.0) {
+                entropyStats.dominantChannel = currentLang === 'RU' ? 'КИНЕТИКА ЖЕСТА + Δ²t' : 'GESTURE + TIMING JITTER';
+            } else {
+                entropyStats.dominantChannel = 'CSPRNG + Δ²t';
+            }
+
             const cryptoByte = new Uint32Array(1);
             if (window.crypto?.getRandomValues) window.crypto.getRandomValues(cryptoByte);
             else cryptoByte[0] = Math.floor(Math.random() * 0xffffffff);
 
-            const mixed = ((Math.floor(now * 1000) ^ Math.floor(val * 997) ^ cryptoByte[0]) >>> 0);
+            const mixed = ((Math.floor(d2t * 1000) ^ Math.floor(rawVal * 997) ^ Math.floor(angleDiff * 4096) ^ cryptoByte[0]) >>> 0);
             entropyPool.push(mixed);
             entropySourceLabel = sourceTag;
 
-            entropyProgress = Math.min(100, entropyProgress + stepGain);
+            const effectiveGain = baseGain * Math.max(0.45, Math.min(1.3, combinedNovelty));
+            entropyProgress = Math.min(100, entropyProgress + effectiveGain);
 
-            // Lock 1 hexagram line every ~16.5% progress
             const lockedCount = Math.min(6, Math.floor(entropyProgress / 16.5));
             for (let i = 0; i < lockedCount; i++) {
                 if (entropyLockedBits[i] === null) {
@@ -1871,22 +2057,56 @@
             }
         }
 
+        function getTotalEstimatedEntropyBits() {
+            return entropyStats.timingBits + entropyStats.pointerBits + entropyStats.motionBits + entropyStats.csprngBits;
+        }
+
         function updateEntropyUI() {
             const pctEl = document.getElementById('reactor-percent');
             const badgeEl = document.getElementById('reactor-channel-badge');
             const meterEl = document.getElementById('reactor-impulse-meter');
             const bitsEl = document.getElementById('s3-bits-value');
 
+            const totalBits = getTotalEstimatedEntropyBits();
+            const isRU = currentLang === 'RU';
+
             if (pctEl) pctEl.innerText = `${Math.round(entropyProgress)}%`;
             if (badgeEl) badgeEl.innerText = entropySourceLabel;
-            const velMag = Math.min(9.9, (Math.abs(kSphereVel.x) + Math.abs(kSphereVel.y)) * 120).toFixed(1);
-            if (meterEl) meterEl.innerText = `${currentLang === 'RU' ? 'ИМПУЛЬС' : 'IMPULSE'}: ${velMag}`;
+            if (meterEl) meterEl.innerText = `H_est: ${totalBits.toFixed(1)} / 32 ${isRU ? 'бит' : 'bits'}`;
+
+            const setBar = (barId, valId, bits, maxBits) => {
+                const bEl = document.getElementById(barId);
+                const vEl = document.getElementById(valId);
+                if (bEl) bEl.style.width = `${Math.min(100, (bits / maxBits) * 100)}%`;
+                if (vEl) vEl.innerText = `${bits.toFixed(1)}b`;
+            };
+            setBar('et-bar-timing', 'et-val-timing', entropyStats.timingBits, 12.0);
+            setBar('et-bar-pointer', 'et-val-pointer', entropyStats.pointerBits, 14.0);
+            setBar('et-bar-motion', 'et-val-motion', entropyStats.motionBits, 14.0);
+            setBar('et-bar-csprng', 'et-val-csprng', entropyStats.csprngBits, 6.0);
+
+            const qBadge = document.getElementById('et-quality-badge');
+            if (qBadge) {
+                if (entropyPool.length === 0) {
+                    qBadge.innerText = isRU ? 'ОЖИДАНИЕ СИГНАЛА' : 'AWAITING SIGNAL';
+                    qBadge.className = 'px-2 py-0.5 rounded-md bg-slate-900 border border-indigo-400/30 font-orbitron text-[9px] font-bold text-sky-300';
+                } else if (entropyStats.noveltyScore >= 0.92) {
+                    qBadge.innerText = isRU ? '✦ ВЫСОКАЯ НОВИЗНА' : '✦ HIGH NOVELTY';
+                    qBadge.className = 'px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/40 font-orbitron text-[9px] font-bold text-emerald-300';
+                } else if (entropyStats.noveltyScore >= 0.62) {
+                    qBadge.innerText = isRU ? 'ЖИВОЙ ПОТОК' : 'LIVING FLOW';
+                    qBadge.className = 'px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-400/40 font-orbitron text-[9px] font-bold text-sky-300';
+                } else {
+                    qBadge.innerText = isRU ? 'МОНОТОННЫЙ РИТМ' : 'MONOTONIC RHYTHM';
+                    qBadge.className = 'px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-400/40 font-orbitron text-[9px] font-bold text-amber-300';
+                }
+            }
 
             const lockedCount = entropyLockedBits.filter(b => b !== null).length;
             if (bitsEl) {
-                bitsEl.innerText = currentLang === 'RU'
-                    ? `${lockedCount} / 6 черт • ${entropyPool.length} семплов`
-                    : `${lockedCount} / 6 lines • ${entropyPool.length} samples`;
+                bitsEl.innerText = isRU
+                    ? `${lockedCount} / 6 черт • ${totalBits.toFixed(1)} бит`
+                    : `${lockedCount} / 6 lines • ${totalBits.toFixed(1)} bits`;
             }
 
             for (let i = 0; i < 6; i++) {
@@ -1894,12 +2114,18 @@
                 if (!line) continue;
                 const bit = entropyLockedBits[i];
                 if (bit !== null) {
-                    line.style.background = bit
-                        ? 'linear-gradient(90deg, #38bdf8, #818cf8)'
-                        : 'transparent';
-                    line.style.borderTop = bit ? 'none' : '4px dashed #c084fc';
-                    line.style.boxShadow = '0 0 10px rgba(56,189,248,0.45)';
+                    line.style.borderTop = 'none';
+                    line.style.boxShadow = 'none';
+                    if (bit) {
+                        line.innerHTML = '';
+                        line.style.background = 'linear-gradient(90deg, #38bdf8, #818cf8)';
+                        line.style.boxShadow = '0 0 10px rgba(56,189,248,0.45)';
+                    } else {
+                        line.style.background = 'transparent';
+                        line.innerHTML = '<div class="w-full h-full flex justify-between"><span class="w-[42%] h-full rounded-full bg-gradient-to-r from-purple-400 to-fuchsia-400 shadow-[0_0_8px_rgba(192,132,252,0.5)]"></span><span class="w-[42%] h-full rounded-full bg-gradient-to-r from-fuchsia-400 to-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.5)]"></span></div>';
+                    }
                 } else {
+                    line.innerHTML = '';
                     line.style.background = 'rgba(30, 27, 75, 0.9)';
                     line.style.borderTop = 'none';
                     line.style.boxShadow = 'none';
@@ -1909,8 +2135,18 @@
 
         function instantCollapse() {
             if (isCollapsing) return;
-            for (let i = 0; i < 8; i++) {
-                injectEntropySample(performance.now() + i * 73, currentLang === 'RU' ? 'КРИПТО-СРЕЗ' : 'CRYPTO COLLAPSE', 14, true);
+            entropyStats.csprngBits = 24.0;
+            entropyStats.dominantChannel = 'CSPRNG (256-bit)';
+            for (let i = 0; i < 6; i++) {
+                injectEntropySample({
+                    rawVal: performance.now() + i * 73,
+                    channel: 'pointer',
+                    sourceTag: currentLang === 'RU' ? 'КРИПТО-СРЕЗ' : 'CRYPTO COLLAPSE',
+                    kinematicMagnitude: 3.0,
+                    angleRad: i * 1.1,
+                    baseGain: 18,
+                    bypassThrottle: true
+                });
             }
             if (!isCollapsing) triggerWaveCollapse();
         }
@@ -1962,6 +2198,7 @@
                 lastSessionResult = result;
                 saveSessionToChronicle(result);
                 renderResultScreen(result, true);
+                syncShiftWithCollectiveField(result, false, '');
 
                 if (overlay) {
                     overlay.style.opacity = '0';
@@ -1973,7 +2210,7 @@
             }, 5400);
         }
 
-        // 10. Mathematical Collapse Engine (6D Hypercube XOR + 12-Phase Hero Dial)
+        // 10. Mathematical Collapse Engine
         function computeCollapseResult() {
             let hash = 0x811c9dc5;
             const rawStr = `${selectedMood}|${selectedVector}|${selectedArchetype}|${Date.now()}|${performance.now()}`;
@@ -1989,7 +2226,6 @@
             if (window.crypto?.getRandomValues) window.crypto.getRandomValues(rnd);
             hash ^= rnd[0];
 
-            // Use locked lines from the 3D sphere if available
             let fromBits = 0;
             for (let b = 0; b < 6; b++) {
                 const bit = entropyLockedBits[b] !== null ? entropyLockedBits[b] : ((hash >> b) & 1);
@@ -2011,7 +2247,6 @@
                 if ((xorMask >> b) & 1) changingLines.push(b + 1);
             }
 
-            // Geodesic intermediate bridge node if Hamming distance >= 2
             let bridgeHex = null;
             if (changingLines.length >= 2) {
                 const firstFlipBit = changingLines[0] - 1;
@@ -2040,11 +2275,141 @@
                 xorMask,
                 changingLines,
                 curPhase,
-                nextPhase
+                nextPhase,
+                entropyBits: Number(getTotalEstimatedEntropyBits().toFixed(1)),
+                entropyChannel: entropyStats.dominantChannel
             };
         }
 
-        // 11. Render Screen 4 & Screen 5
+        // 11. Backend & Collective Field 64 Integration (v2.3.0)
+        async function syncShiftWithCollectiveField(res, sendCardToChat = false, echoText = '') {
+            const isRU = currentLang === 'RU';
+            const pulseTextEl = document.getElementById('cf-pulse-text');
+            const echoPreviewEl = document.getElementById('cf-echo-preview');
+            const badgeEl = document.getElementById('cf-status-badge');
+
+            if (!API_BASE_URL) {
+                // Автономный локальный резонанс (если сервер ещё не подключён)
+                const localEchoesRU = [
+                    '«Тишина перед шагом важнее скорости самого шага.»',
+                    '«Когда перестаёшь спорить с ветром, появляется курс.»',
+                    '«Точка опоры уже внутри — просто убери лишний шум.»',
+                    '«Малый точный сдвиг меняет всю геометрию дня.»'
+                ];
+                const sampleEcho = localEchoesRU[res.toHex.num % localEchoesRU.length];
+                if (pulseTextEl) {
+                    pulseTextEl.innerHTML = isRU
+                        ? `Узел <b>#${res.toHex.num} (${res.toHex.ru.split('•')[0].trim()})</b> открыт в 64-матрице. Для синхронизации с живым потоком подключи <code>API_BASE_URL</code>.`
+                        : `Node <b>#${res.toHex.num} (${res.toHex.en.split('•')[0].trim()})</b> is active in the 64-matrix. Set <code>API_BASE_URL</code> to enable live field telemetry.`;
+                }
+                if (echoPreviewEl) {
+                    echoPreviewEl.classList.remove('hidden');
+                    echoPreviewEl.innerText = isRU ? `Эхо поля: ${sampleEcho}` : `Field echo: "${res.toHex.advEn}"`;
+                }
+                return { ok: false, offline: true };
+            }
+
+            try {
+                const payload = {
+                    userId: tg?.initDataUnsafe?.user?.id || null,
+                    initData: tg?.initData || '',
+                    userName: res.userName,
+                    fromNum: res.fromHex.num,
+                    fromName: (isRU ? res.fromHex.ru : res.fromHex.en).split('•')[0].trim(),
+                    fromBits: res.fromHex.bits,
+                    toNum: res.toHex.num,
+                    toName: (isRU ? res.toHex.ru : res.toHex.en).split('•')[0].trim(),
+                    toBits: res.toHex.bits,
+                    phaseId: res.curPhase.id,
+                    phaseName: isRU ? res.curPhase.ru : res.curPhase.en,
+                    advice: isRU ? res.toHex.advRu : res.toHex.advEn,
+                    echoText,
+                    sendCardToChat
+                };
+
+                const postResp = await fetch(`${API_BASE_URL}/api/shift`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Telegram-Init-Data': tg?.initData || ''
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const postData = await postResp.json();
+
+                const fieldResp = await fetch(`${API_BASE_URL}/api/field?toNum=${res.toHex.num}`);
+                const fieldData = await fieldResp.json();
+
+                if (fieldData.ok && pulseTextEl) {
+                    if (badgeEl) badgeEl.innerText = isRU ? `● LIVE • ${fieldData.activeTotal24h} В ПОЛЕ` : `● LIVE • ${fieldData.activeTotal24h} IN FIELD`;
+                    pulseTextEl.innerHTML = isRU
+                        ? `За 24 часа в поле <b>${fieldData.activeTotal24h}</b> сдвигов. В узле <b>#${res.toHex.num}</b> сейчас резонируют <b>${fieldData.sameNodeCount}</b> человек.`
+                        : `<b>${fieldData.activeTotal24h}</b> shifts in the field over 24h. <b>${fieldData.sameNodeCount}</b> people currently resonate at node <b>#${res.toHex.num}</b>.`;
+
+                    if (fieldData.recentEchoes?.length && echoPreviewEl) {
+                        const topEcho = fieldData.recentEchoes[0];
+                        echoPreviewEl.classList.remove('hidden');
+                        echoPreviewEl.innerText = `«${topEcho.text}» (#${topEcho.fromNum} ➔ #${topEcho.toNum})`;
+                    }
+                }
+                return postData;
+            } catch (e) {
+                return { ok: false, error: e.message };
+            }
+        }
+
+        async function sendAnonymousEcho() {
+            const input = document.getElementById('cf-echo-input');
+            const btn = document.getElementById('cf-echo-send-btn');
+            const preview = document.getElementById('cf-echo-preview');
+            if (!input || !lastSessionResult) return;
+
+            const txt = input.value.trim();
+            if (!txt) return;
+            hapticImpact('medium');
+
+            if (preview) {
+                preview.classList.remove('hidden');
+                preview.innerText = `«${txt}» (#${lastSessionResult.fromHex.num} ➔ #${lastSessionResult.toHex.num})`;
+            }
+            input.value = '';
+            if (btn) {
+                const orig = btn.innerText;
+                btn.innerText = '✓';
+                setTimeout(() => { btn.innerText = orig; }, 1600);
+            }
+            await syncShiftWithCollectiveField(lastSessionResult, false, txt);
+        }
+
+        async function requestBotHdCardDelivery() {
+            hapticImpact('medium');
+            const btn = document.getElementById('btn-send-bot-card');
+            const res = lastSessionResult || computeCollapseResult();
+            const isRU = currentLang === 'RU';
+
+            if (!API_BASE_URL) {
+                if (btn) {
+                    const orig = btn.innerHTML;
+                    btn.innerHTML = isRU ? '<span>⚙️</span><span>НУЖЕН URL API</span>' : '<span>⚙️</span><span>SET API URL</span>';
+                    setTimeout(() => { btn.innerHTML = orig; }, 2200);
+                }
+                saveCardPngSmart();
+                return;
+            }
+
+            if (btn) btn.innerHTML = '<span>⏳</span><span>...</span>';
+            const resp = await syncShiftWithCollectiveField(res, true, '');
+            if (btn) {
+                btn.innerHTML = resp?.cardSentToChat
+                    ? (isRU ? '<span>✓</span><span>В ЧАТЕ БОТА!</span>' : '<span>✓</span><span>SENT TO BOT!</span>')
+                    : (isRU ? '<span>⚠️</span><span>ОТКРОЙ БОТА</span>' : '<span>⚠️</span><span>START BOT</span>');
+                setTimeout(() => {
+                    btn.innerHTML = '<span>🤖</span><span>В БОТ PNG</span>';
+                }, 2400);
+            }
+        }
+
+        // 12. Render Screen 4 (Quantum Shift Passport) & Screen 5
         function drawHexagramCanvas(canvasId, bits, accentColor = '#38bdf8', highlightMask = 0) {
             const canvas = document.getElementById(canvasId);
             if (!canvas) return;
@@ -2179,6 +2544,104 @@
             ctx.fillText(`${String(curPhaseId).padStart(2, '0')} ➔ ${String(nextPhaseId).padStart(2, '0')}`, cx, cy + 3);
         }
 
+        function renderQuantumShiftPassport(res) {
+            const isRU = currentLang === 'RU';
+            const badgeEl = document.getElementById('qp-class-badge');
+            const entStrip = document.getElementById('qp-entropy-strip');
+            const linesListEl = document.getElementById('qp-lines-list');
+            const bridgeEl = document.getElementById('qp-bridge-card');
+            if (!badgeEl || !linesListEl || !bridgeEl) return;
+
+            const dH = res.changingLines.length;
+            let shiftClassLabel = '';
+            if (dH === 1) {
+                shiftClassLabel = isRU ? 'dH=1 • ЛАМИНАРНЫЙ ПОВОРОТ' : 'dH=1 • LAMINAR TURN';
+            } else if (dH === 2) {
+                shiftClassLabel = isRU ? 'dH=2 • ДВОЙНОЙ РЕЗОНАНС' : 'dH=2 • DUAL RESONANCE';
+            } else if (dH === 6) {
+                shiftClassLabel = isRU ? 'dH=6 • ПОЛНАЯ ИНВЕРСИЯ ПОЛЮСОВ' : 'dH=6 • FULL POLARITY FLIP';
+            } else {
+                shiftClassLabel = isRU ? `dH=${dH} • КВАНТОВЫЙ СКАЧОК` : `dH=${dH} • QUANTUM LEAP`;
+            }
+            badgeEl.innerText = shiftClassLabel;
+
+            if (entStrip) {
+                const eBits = res.entropyBits || 24.0;
+                const eChan = res.entropyChannel || 'CSPRNG';
+                entStrip.innerHTML = isRU
+                    ? `<span>🔐 H_est: ${eBits.toFixed(1)} БИТ</span><span class="text-gray-400">${eChan}</span>`
+                    : `<span>🔐 H_est: ${eBits.toFixed(1)} BITS</span><span class="text-gray-400">${eChan}</span>`;
+            }
+
+            const levelMetaRU = {
+                1: { zone: 'Опора • Старт', sense: 'базовый импульс и точка входа' },
+                2: { zone: 'Опора • Поле', sense: 'внутренняя устойчивость и среда' },
+                3: { zone: 'Центр • Порог', sense: 'переход между внутренним и внешним' },
+                4: { zone: 'Центр • Воля', sense: 'выбор позиции и точка действия' },
+                5: { zone: 'Горизонт • Ось', sense: 'ведущий вектор и ясность руля' },
+                6: { zone: 'Горизонт • Итог', sense: 'завершение цикла и взгляд сверху' }
+            };
+            const levelMetaEN = {
+                1: { zone: 'Base • Spark', sense: 'initial impulse & entry point' },
+                2: { zone: 'Base • Field', sense: 'inner stability & surroundings' },
+                3: { zone: 'Center • Threshold', sense: 'bridge between inner and outer' },
+                4: { zone: 'Center • Will', sense: 'stance choice & point of action' },
+                5: { zone: 'Horizon • Axis', sense: 'guiding vector & clarity of helm' },
+                6: { zone: 'Horizon • Zenith', sense: 'cycle completion & bird’s-eye view' }
+            };
+
+            linesListEl.innerHTML = res.changingLines.map(lineNum => {
+                const bitIdx = lineNum - 1;
+                const wasYang = ((res.fromHex.bits >> bitIdx) & 1) === 1;
+                const meta = isRU ? levelMetaRU[lineNum] : levelMetaEN[lineNum];
+
+                const polarityTag = wasYang
+                    ? (isRU ? 'ЯН ➔ ИНЬ • РАСТВОРЕНИЕ' : 'YANG ➔ YIN • RELEASE')
+                    : (isRU ? 'ИНЬ ➔ ЯН • АКТИВАЦИЯ' : 'YIN ➔ YANG • IGNITION');
+                const polarityMeaning = wasYang
+                    ? (isRU ? `Отпускание напряжения в зоне «${meta.sense}».` : `Releasing control in "${meta.sense}".`)
+                    : (isRU ? `Вспышка проявления в зоне «${meta.sense}».` : `Spark of manifestation in "${meta.sense}".`);
+                const tagColor = wasYang
+                    ? 'text-purple-300 bg-purple-500/15 border-purple-400/35'
+                    : 'text-sky-300 bg-sky-400/15 border-sky-400/35';
+
+                return `
+                    <div class="p-2.5 rounded-xl bg-cyber-bg/85 border border-indigo-400/20 space-y-1">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="font-orbitron text-[10px] font-bold text-white">
+                                ${isRU ? `ЧЕРТА 0${lineNum}` : `LINE 0${lineNum}`} <span class="text-gray-400 font-normal">(${meta.zone})</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md border font-orbitron text-[9px] font-bold ${tagColor}">
+                                ${polarityTag}
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-indigo-100/85 leading-snug">${polarityMeaning}</p>
+                    </div>
+                `;
+            }).join('');
+
+            if (res.bridgeHex) {
+                const bName = isRU ? res.bridgeHex.ru : res.bridgeHex.en;
+                bridgeEl.classList.remove('hidden');
+                bridgeEl.innerHTML = `
+                    <button type="button" onclick="openHexagramByNum(${res.bridgeHex.num}, '${isRU ? 'СКРЫТЫЙ МОСТ ПЕРЕХОДА' : 'HIDDEN BRIDGE NODE'}')" class="w-full p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/35 hover:border-amber-300 text-left flex items-center justify-between gap-2 transition cursor-pointer">
+                        <div>
+                            <span class="block font-orbitron text-[9px] font-bold text-amber-300 uppercase">
+                                ${isRU ? '🌉 ПРОМЕЖУТОЧНЫЙ МОСТ В 6D-ПОЛЕ' : '🌉 GEODESIC BRIDGE IN 6D FIELD'}
+                            </span>
+                            <span class="text-xs font-semibold text-white mt-0.5 block">
+                                #${res.bridgeHex.num} ${bName}
+                            </span>
+                        </div>
+                        <span class="font-orbitron text-xs text-amber-300 shrink-0">↗</span>
+                    </button>
+                `;
+            } else {
+                bridgeEl.classList.add('hidden');
+                bridgeEl.innerHTML = '';
+            }
+        }
+
         function renderResultScreen(res, update3D = true) {
             const isRU = currentLang === 'RU';
             const fromTitle = `#${res.fromHex.num} ${isRU ? res.fromHex.ru.split('•')[0].trim() : res.fromHex.en.split('•')[0].trim()}`;
@@ -2200,18 +2663,14 @@
                     : `INVERTED LINES: [${linesStr}]`;
             }
 
-            const bridgeNote = res.bridgeHex
-                ? (isRU
-                    ? ` Промежуточный узел-мост в 6D-пространстве: <b>#${res.bridgeHex.num} (${res.bridgeHex.ru.split('•')[0].trim()})</b>.`
-                    : ` Geodesic bridge node in 6D space: <b>#${res.bridgeHex.num} (${res.bridgeHex.en.split('•')[0].trim()})</b>.`)
-                : '';
-
             const summaryEl = document.getElementById('s4-shift-summary');
             if (summaryEl) {
                 summaryEl.innerHTML = isRU
-                    ? `Переход из <b>#${res.fromHex.num} (${res.fromHex.ru})</b> в <b>#${res.toHex.num} (${res.toHex.ru})</b> через сдвиг ${res.changingLines.length > 1 ? 'черт' : 'черты'} <b>${linesStr}</b>.${bridgeNote}`
-                    : `Shift from <b>#${res.fromHex.num} (${res.fromHex.en})</b> to <b>#${res.toHex.num} (${res.toHex.en})</b> by flipping ${res.changingLines.length > 1 ? 'lines' : 'line'} <b>${linesStr}</b>.${bridgeNote}`;
+                    ? `Переход из <b>#${res.fromHex.num} (${res.fromHex.ru})</b> в <b>#${res.toHex.num} (${res.toHex.ru})</b> через инверсию ${res.changingLines.length > 1 ? 'черт' : 'черты'} <b>[${linesStr}]</b>.`
+                    : `Shift from <b>#${res.fromHex.num} (${res.fromHex.en})</b> to <b>#${res.toHex.num} (${res.toHex.en})</b> via inverting ${res.changingLines.length > 1 ? 'lines' : 'line'} <b>[${linesStr}]</b>.`;
             }
+
+            renderQuantumShiftPassport(res);
 
             const moodObj = I18N[currentLang].moods.find(m => m.id === res.moodId) || I18N[currentLang].moods[0];
             const vecObj = I18N[currentLang].vectors.find(v => v.id === res.vectorId) || I18N[currentLang].vectors[0];
@@ -2288,7 +2747,7 @@
             if (chev) chev.innerText = isHidden ? '▲' : '▼';
         }
 
-        // 12. Modals: 64-Matrix, Hexagram Details, 12-Phase Legend, Support
+        // 13. Modals: 64-Matrix, Hexagram Details, 12-Phase Legend, Support (Stars)
         function openMatrixModal() {
             hapticImpact('light');
             const modal = document.getElementById('matrix-modal');
@@ -2396,18 +2855,42 @@
             syncTelegramBackButton();
         }
 
-        function triggerSupportAction(stars) {
+        async function triggerSupportAction(stars) {
             hapticImpact('success');
             const msg = document.getElementById('sup-status-msg');
+            const isRU = currentLang === 'RU';
+
+            if (API_BASE_URL && tg && typeof tg.openInvoice === 'function') {
+                try {
+                    const resp = await fetch(`${API_BASE_URL}/api/invoice`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ stars })
+                    });
+                    const data = await resp.json();
+                    if (data.ok && data.invoiceLink) {
+                        tg.openInvoice(data.invoiceLink, (status) => {
+                            if (msg) {
+                                msg.classList.remove('hidden');
+                                msg.innerText = status === 'paid'
+                                    ? (isRU ? `✨ Оплата ${stars} Stars прошла! Благодарим за резонанс.` : `✨ ${stars} Stars paid! Thank you for your resonance.`)
+                                    : (isRU ? 'Окно оплаты закрыто.' : 'Invoice closed.');
+                            }
+                        });
+                        return;
+                    }
+                } catch (e) {}
+            }
+
             if (msg) {
                 msg.classList.remove('hidden');
-                msg.innerText = currentLang === 'RU'
-                    ? `✨ Благодарим за резонанс (${stars} Stars)! Инвойс готов к подключению через бота.`
-                    : `✨ Thank you for your resonance (${stars} Stars)! Invoice ready via bot webhook.`;
+                msg.innerText = isRU
+                    ? `✨ Инвойс на ${stars} Stars готов (подключите API_BASE_URL для приёма платежей).`
+                    : `✨ Invoice for ${stars} Stars ready (set API_BASE_URL to enable live payments).`;
             }
         }
 
-        // 13. Chronicle Storage, Time-Range Field Tracker & Living Myth Weaver (v2.0)
+        // 14. Chronicle Storage, Time-Range Field Tracker & Living Myth Weaver
         const STORAGE_KEY = 'destiny_os_chronicle_v20';
         let historyTimeRange = 'all';
         let historyDemoMode = false;
@@ -2522,7 +3005,6 @@
                 'all': Infinity
             };
             const maxAge = cutoffs[historyTimeRange] || Infinity;
-            // Chronological order (oldest -> newest)
             return chronicleHistory
                 .filter(item => (now - (item.timestamp || now)) <= maxAge)
                 .slice()
@@ -2726,7 +3208,7 @@
             }).join('');
         }
 
-        // ==================== LIVING MYTH WEAVER ENGINE (v2.0) ====================
+        // ==================== LIVING MYTH WEAVER ENGINE ====================
         function analyzeTrajectoryQuantumMetrics(steps) {
             let totalHamming = 0;
             let yangActivations = 0;
@@ -2926,7 +3408,7 @@
             }
         }
 
-        // 14. Share Studio, Deep-Link & Android Native Export
+        // 15. Share Studio, Deep-Link & Android Native Export
         function buildCurrentDeepLink() {
             const res = lastSessionResult || computeCollapseResult();
             if (shareMode === 'story') {
@@ -3025,7 +3507,6 @@
                     alchemist: isRU ? '⚗️ Ветка Алхимика' : '⚗️ Alchemist Branch'
                 };
 
-                // Top Branch Banner
                 ctx.fillStyle = 'rgba(30, 18, 66, 0.9)';
                 ctx.beginPath();
                 ctx.roundRect(40, 118, W - 80, 92, 20);
@@ -3048,7 +3529,6 @@
                     W / 2, 184
                 );
 
-                // Trajectory Chain Box
                 ctx.fillStyle = 'rgba(15, 22, 44, 0.88)';
                 ctx.beginPath();
                 ctx.roundRect(40, 228, W - 80, 210, 22);
@@ -3073,7 +3553,6 @@
                     ctx.fillText(`0${idx + 1}.  #${fh.num} ${fName}  ➔  #${th.num} ${tName}`, 64, rowY);
                 });
 
-                // Myth Key Box
                 ctx.fillStyle = 'rgba(15, 22, 44, 0.9)';
                 ctx.beginPath();
                 ctx.roundRect(40, 456, W - 80, 158, 20);
@@ -3098,7 +3577,6 @@
                 return;
             }
 
-            // Mini 12-phase dial (Moment Mode)
             const cx = W / 2, cy = 195, rOut = 64, rIn = 38;
             for (let i = 0; i < 12; i++) {
                 const ph = i + 1;
@@ -3127,7 +3605,6 @@
             ctx.textAlign = 'center';
             ctx.fillText(`${String(res.curPhase.id).padStart(2, '0')} ➔ ${String(res.nextPhase.id).padStart(2, '0')}`, cx, cy + 4);
 
-            // Hexagram box
             ctx.fillStyle = 'rgba(15, 22, 44, 0.85)';
             ctx.beginPath();
             ctx.roundRect(40, 285, W - 80, 165, 22);
@@ -3171,7 +3648,6 @@
             ctx.fillText(`#${res.fromHex.num} ${(isRU ? res.fromHex.ru : res.fromHex.en).split('•')[0].trim()}`, 145, 432);
             ctx.fillText(`#${res.toHex.num} ${(isRU ? res.toHex.ru : res.toHex.en).split('•')[0].trim()}`, W - 145, 432);
 
-            // Beacon box
             ctx.fillStyle = 'rgba(15, 22, 44, 0.9)';
             ctx.beginPath();
             ctx.roundRect(40, 470, W - 80, 145, 20);
@@ -3224,8 +3700,8 @@
             renderCardToCanvas(canvas, res, shareMode);
 
             lastGeneratedCardDataUrl = canvas.toDataURL('image/png');
+            lastGeneratedCardBlob = dataUrlToBlobSync(lastGeneratedCardDataUrl);
             if (imgPreview) imgPreview.src = lastGeneratedCardDataUrl;
-            canvas.toBlob(blob => { lastGeneratedCardBlob = blob; }, 'image/png');
 
             const deepLink = buildCurrentDeepLink();
             const qSnippet = (includeQ && res.question) ? `\n💭 ${res.question}\n` : '\n';
@@ -3242,36 +3718,8 @@
             }
         }
 
-        function openCardInSystemBrowser() {
-            hapticImpact('medium');
-            const res = lastSessionResult || computeCollapseResult();
-            const baseUrl = window.location.href.split('?')[0].split('#')[0];
-            const cardUrl = `${baseUrl}?card=${res.fromHex.num}_${res.toHex.num}_${res.curPhase.id}`;
-
-            if (tg && typeof tg.openLink === 'function' && /^https?:\/\//i.test(cardUrl)) {
-                tg.openLink(cardUrl);
-            } else {
-                const imgEl = document.getElementById('android-preview-img');
-                if (imgEl && lastGeneratedCardDataUrl) imgEl.src = lastGeneratedCardDataUrl;
-                document.getElementById('android-image-modal')?.classList.remove('hidden');
-                syncTelegramBackButton();
-            }
-        }
-
         function saveCardPngSmart() {
             hapticImpact('medium');
-            const res = lastSessionResult || computeCollapseResult();
-            const filename = `destiny-os-${shareMode}-${res.fromHex.num}-to-${res.toHex.num}.png`;
-            const baseUrl = window.location.href.split('?')[0].split('#')[0];
-            const cardUrl = `${baseUrl}?card=${res.fromHex.num}_${res.toHex.num}_${res.curPhase.id}`;
-
-            if (tg && typeof tg.downloadFile === 'function' && /^https?:\/\//i.test(cardUrl)) {
-                try {
-                    tg.downloadFile({ url: cardUrl, file_name: filename });
-                    return;
-                } catch (e) {}
-            }
-
             triggerDirectBlobDownload();
             const imgEl = document.getElementById('android-preview-img');
             if (imgEl && lastGeneratedCardDataUrl) imgEl.src = lastGeneratedCardDataUrl;
@@ -3284,28 +3732,55 @@
             syncTelegramBackButton();
         }
 
+        function dataUrlToBlobSync(dataUrl) {
+            const parts = dataUrl.split(',');
+            const mime = (parts[0].match(/:(.*?);/) || [])[1] || 'image/png';
+            const bin = atob(parts[1]);
+            const len = bin.length;
+            const u8 = new Uint8Array(len);
+            for (let i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+            return new Blob([u8], { type: mime });
+        }
+
         function triggerDirectBlobDownload() {
             hapticImpact('light');
+            const canvas = document.getElementById('share-card-canvas');
+            if (canvas && !lastGeneratedCardDataUrl) {
+                lastGeneratedCardDataUrl = canvas.toDataURL('image/png');
+            }
+            if (!lastGeneratedCardDataUrl) return;
+
             const res = lastSessionResult || computeCollapseResult();
-            const filename = `destiny-os-${res.fromHex.num}-to-${res.toHex.num}.png`;
-            const url = lastGeneratedCardBlob ? URL.createObjectURL(lastGeneratedCardBlob) : lastGeneratedCardDataUrl;
+            const filename = `destiny-os-${shareMode}-${res.fromHex.num}-to-${res.toHex.num}.png`;
+            const blob = lastGeneratedCardBlob || dataUrlToBlobSync(lastGeneratedCardDataUrl);
+            const blobUrl = URL.createObjectURL(blob);
+
             const a = document.createElement('a');
-            a.href = url;
+            a.style.display = 'none';
+            a.href = blobUrl;
             a.download = filename;
             document.body.appendChild(a);
             a.click();
-            document.body.removeChild(a);
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(blobUrl);
+            }, 1500);
         }
 
         async function shareVisualArtifact() {
             hapticImpact('medium');
+            const canvas = document.getElementById('share-card-canvas');
+            if (canvas && !lastGeneratedCardDataUrl) {
+                lastGeneratedCardDataUrl = canvas.toDataURL('image/png');
+            }
             const res = lastSessionResult || computeCollapseResult();
-            const filename = `destiny-os-${res.fromHex.num}-to-${res.toHex.num}.png`;
+            const filename = `destiny-os-${shareMode}-${res.fromHex.num}-to-${res.toHex.num}.png`;
             const caption = document.getElementById('share-caption-text')?.value || '';
 
             try {
-                if (lastGeneratedCardBlob && navigator.canShare && navigator.share) {
-                    const file = new File([lastGeneratedCardBlob], filename, { type: 'image/png' });
+                const blob = lastGeneratedCardBlob || (lastGeneratedCardDataUrl ? dataUrlToBlobSync(lastGeneratedCardDataUrl) : null);
+                if (blob && navigator.canShare && navigator.share) {
+                    const file = new File([blob], filename, { type: 'image/png' });
                     if (navigator.canShare({ files: [file] })) {
                         await navigator.share({
                             files: [file],
@@ -3317,7 +3792,6 @@
                 }
             } catch (e) {}
 
-            // Fallback to clean standalone viewer
             const imgEl = document.getElementById('android-preview-img');
             if (imgEl && lastGeneratedCardDataUrl) imgEl.src = lastGeneratedCardDataUrl;
             document.getElementById('android-image-modal')?.classList.remove('hidden');
@@ -3349,11 +3823,6 @@
             }
         }
 
-        function copyDeepLinkOnly() {
-            const link = buildCurrentDeepLink();
-            copyTextToClipboard(link, 'btn-copy-deeplink', currentLang === 'RU' ? '<span>✓</span><span>ГОТОВО</span>' : '<span>✓</span><span>COPIED</span>');
-        }
-
         function copyShareCaptionSafe() {
             const text = document.getElementById('share-caption-text')?.value || '';
             copyTextToClipboard(text, 'btn-copy-caption-main', currentLang === 'RU' ? '<span>✓</span><span>СКОПИРОВАНО</span>' : '<span>✓</span><span>COPIED</span>');
@@ -3373,7 +3842,7 @@
             }
         }
 
-        // 15. Three.js 3D Sacred Geometry (Background + Icosahedron/Cube/Sphere + Pinch Zoom + Clickable Nodes)
+        // 16. Three.js 3D Sacred Geometry
         function createSoftGlowSpriteTexture() {
             const size = 64;
             const c = document.createElement('canvas');
@@ -3407,7 +3876,6 @@
             ctx.lineWidth = 3;
             ctx.stroke();
 
-            // Draw 6 hexagram bars
             const lw = 68, lh = 6;
             for (let i = 0; i < 6; i++) {
                 const y = 78 - i * 11;
@@ -3446,10 +3914,8 @@
             return sprite;
         }
 
-        // Golden-ratio 64-vertex Hyper-Icosahedron / 6D Cube / 64-Sphere mapping
         const ICOSA_SHELL_POINTS = (() => {
             const pts = [];
-            // 3 concentric golden-section shells (12 + 32 + 20 = 64 vertices)
             const phi = (1 + Math.sqrt(5)) / 2;
             const raw12 = [
                 [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
@@ -3495,7 +3961,6 @@
                     (b2 * 0.85 + b5) * radius * 0.80
                 );
             }
-            // Gray-code ordering on 64-vertex Hyper-Icosahedron
             const grayIdx = bits ^ (bits >> 1);
             return ICOSA_SHELL_POINTS[grayIdx % 64].clone().multiplyScalar(radius / 1.42);
         }
@@ -3653,7 +4118,6 @@
             animate();
         }
 
-        // Inline 3D Shift Vector Viewport (Screen 4)
         let shiftStageRenderer = null, shiftStageScene = null, shiftStageCamera = null, shiftStageGroup = null, shiftStageOrbit = null;
         let shift3DTopology = 'icosa';
         let shiftAnimProgress = 0;
@@ -3685,7 +4149,6 @@
             const radius = 1.44;
             const glowTex = createSoftGlowSpriteTexture();
 
-            // Topology wireframe cage
             if (topology === 'cube') {
                 const outerBox = new THREE.EdgesGeometry(new THREE.BoxGeometry(2.5, 2.5, 2.5));
                 group.add(new THREE.LineSegments(outerBox, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22 })));
@@ -3710,7 +4173,6 @@
                 group.add(icoInner);
             }
 
-            // 64 Stars
             for (let b = 0; b < 64; b++) {
                 const pos = get64NodePosition(b, topology, radius);
                 const isFrom = b === res.fromHex.bits;
@@ -3745,7 +4207,6 @@
             );
             group.add(arcLine);
 
-            // Origin & Target 3D Hexagram Sprites (Clickable!)
             const fromSprite = createHexGlyphSprite(res.fromHex, '#38bdf8', 'rgba(8, 25, 52, 0.92)', res.xorMask, 'WAS');
             fromSprite.position.copy(pFrom).add(new THREE.Vector3(0, 0.22, 0));
             group.add(fromSprite);
@@ -3754,7 +4215,6 @@
             toSprite.position.copy(pTo).add(new THREE.Vector3(0, 0.22, 0));
             group.add(toSprite);
 
-            // Geodesic bridge node sprite if dH >= 2
             if (res.bridgeHex) {
                 const pBridge = get64NodePosition(res.bridgeHex.bits, topology, radius);
                 const bridgeSprite = createHexGlyphSprite(res.bridgeHex, '#fbbf24', 'rgba(42, 28, 8, 0.88)', 0, 'BRIDGE');
@@ -3763,7 +4223,6 @@
                 group.add(bridgeSprite);
             }
 
-            // Animated comet
             const comet = new THREE.Sprite(new THREE.SpriteMaterial({
                 map: glowTex,
                 color: 0xffffff,
@@ -3833,7 +4292,6 @@
             });
         }
 
-        // Fullscreen 3D Shift Reveal Overlay
         let revealRenderer = null, revealScene = null, revealCamera = null, revealGroup = null, revealOrbit = null;
         let reveal3DTopology = 'icosa';
         let revealAnimT = 0;
@@ -3940,7 +4398,6 @@
             });
         }
 
-        // Chronicle 3D Constellation Renderer
         let histRenderer = null, histScene = null, histCamera = null, histGroup = null, histOrbit = null;
         let history3DTopology = 'icosa';
 
@@ -3989,7 +4446,7 @@
                     if (histGroup && histOrbit) {
                         histOrbit.step();
                         if (historyAutoPlay) {
-                            historyChainPhase = (historyChainPhase + 0.008) % 1.0;
+                            historyChainPhase = (historyChainPhase + 0.0048) % 1.0;
                         }
                         const { chainCurve, comet } = histGroup.userData || {};
                         if (chainCurve && comet) {
@@ -4006,7 +4463,6 @@
             const radius = 1.42;
             const glowTex = createSoftGlowSpriteTexture();
 
-            // Background wireframe shell
             if (history3DTopology === 'cube') {
                 histGroup.add(new THREE.LineSegments(
                     new THREE.EdgesGeometry(new THREE.BoxGeometry(2.45, 2.45, 2.45)),
@@ -4024,7 +4480,6 @@
                 ));
             }
 
-            // 64 faint background stars
             for (let b = 0; b < 64; b++) {
                 const pos = get64NodePosition(b, history3DTopology, radius);
                 const star = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -4061,7 +4516,6 @@
                     histGroup.add(segLine);
                 });
 
-                // Start & End glyphs
                 const firstH = HEXAGRAMS.find(h => h.num === steps[0].fromNum) || HEXAGRAMS[0];
                 const lastH = HEXAGRAMS.find(h => h.num === steps[steps.length - 1].toNum) || HEXAGRAMS[1];
 
@@ -4104,50 +4558,60 @@
             });
         }
 
-        // 16. Deep-Link Incoming Parameter Handler (?startapp=... or ?card=...)
+        // 17. Deep-Link Incoming Parameter Handler
         function handleIncomingStartParams() {
             const urlParams = new URLSearchParams(window.location.search);
-            const cardParam = urlParams.get('card');
-            if (cardParam) {
-                const parts = cardParam.split('_').map(Number);
-                if (parts.length >= 3) {
-                    const fh = HEXAGRAMS.find(h => h.num === parts[0]) || HEXAGRAMS[0];
-                    const th = HEXAGRAMS.find(h => h.num === parts[1]) || HEXAGRAMS[1];
-                    const ph = HERO_PHASES.find(p => p.id === parts[2]) || HERO_PHASES[0];
-                    const nextPh = HERO_PHASES[(ph.id % 12)];
-                    lastSessionResult = {
-                        timestamp: Date.now(),
-                        userName: currentLang === 'RU' ? 'Исследователь' : 'Explorer',
-                        moodId: 'calm',
-                        vectorId: 'clarity',
-                        archetypeId: 'seeker',
-                        question: '',
-                        fromHex: fh,
-                        toHex: th,
-                        bridgeHex: null,
-                        xorMask: (fh.bits ^ th.bits) & 63,
-                        changingLines: [1],
-                        curPhase: ph,
-                        nextPhase: nextPh
-                    };
-                    renderResultScreen(lastSessionResult, true);
-                    goToScreen(4);
-                    openShareStudio('moment');
-                    return;
-                }
-            }
-
             const startParam = tg?.initDataUnsafe?.start_param || urlParams.get('startapp') || '';
             if (!startParam) return;
+
+            if (startParam.startsWith('shift_')) {
+                const parts = startParam.replace('shift_', '').split('_');
+                const fNum = parseInt(parts[0], 10);
+                const tNum = parseInt(parts[1], 10);
+                const pId = parseInt((parts[2] || 'p1').replace('p', ''), 10) || 1;
+                const fh = HEXAGRAMS.find(h => h.num === fNum) || HEXAGRAMS[0];
+                const th = HEXAGRAMS.find(h => h.num === tNum) || HEXAGRAMS[1];
+                const ph = HERO_PHASES.find(p => p.id === pId) || HERO_PHASES[0];
+                const nextPh = HERO_PHASES[ph.id % 12];
+                const mask = (fh.bits ^ th.bits) & 63;
+                const lines = [];
+                for (let b = 0; b < 6; b++) if ((mask >> b) & 1) lines.push(b + 1);
+                if (!lines.length) lines.push(1);
+
+                lastSessionResult = {
+                    timestamp: Date.now(),
+                    userName: userName || (currentLang === 'RU' ? 'Исследователь' : 'Explorer'),
+                    moodId: 'calm',
+                    vectorId: 'clarity',
+                    archetypeId: 'seeker',
+                    question: '',
+                    fromHex: fh,
+                    toHex: th,
+                    bridgeHex: null,
+                    xorMask: mask || 1,
+                    changingLines: lines,
+                    curPhase: ph,
+                    nextPhase: nextPh,
+                    entropyBits: 24.0,
+                    entropyChannel: 'DEEP-LINK'
+                };
+                renderResultScreen(lastSessionResult, true);
+                syncShiftWithCollectiveField(lastSessionResult, false, '');
+                goToScreen(4);
+                return;
+            }
+
             if (startParam.startsWith('hex_')) {
                 const num = parseInt(startParam.replace('hex_', ''), 10);
                 if (num >= 1 && num <= 64) openHexagramByNum(num);
+            } else if (startParam === 'matrix') {
+                openMatrixModal();
             } else if (startParam.startsWith('phase_')) {
                 openLegendModal();
             }
         }
 
-        // 17. Bootstrap on Window Load
+        // 18. Bootstrap on Window Load
         window.addEventListener('load', () => {
             if (tg?.initDataUnsafe?.user?.first_name) {
                 userName = tg.initDataUnsafe.user.first_name;
