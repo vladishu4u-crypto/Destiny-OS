@@ -176,6 +176,8 @@
             -webkit-touch-callout: default !important;
             user-select: auto !important;
             -webkit-user-select: auto !important;
+            touch-action: auto !important;
+            pointer-events: auto !important;
         }
 
         ::-webkit-scrollbar { width: 5px; }
@@ -596,8 +598,8 @@
             <!-- Action Buttons: Share Moment + Go to Screen 5 -->
             <div class="grid grid-cols-2 gap-2.5 pt-1">
                 <button type="button" onclick="openShareStudio('moment')" id="s4-share-btn" class="py-3.5 px-3 rounded-xl glass-card border border-sky-400/40 text-sky-200 font-orbitron font-bold text-[11px] tracking-wider hover:bg-sky-400/15 transition flex items-center justify-center space-x-1.5 cursor-pointer">
-                    <span>⚡</span>
-                    <span>ПОДЕЛИТЬСЯ СДВИГОМ</span>
+                    <span>🖼️</span>
+                    <span>КАРТОЧКА / ПОДЕЛИТЬСЯ</span>
                 </button>
                 <button type="button" onclick="goToScreen(5)" id="s4-next" class="py-3.5 px-3 rounded-xl bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500 text-slate-950 font-orbitron font-extrabold text-[11px] tracking-wider shadow-lg shadow-indigo-500/20 hover:brightness-105 transition cursor-pointer">
                     ФИКСАЦИЯ ПУТИ ➔
@@ -649,7 +651,7 @@
             <div class="space-y-2.5">
                 <button type="button" onclick="openShareStudio('moment')" id="s5-share-moment" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500 text-slate-950 font-orbitron font-extrabold text-xs tracking-wider shadow-lg shadow-sky-500/20 hover:brightness-110 transition flex items-center justify-center space-x-2 cursor-pointer">
                     <span>🖼️</span>
-                    <span>КАРТОЧКА МОМЕНТА / TELEGRAM</span>
+                    <span>СОХРАНИТЬ / ОТПРАВИТЬ КАРТОЧКУ</span>
                 </button>
 
                 <button type="button" onclick="openShareStudio('story')" id="s5-share-story" class="w-full py-3.5 rounded-2xl glass-card border border-purple-400/40 text-purple-200 font-orbitron font-bold text-xs tracking-wider hover:bg-purple-400/15 transition flex items-center justify-center space-x-2 cursor-pointer">
@@ -672,7 +674,7 @@
 
     <!-- Footer -->
     <footer class="relative z-20 w-full max-w-xl mx-auto px-4 py-3 text-center text-[11px] text-indigo-300/60">
-        <span id="footer-text">Destiny OS v1.9.3 • Инструмент самонаблюдения и ясности внимания</span>
+        <span id="footer-text">Destiny OS v1.9.5 • Инструмент самонаблюдения и ясности внимания</span>
     </footer>
 
     <!-- ==================== FULLSCREEN 3D SHIFT REVEAL OVERLAY ==================== -->
@@ -719,13 +721,13 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL: SHARE STUDIO (MOMENT vs STORY + NATIVE IMAGE + DEEPLINK) ==================== -->
+    <!-- ==================== MODAL: SHARE STUDIO (ANDROID WEBVIEW + SYSTEM SHARE + TELEGRAM) ==================== -->
     <div id="share-studio-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="glass-card max-w-md w-full max-h-[92vh] rounded-3xl border border-sky-400/40 flex flex-col overflow-hidden">
             <div class="p-4 border-b border-indigo-400/20 flex items-center justify-between">
                 <div>
-                    <h3 id="share-modal-title" class="font-orbitron text-sm font-bold text-white">Студия Резонанса</h3>
-                    <p id="share-modal-sub" class="text-[11px] text-gray-400">Нативная PNG-карточка и deep-link для Telegram</p>
+                    <h3 id="share-modal-title" class="font-orbitron text-sm font-bold text-white">Карточка Сдвига • v1.9.5</h3>
+                    <p id="share-modal-sub" class="text-[11px] text-gray-400">Сохрани PNG или отправь картинку в любой чат</p>
                 </div>
                 <button type="button" onclick="closeShareStudio()" class="w-8 h-8 rounded-full bg-indigo-950 text-gray-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
             </div>
@@ -740,70 +742,80 @@
             </div>
 
             <div class="p-4 overflow-y-auto space-y-3 flex-1">
-                <div class="flex flex-col items-center bg-cyber-bg/90 p-2.5 rounded-2xl border border-indigo-400/25 space-y-1.5">
+                <!-- Rendered Card Preview -->
+                <div class="flex flex-col items-center bg-cyber-bg/95 p-3 rounded-2xl border border-sky-400/30 space-y-2">
                     <canvas id="share-card-canvas" width="540" height="680" class="hidden"></canvas>
-                    <img id="share-card-native-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-w-[245px] h-auto rounded-xl shadow-2xl border border-indigo-400/20">
-                    <span id="share-native-img-tip" class="text-[10px] text-indigo-300/75 text-center">
-                        📱 Android / iOS: зажми картинку пальцем, чтобы сохранить в галерею
-                    </span>
+                    <img id="share-card-native-img" src="" alt="Destiny OS Shift Card" class="native-save-img w-full max-w-[250px] h-auto rounded-xl shadow-2xl border border-indigo-400/30">
+                    <p id="share-action-feedback" class="hidden text-[11px] text-emerald-300 text-center font-medium leading-snug bg-emerald-500/10 border border-emerald-400/30 px-3 py-1.5 rounded-xl"></p>
                 </div>
 
-                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-950/85 border border-sky-400/25 text-[11px]">
-                    <div class="truncate pr-2">
-                        <span class="text-[9px] font-orbitron text-sky-300 uppercase block">DEEP-LINK СДВИГА:</span>
-                        <span id="share-deeplink-url" class="text-gray-300 font-mono text-[10px] truncate block">https://t.me/DestinyOS_bot/app</span>
-                    </div>
-                    <button type="button" onclick="copyDeepLinkOnly()" id="btn-copy-deeplink" class="px-2.5 py-1.5 rounded-lg bg-sky-400/20 border border-sky-400/40 text-sky-200 font-orbitron text-[9px] font-bold hover:bg-sky-400/30 cursor-pointer shrink-0">
-                        🔗 ССЫЛКА
+                <!-- Primary Save & Send Buttons -->
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="saveCardImageDirectly()" id="btn-save-png-direct" class="py-3 px-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-slate-950 font-orbitron font-extrabold text-[11px] flex items-center justify-center space-x-1.5 hover:brightness-110 transition cursor-pointer shadow-lg shadow-sky-500/20">
+                        <span>💾</span>
+                        <span>СОХРАНИТЬ PNG</span>
+                    </button>
+                    <button type="button" onclick="shareVisualArtifact()" id="btn-share-image" class="py-3 px-3 rounded-xl bg-fuchsia-500/25 border border-fuchsia-400/50 text-fuchsia-100 font-orbitron font-bold text-[11px] flex items-center justify-center space-x-1.5 hover:bg-fuchsia-500/35 transition cursor-pointer">
+                        <span>📤</span>
+                        <span>ОТПРАВИТЬ ФАЙЛ</span>
                     </button>
                 </div>
 
-                <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-cyber-bg/70 border border-indigo-400/20 text-xs text-gray-300 cursor-pointer">
-                    <span id="share-privacy-label">Показывать мой личный запрос в тексте</span>
-                    <input type="checkbox" id="share-include-question" onchange="refreshSharePreview()" class="accent-sky-400 w-4 h-4">
-                </label>
+                <!-- Android WebView Helper Notice -->
+                <div class="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/25 text-[11px] text-amber-100/90 leading-snug">
+                    💡 <b>Если на Android Telegram WebView не скачивает файл:</b> нажми <b>«Открыть в браузере»</b> ниже — в Chrome картинка сохраняется и отправляется в 1 клик.
+                </div>
 
-                <div class="space-y-1">
-                    <span id="share-caption-label" class="text-[10px] font-orbitron text-gray-400 uppercase">Текст сообщения с хуком для друзей:</span>
-                    <textarea id="share-caption-text" rows="4" class="w-full bg-cyber-bg/90 border border-indigo-400/25 rounded-xl p-2.5 text-xs text-gray-200 leading-relaxed focus:outline-none focus:border-sky-400"></textarea>
+                <!-- Text Caption & Telegram Link -->
+                <div class="space-y-2 pt-1 border-t border-indigo-400/15">
+                    <div class="flex items-center justify-between">
+                        <span id="share-caption-label" class="text-[10px] font-orbitron text-gray-400 uppercase">Текст с ссылкой (если отправляешь текстом):</span>
+                        <button type="button" onclick="copyShareCaptionSafe()" id="btn-copy-caption-inline" class="px-2 py-1 rounded-lg bg-indigo-950 border border-indigo-400/30 text-sky-300 font-orbitron text-[9px] font-bold hover:border-sky-400 cursor-pointer">
+                            📋 КОПИРОВАТЬ ТЕКСТ
+                        </button>
+                    </div>
+                    <textarea id="share-caption-text" rows="3" class="w-full bg-cyber-bg/90 border border-indigo-400/25 rounded-xl p-2.5 text-xs text-gray-200 leading-relaxed focus:outline-none focus:border-sky-400"></textarea>
+
+                    <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-cyber-bg/70 border border-indigo-400/20 text-xs text-gray-300 cursor-pointer">
+                        <span id="share-privacy-label">Показывать мой личный запрос в тексте</span>
+                        <input type="checkbox" id="share-include-question" onchange="refreshSharePreview()" class="accent-sky-400 w-4 h-4">
+                    </label>
                 </div>
             </div>
 
-            <div class="p-4 border-t border-indigo-400/20 grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="shareVisualArtifact()" id="btn-share-image" class="py-3 px-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-slate-950 font-orbitron font-bold text-[11px] flex items-center justify-center space-x-1.5 hover:brightness-110 transition cursor-pointer">
-                    <span>🖼️</span>
-                    <span>КАРТИНКА / ANDROID</span>
+            <div class="p-3.5 border-t border-indigo-400/20 grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="openCardInExternalBrowser()" id="btn-open-browser" class="py-2.5 px-3 rounded-xl glass-card border border-sky-400/40 text-sky-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1.5 hover:bg-sky-400/15 transition cursor-pointer">
+                    <span>🌐</span>
+                    <span>В БРАУЗЕР</span>
                 </button>
-                <button type="button" onclick="shareToTelegramChat()" id="btn-share-tg" class="py-3 px-3 rounded-xl bg-purple-500/25 border border-purple-400/50 text-purple-200 font-orbitron font-bold text-[11px] flex items-center justify-center space-x-1.5 hover:bg-purple-500/35 transition cursor-pointer">
+                <button type="button" onclick="shareToTelegramChat()" id="btn-share-tg" class="py-2.5 px-3 rounded-xl bg-purple-500/25 border border-purple-400/50 text-purple-200 font-orbitron font-bold text-[10px] flex items-center justify-center space-x-1.5 hover:bg-purple-500/35 transition cursor-pointer">
                     <span>✈️</span>
-                    <span>В ЧАТ TELEGRAM</span>
+                    <span>ТЕКСТ В TELEGRAM</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== MODAL: ANDROID SAFE IMAGE PREVIEW ==================== -->
-    <div id="android-image-modal" class="fixed inset-0 z-[70] hidden bg-black/95 backdrop-blur-md flex flex-col items-center justify-between p-5">
-        <div class="w-full max-w-md flex items-center justify-between">
-            <span class="font-orbitron text-xs font-bold text-sky-300 uppercase">КАРТОЧКА РЕЗОНАНСА (PNG)</span>
-            <button type="button" onclick="closeAndroidImageModal()" class="w-9 h-9 rounded-full bg-indigo-950 text-white flex items-center justify-center text-lg cursor-pointer">✕</button>
+    <!-- ==================== MODAL: FULLSCREEN CLEAN IMAGE VIEWER ==================== -->
+    <div id="android-image-modal" class="fixed inset-0 z-[75] hidden bg-black flex flex-col items-center justify-between p-4">
+        <div class="w-full max-w-md flex items-center justify-between pt-1">
+            <span class="font-orbitron text-xs font-bold text-sky-300 uppercase">DESTINY OS • PNG</span>
+            <button type="button" onclick="closeAndroidImageModal()" class="px-3 py-1.5 rounded-full bg-slate-900 border border-indigo-400/30 text-white font-orbitron text-xs cursor-pointer">✕ ЗАКРЫТЬ</button>
         </div>
 
         <div class="my-auto flex flex-col items-center space-y-3 max-w-sm w-full">
-            <div class="p-2 rounded-2xl bg-cyber-card border border-sky-400/40 shadow-2xl">
-                <img id="android-preview-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-h-[54vh] object-contain rounded-xl">
-            </div>
-            <p id="android-save-hint" class="text-xs text-center text-indigo-100 leading-relaxed bg-indigo-950/80 p-3 rounded-xl border border-indigo-400/30">
-                📱 <b>Удерживай палец на картинке</b>, чтобы сохранить в галерею или отправить напрямую в Stories / мессенджер без подвисаний WebView.
+            <img id="android-preview-img" src="" alt="Destiny OS Card" class="native-save-img w-full max-h-[66vh] object-contain rounded-2xl shadow-2xl border border-indigo-400/30">
+            <p id="android-save-hint" class="text-xs text-center text-indigo-100 leading-relaxed bg-slate-900/95 p-3 rounded-xl border border-sky-400/30">
+                Сделай <b>скриншот</b> или нажми <b>«В браузер»</b>, чтобы сохранить файл PNG в галерею без ограничений Telegram WebView.
             </p>
         </div>
 
-        <div class="w-full max-w-md grid grid-cols-2 gap-2.5">
-            <button type="button" onclick="copyShareCaptionSafe()" id="android-copy-btn" class="py-3 px-3 rounded-xl glass-card border border-sky-400/40 text-sky-200 font-orbitron font-bold text-[11px] text-center cursor-pointer">
-                📋 ТЕКСТ + ССЫЛКА
+        <div class="w-full max-w-md grid grid-cols-2 gap-2.5 pb-1">
+            <button type="button" onclick="openCardInExternalBrowser()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-400 text-slate-950 font-orbitron font-extrabold text-[11px] text-center cursor-pointer">
+                🌐 В БРАУЗЕР
             </button>
-            <button type="button" onclick="executeTelegramShare()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-sky-400 to-purple-500 text-slate-950 font-orbitron font-bold text-[11px] cursor-pointer">
-                ✈️ ОТПРАВИТЬ В TELEGRAM
+            <button type="button" onclick="shareVisualArtifact()" class="py-3 px-3 rounded-xl bg-fuchsia-500/30 border border-fuchsia-400/50 text-white font-orbitron font-bold text-[11px] cursor-pointer">
+                📤 ОТПРАВИТЬ
             </button>
         </div>
     </div>
@@ -926,7 +938,7 @@
                 </button>
                 <div class="flex items-center space-x-2">
                     <button type="button" onclick="closeHistoryModal(); openShareStudio('story');" id="hist-share-btn" class="px-3 py-2 rounded-xl bg-purple-500/25 border border-purple-400/40 text-purple-200 text-xs font-orbitron cursor-pointer">
-                        📖 Поделиться
+                        📖 Карточка пути
                     </button>
                     <button type="button" onclick="closeHistoryModal()" class="px-3.5 py-2 rounded-xl bg-indigo-950 text-white text-xs font-orbitron cursor-pointer">
                         Закрыть
@@ -1037,6 +1049,8 @@
         let shareMode = 'moment';
         let unpackTimers = [];
         let lastRenderedShareDataUrl = '';
+        let lastRenderedShareBlob = null;
+        let lastRenderedObjectUrl = '';
 
         // 3. Complete 64 King Wen Hexagrams (1-to-1 Bijection with 0..63 6D Hypercube Vertices)
         const HEXAGRAMS = [
@@ -1190,15 +1204,15 @@
                 s4MirrorH: '1. ГДЕ ТЫ СЕЙЧАС (ЗЕРКАЛО)',
                 s4ShiftH: '2. ЧТО ИЗМЕНИТЬ (ТОЧКА СДВИГА)',
                 s4ActionH: '3. МИКРО-ДЕЙСТВИЕ НА 24 ЧАСА',
-                s4ShareBtn: 'ПОДЕЛИТЬСЯ СДВИГОМ',
+                s4ShareBtn: 'КАРТОЧКА / ПОДЕЛИТЬСЯ',
                 s4Next: 'ФИКСАЦИЯ ПУТИ ➔',
                 s5Title: 'Карта сдвига готова',
                 s5Sub: 'Сохрани визуальную карточку или поделись своим резонансом.',
-                s5ShareMoment: 'КАРТОЧКА МОМЕНТА / TELEGRAM',
+                s5ShareMoment: 'СОХРАНИТЬ / ОТПРАВИТЬ КАРТОЧКУ',
                 s5ShareStory: 'ПОДЕЛИТЬСЯ ИСТОРИЕЙ ПУТИ (ХРОНИКА)',
                 s5Restart: '↻ НОВЫЙ ЧЕК-ИН',
                 s5SupportBtn: '✦ ПОДДЕРЖАТЬ ПРОЕКТ',
-                footer: 'Destiny OS v1.9.3 • Инструмент самонаблюдения и ясности внимания',
+                footer: 'Destiny OS v1.9.5 • Инструмент самонаблюдения и ясности внимания',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Туман / Расфокус', sub: 'Много шума, сложно ухватить главное' },
                     { id: 'tension', icon: '⚡', name: 'Напряжение / Давление', sub: 'Высокий заряд, есть риск резкого шага' },
@@ -1267,15 +1281,15 @@
                 s4MirrorH: '1. WHERE YOU ARE NOW (MIRROR)',
                 s4ShiftH: '2. WHAT TO SHIFT (LEVER)',
                 s4ActionH: '3. 24-HOUR MICRO-ACTION',
-                s4ShareBtn: 'SHARE SHIFT',
+                s4ShareBtn: 'CARD / SHARE',
                 s4Next: 'ANCHOR PATH ➔',
                 s5Title: 'Shift map ready',
                 s5Sub: 'Save your visual card or share your resonance.',
-                s5ShareMoment: 'MOMENT CARD / TELEGRAM',
+                s5ShareMoment: 'SAVE / SEND CARD IMAGE',
                 s5ShareStory: 'SHARE JOURNEY STORY (CHRONICLE)',
                 s5Restart: '↻ NEW CHECK-IN',
                 s5SupportBtn: '✦ SUPPORT PROJECT',
-                footer: 'Destiny OS v1.9.3 • Self-observation & attention clarity instrument',
+                footer: 'Destiny OS v1.9.5 • Self-observation & attention clarity instrument',
                 moods: [
                     { id: 'fog',     icon: '🌫️', name: 'Fog / Unfocused', sub: 'Too much noise, hard to grip the core' },
                     { id: 'tension', icon: '⚡', name: 'Tension / Charge', sub: 'High pressure, risk of impulsive move' },
@@ -1941,7 +1955,6 @@
                 eSphereRig = new THREE.Group();
                 eSphereScene.add(eSphereRig);
 
-                // Luminous Plasma Core & Halo
                 const coreGlowTex = createSoftGlowSpriteTexture('rgba(255,255,255,1)', 'rgba(56,189,248,0.62)');
                 eCoreGlowSprite = new THREE.Sprite(new THREE.SpriteMaterial({
                     map: coreGlowTex,
@@ -2070,7 +2083,6 @@
                     if (eRing1) eRing1.rotation.z += 0.015 + spherePhys.energyGlow * 0.045;
                     if (eRing2) eRing2.rotation.x -= 0.013 + spherePhys.energyGlow * 0.035;
 
-                    // Update expanding luminous ripples
                     for (let i = activeSphereRipples.length - 1; i >= 0; i--) {
                         const rp = activeSphereRipples[i];
                         rp.life += 0.036;
@@ -2114,7 +2126,6 @@
                 if (currentScreen !== 3 || isCollapsing) return;
                 e.preventDefault();
 
-                // Auto-request motion sensors on iOS/WebView on first user touch inside arena
                 if (!motionListenerAttached) requestMotionAccess();
 
                 isDraggingSphere = true;
@@ -2812,7 +2823,21 @@
             renderHistoryTrackerView();
         }
 
-        // 14. Share Studio, Native Card Renderer (Android Safe), Deep-Links & Support Modal
+        // 14. Share Studio & Android WebView / External Browser Card Export
+        function buildCardDeepLink() {
+            const res = lastSessionResult || {
+                fromHex: HEXAGRAMS[23],
+                toHex: HEXAGRAMS[50],
+                curPhase: HERO_PHASES[4]
+            };
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            const params = new URLSearchParams();
+            params.set('card', `${res.fromHex.num}_${res.toHex.num}_${res.curPhase.id}`);
+            params.set('lang', currentLang);
+            if (res.userName) params.set('u', res.userName.slice(0, 24));
+            return `${baseUrl}?${params.toString()}`;
+        }
+
         function buildSessionDeepLink() {
             if (shareMode === 'story' && chronicleHistory.length > 0) {
                 const latest = chronicleHistory[0];
@@ -2893,6 +2918,19 @@
                     ctx.roundRect(x + seg + gap, ly, seg, lineH, 2.5);
                     ctx.fill();
                 }
+            }
+        }
+
+        function dataURLToBlob(dataUrl) {
+            try {
+                const parts = dataUrl.split(',');
+                const mime = parts[0].match(/:(.*?);/)?.[1] || 'image/png';
+                const raw = atob(parts[1]);
+                const u8 = new Uint8Array(raw.length);
+                for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
+                return new Blob([u8], { type: mime });
+            } catch (e) {
+                return null;
             }
         }
 
@@ -3049,20 +3087,32 @@
 
             try {
                 lastRenderedShareDataUrl = canvas.toDataURL('image/png');
+                lastRenderedShareBlob = dataURLToBlob(lastRenderedShareDataUrl);
+                if (lastRenderedObjectUrl) {
+                    try { URL.revokeObjectURL(lastRenderedObjectUrl); } catch (e) {}
+                    lastRenderedObjectUrl = '';
+                }
+                if (lastRenderedShareBlob) {
+                    lastRenderedObjectUrl = URL.createObjectURL(lastRenderedShareBlob);
+                }
             } catch (e) {
                 lastRenderedShareDataUrl = '';
+                lastRenderedShareBlob = null;
             }
             return lastRenderedShareDataUrl;
+        }
+
+        function setShareFeedback(msg) {
+            const fb = document.getElementById('share-action-feedback');
+            if (!fb) return;
+            fb.innerText = msg;
+            fb.classList.remove('hidden');
         }
 
         function refreshSharePreview() {
             const dataUrl = renderShareCardCanvas();
             const nativeImg = document.getElementById('share-card-native-img');
             if (nativeImg && dataUrl) nativeImg.src = dataUrl;
-
-            const deepLink = buildSessionDeepLink();
-            const linkEl = document.getElementById('share-deeplink-url');
-            if (linkEl) linkEl.innerText = deepLink;
 
             const captionEl = document.getElementById('share-caption-text');
             if (captionEl) captionEl.value = buildShareCaption();
@@ -3073,6 +3123,8 @@
             shareMode = mode;
             const modal = document.getElementById('share-studio-modal');
             if (!modal) return;
+            const fb = document.getElementById('share-action-feedback');
+            if (fb) fb.classList.add('hidden');
             switchShareMode(mode);
             modal.classList.remove('hidden');
             syncTelegramBackButton();
@@ -3098,29 +3150,85 @@
             refreshSharePreview();
         }
 
-        async function shareVisualArtifact() {
+        function getCardFileName() {
+            const res = lastSessionResult;
+            if (res) return `destiny-os-${res.fromHex.num}-to-${res.toHex.num}.png`;
+            return 'destiny-os-shift.png';
+        }
+
+        function saveCardImageDirectly() {
             hapticImpact('medium');
             const dataUrl = lastRenderedShareDataUrl || renderShareCardCanvas();
-            const caption = document.getElementById('share-caption-text')?.value || buildShareCaption();
+            const blob = lastRenderedShareBlob || dataURLToBlob(dataUrl);
+            const fileName = getCardFileName();
+            const isRU = currentLang === 'RU';
 
             try {
-                const canvas = document.getElementById('share-card-canvas');
-                if (canvas && navigator.canShare && navigator.share) {
-                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-                    if (blob) {
-                        const file = new File([blob], 'destiny-os-shift.png', { type: 'image/png' });
-                        if (navigator.canShare({ files: [file] })) {
-                            await navigator.share({
-                                files: [file],
-                                title: 'Destiny OS',
-                                text: caption
-                            });
-                            return;
-                        }
-                    }
+                const href = lastRenderedObjectUrl || (blob ? URL.createObjectURL(blob) : dataUrl);
+                if (href) {
+                    const a = document.createElement('a');
+                    a.href = href;
+                    a.download = fileName;
+                    a.rel = 'noopener';
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
                 }
             } catch (e) {}
 
+            setShareFeedback(
+                isRU
+                    ? `Файл ${fileName} отправлен на скачивание. Если Telegram WebView не скачал его — нажми «🌐 В БРАУЗЕР» ниже.`
+                    : `File ${fileName} sent to download. If Telegram WebView blocked it, tap "🌐 OPEN IN BROWSER" below.`
+            );
+        }
+
+        async function shareVisualArtifact() {
+            hapticImpact('medium');
+            const dataUrl = lastRenderedShareDataUrl || renderShareCardCanvas();
+            const blob = lastRenderedShareBlob || dataURLToBlob(dataUrl);
+            const caption = document.getElementById('share-caption-text')?.value || buildShareCaption();
+            const fileName = getCardFileName();
+            const isRU = currentLang === 'RU';
+
+            if (blob && typeof navigator.share === 'function') {
+                try {
+                    const file = new File([blob], fileName, { type: 'image/png' });
+                    if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Destiny OS',
+                            text: caption
+                        });
+                        setShareFeedback(isRU ? '✓ Карточка отправлена через системное меню' : '✓ Card shared via system sheet');
+                        return;
+                    }
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            setShareFeedback(
+                isRU
+                    ? 'Встроенный WebView Android блокирует прямую передачу файлов — нажми «🌐 В БРАУЗЕР» ниже, чтобы отправить картинку из Chrome.'
+                    : 'Android WebView blocks direct file sharing — tap "🌐 OPEN IN BROWSER" below to share from Chrome.'
+            );
+        }
+
+        function openCardInExternalBrowser() {
+            hapticImpact('medium');
+            const externalCardUrl = buildCardDeepLink();
+            if (tg && typeof tg.openLink === 'function') {
+                tg.openLink(externalCardUrl);
+            } else {
+                window.open(externalCardUrl, '_blank', 'noopener');
+            }
+        }
+
+        function openFullScreenCardViewer() {
+            hapticImpact('light');
+            const dataUrl = lastRenderedShareDataUrl || renderShareCardCanvas();
             const previewImg = document.getElementById('android-preview-img');
             const modal = document.getElementById('android-image-modal');
             if (previewImg && dataUrl) previewImg.src = dataUrl;
@@ -3135,14 +3243,9 @@
             syncTelegramBackButton();
         }
 
-        function copyDeepLinkOnly() {
-            const url = buildSessionDeepLink();
-            copyTextToClipboard(url, 'btn-copy-deeplink', '✓ СКОПИРОВАНО');
-        }
-
         function copyShareCaptionSafe() {
             const text = document.getElementById('share-caption-text')?.value || buildShareCaption();
-            copyTextToClipboard(text, 'android-copy-btn', '✓ ТЕКСТ СКОПИРОВАН');
+            copyTextToClipboard(text, 'btn-copy-caption-inline', currentLang === 'RU' ? '✓ СКОПИРОВАНО' : '✓ COPIED');
         }
 
         function copyTextToClipboard(text, btnId, doneLabel) {
@@ -3194,7 +3297,55 @@
         }
 
         function handleIncomingStartParam() {
-            const rawParam = tg?.initDataUnsafe?.start_param || new URLSearchParams(window.location.search).get('startapp') || '';
+            const urlParams = new URLSearchParams(window.location.search);
+
+            // External browser card mode (?card=29_8_6)
+            const cardParam = urlParams.get('card');
+            if (cardParam) {
+                const parts = cardParam.split('_');
+                const fNum = parseInt(parts[0] || '24', 10);
+                const tNum = parseInt(parts[1] || '51', 10);
+                const pId = parseInt(parts[2] || '5', 10);
+                const langQ = urlParams.get('lang');
+                if (langQ === 'EN' || langQ === 'RU') {
+                    currentLang = langQ;
+                    applyLocalization();
+                }
+                const uName = urlParams.get('u');
+                if (uName) userName = uName;
+
+                const fromHex = HEXAGRAMS.find(h => h.num === fNum) || HEXAGRAMS[0];
+                const toHex = HEXAGRAMS.find(h => h.num === tNum) || HEXAGRAMS[1];
+                const xorMask = (fromHex.bits ^ toHex.bits) & 63;
+                const changingLines = [];
+                for (let b = 0; b < 6; b++) {
+                    if ((xorMask >> b) & 1) changingLines.push(b + 1);
+                }
+                const curPhase = HERO_PHASES.find(p => p.id === pId) || HERO_PHASES[0];
+                const nextPhase = HERO_PHASES[curPhase.id % 12];
+
+                lastSessionResult = {
+                    timestamp: Date.now(),
+                    userName: userName || (currentLang === 'RU' ? 'Исследователь' : 'Explorer'),
+                    moodId: 'calm',
+                    vectorId: 'clarity',
+                    archetypeId: 'seeker',
+                    question: '',
+                    fromHex,
+                    toHex,
+                    bridgeHexes: getBridgeHexagrams(fromHex.bits, toHex.bits),
+                    xorMask,
+                    changingLines: changingLines.length ? changingLines : [1],
+                    curPhase,
+                    nextPhase
+                };
+                renderResultScreen(lastSessionResult, true);
+                goToScreen(4);
+                openShareStudio('moment');
+                return;
+            }
+
+            const rawParam = tg?.initDataUnsafe?.start_param || urlParams.get('startapp') || '';
             if (!rawParam) return;
 
             const shiftMatch = rawParam.match(/^shift_(\d+)_(\d+)(?:_p(\d+))?/);
@@ -3259,7 +3410,7 @@
             }
         }
 
-        // 15. Three.js 3D Visualizations (Luminous Star-Bubble Nodes, Bridge Nodes, Clickable Hexagrams)
+        // 15. Three.js 3D Visualizations
         function easeInOutCubic(t) {
             return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         }
